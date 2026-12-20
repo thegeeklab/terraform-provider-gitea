@@ -3,12 +3,12 @@
 page_title: "gitea_oauth2_app Resource - gitea"
 subcategory: ""
 description: |-
-  Handling gitea oauth application https://docs.gitea.io/en-us/oauth2-provider/ resources
+  Handling gitea oauth application https://docs.gitea.com/development/oauth2-provider/ resources
 ---
 
 # gitea_oauth2_app (Resource)
 
-Handling [gitea oauth application](https://docs.gitea.io/en-us/oauth2-provider/) resources
+Handling [gitea oauth application](https://docs.gitea.com/development/oauth2-provider/) resources
 
 
 

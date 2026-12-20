@@ -45,7 +45,7 @@ func (r *GiteaOauthAppResource) Metadata(_ context.Context, req resource.Metadat
 
 func (r *GiteaOauthAppResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Handling [gitea oauth application](https://docs.gitea.io/en-us/oauth2-provider/) resources",
+		Description: "Handling [gitea oauth application](https://docs.gitea.com/development/oauth2-provider/) resources",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,
