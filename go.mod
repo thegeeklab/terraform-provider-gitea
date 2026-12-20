@@ -1,8 +1,6 @@
 module github.com/thegeeklab/terraform-provider-gitea
 
-go 1.26.0
-
-toolchain go1.26.11
+go 1.27.5
 
 require (
 	code.gitea.io/sdk/gitea v0.25.1

@@ -4,7 +4,7 @@ page_title: "gitea_repository Resource - gitea"
 subcategory: ""
 description: |-
   gitea_repository manages a gitea repository.
-  Per default this repository will be initializiled with the provided configuration (gitignore, License etc.).
+  Per default this repository will be initialized with the provided configuration (gitignore, License etc.).
   If the username property is set to a organisation name, the provider will try to look if this organisation exists and create the repository under the organisation scope.
   Repository migrations have some properties that are not available to regular repositories. These are all prefixed with migration_.
 ---
@@ -13,7 +13,7 @@ description: |-
 
 `gitea_repository` manages a gitea repository.
 
-Per default this repository will be initializiled with the provided configuration (gitignore, License etc.).
+Per default this repository will be initialized with the provided configuration (gitignore, License etc.).
 If the `username` property is set to a organisation name, the provider will try to look if this organisation exists and create the repository under the organisation scope.
 
 Repository migrations have some properties that are not available to regular repositories. These are all prefixed with `migration_`.
@@ -94,11 +94,11 @@ variable "gitea_clone_token" {
 - `default_branch` (String) The default branch of the repository. Defaults to `main`
 - `default_merge_style` (String) The default merge style for pull requests in this repository. Possible values are `merge`, `rebase`, `rebase-merge`, `squash`, `fast-forward-only`, or `manually-merged`.
 - `description` (String) The description of the repository.
-- `gitignores` (String) A specific gitignore that should be committed to the repositoryon creation if `auto_init` is set to `true`
+- `gitignores` (String) A specific gitignore that should be committed to the repository on creation if `auto_init` is set to `true`
 Need to exist in the gitea instance
 - `has_issues` (Boolean) A flag if the repository should have issue management enabled or not.
 - `has_projects` (Boolean) A flag if the repository should have the native project management enabled or not.
-- `has_pull_requests` (Boolean) A flag if the repository should acceppt pull requests or not.
+- `has_pull_requests` (Boolean) A flag if the repository should accept pull requests or not.
 - `has_wiki` (Boolean) A flag if the repository should have the native wiki enabled or not.
 - `ignore_whitespace_conflicts` (Boolean)
 - `issue_labels` (String) The Issue Label configuration to be used in this repository.

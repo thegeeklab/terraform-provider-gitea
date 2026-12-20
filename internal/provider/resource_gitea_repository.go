@@ -105,7 +105,7 @@ func repositoryResourceSchema() schema.Schema {
 	return schema.Schema{
 		Version: 1,
 		Description: "`gitea_repository` manages a gitea repository.\n\n" +
-			"Per default this repository will be initializiled with the provided configuration (gitignore, License etc.).\n" +
+			"Per default this repository will be initialized with the provided configuration (gitignore, License etc.).\n" +
 			"If the `username` property is set to a organisation name, the provider will try to look if this organisation exists " +
 			"and create the repository under the organisation scope.\n\n" +
 			"Repository migrations have some properties that are not available to regular repositories. These are all prefixed with `migration_`.",
@@ -147,7 +147,7 @@ func repositoryResourceSchema() schema.Schema {
 			},
 			"gitignores": schema.StringAttribute{
 				Optional: true,
-				Description: "A specific gitignore that should be committed to the repository" +
+				Description: "A specific gitignore that should be committed to the repository " +
 					"on creation if `auto_init` is set to `true`\n" +
 					"Need to exist in the gitea instance",
 			},
@@ -226,7 +226,7 @@ func repositoryResourceSchema() schema.Schema {
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "A flag if the repository should acceppt pull requests or not.",
+				Description: "A flag if the repository should accept pull requests or not.",
 			},
 			"has_projects": schema.BoolAttribute{
 				Optional:    true,
@@ -685,7 +685,7 @@ func (r *GiteaRepositoryResource) createRepository(ctx context.Context, data *Gi
 			_, err := searchUserByName(r.client, data.Username.ValueString())
 			if err != nil {
 				if strings.Contains(err.Error(), "could not be found") {
-					return nil, fmt.Errorf("creation of repository cound not proceed as owner %s is not present in gitea", data.Username.ValueString())
+					return nil, fmt.Errorf("creation of repository could not proceed as owner %s is not present in gitea", data.Username.ValueString())
 				}
 				hasAdmin = false
 			} else {

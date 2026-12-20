@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   gitea_git_hook manages git hooks on a repository.
   import is currently not supported
-  WARNING: using this resource requires to enable server side hookswhich are known to cause security issues https://github.com/go-gitea/gitea/pull/13058!
+  WARNING: using this resource requires to enable server side hooks which are known to cause security issues https://github.com/go-gitea/gitea/pull/13058!
   if you want to proceed, you need to enable server side hooks as stated here https://docs.gitea.io/en-us/config-cheat-sheet/#security-security
 ---
 
@@ -14,7 +14,7 @@ description: |-
 `gitea_git_hook` manages git hooks on a repository.
 import is currently not supported
 
-WARNING: using this resource requires to enable server side hookswhich are known to cause [security issues](https://github.com/go-gitea/gitea/pull/13058)!
+WARNING: using this resource requires to enable server side hooks which are known to cause [security issues](https://github.com/go-gitea/gitea/pull/13058)!
 
 if you want to proceed, you need to enable server side hooks as stated [here](https://docs.gitea.io/en-us/config-cheat-sheet/#security-security)
 

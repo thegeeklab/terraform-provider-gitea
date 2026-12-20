@@ -24,7 +24,7 @@ provider "gitea" {
   base_url = var.gitea_url   # optionally use GITEA_BASE_URL env var
   token    = var.gitea_token # optionally use GITEA_TOKEN env var
 
-  # Username/Password authentication is mutally exclusive with token authentication
+  # Username/Password authentication is mutually exclusive with token authentication
   # username = var.username # optionally use GITEA_USERNAME env var
   # password = var.password # optionally use GITEA_PASSWORD env var
 

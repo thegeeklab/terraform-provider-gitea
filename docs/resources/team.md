@@ -64,7 +64,7 @@ resource "gitea_team" "test_team_units" {
 
 ### Optional
 
-- `can_create_repos` (Boolean) Flag if the Teams members should be able to create Rpositories in the Organisation
+- `can_create_repos` (Boolean) Flag if the Teams members should be able to create Repositories in the Organisation
 - `description` (String) Description of the Team
 - `include_all_repositories` (Boolean) Flag if the Teams members should have access to all Repositories in the Organisation
 - `permission` (String) Permissions associated with this Team

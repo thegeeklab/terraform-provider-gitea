@@ -1,0 +1,19 @@
+---
+when:
+  - event: [pull_request, tag]
+  - event: [push, manual]
+    branch:
+      - ${CI_REPO_DEFAULT_BRANCH}
+
+steps:
+  - name: lint
+    image: docker.io/library/golang:1.27.5
+    commands:
+      - make deps lint
+
+  - name: spellcheck
+    image: ghcr.io/streetsidesoftware/cspell
+    commands:
+      - cspell-cli --gitignore "**/{.*,*,.*/**,*/**}"
+    environment:
+      FORCE_COLOR: "true"

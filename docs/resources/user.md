@@ -4,7 +4,7 @@ page_title: "gitea_user Resource - gitea"
 subcategory: ""
 description: |-
   gitea_user manages a native gitea user.
-  If you are using OIDC or other kinds of authentication mechanisms you can still try to managessh keys or other ressources this way.
+  If you are using OIDC or other kinds of authentication mechanisms you can still try to manage ssh keys or other resources this way.
   Import requires password to remain configured because Gitea does not return passwords.
 ---
 
@@ -12,7 +12,7 @@ description: |-
 
 `gitea_user` manages a native gitea user.
 
-If you are using OIDC or other kinds of authentication mechanisms you can still try to managessh keys or other ressources this way.
+If you are using OIDC or other kinds of authentication mechanisms you can still try to manage ssh keys or other resources this way.
 
 Import requires `password` to remain configured because Gitea does not return passwords.
 

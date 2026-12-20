@@ -94,7 +94,7 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if the Teams members should be able to create Rpositories in the Organisation",
+				Description: "Flag if the Teams members should be able to create Repositories in the Organisation",
 			},
 			"include_all_repositories": schema.BoolAttribute{
 				Optional:    true,

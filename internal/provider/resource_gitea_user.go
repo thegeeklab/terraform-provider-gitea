@@ -61,8 +61,8 @@ func (r *GiteaUserResource) Metadata(_ context.Context, req resource.MetadataReq
 func (r *GiteaUserResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "`gitea_user` manages a native gitea user.\n\n" +
-			"If you are using OIDC or other kinds of authentication mechanisms you can still try to manage" +
-			"ssh keys or other ressources this way.\n\n" +
+			"If you are using OIDC or other kinds of authentication mechanisms you can still try to manage " +
+			"ssh keys or other resources this way.\n\n" +
 			"Import requires `password` to remain configured because Gitea does not return passwords.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
