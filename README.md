@@ -1,73 +1,20 @@
 # terraform-provider-gitea
 
-Terraform Gitea Provider
+Terraform/OpenTofu provider to interact with [Gitea](https://about.gitea.com/).
 
-This repo is mirrored from https://gitea.com/gitea/terraform-provider-gitea please send all issues and pull requests there.
+[![Build Status](https://ci.thegeeklab.de/api/badges/thegeeklab/terraform-provider-gitea/status.svg)](https://ci.thegeeklab.de/repos/thegeeklab/terraform-provider-gitea)
+[![GitHub contributors](https://img.shields.io/github/contributors/thegeeklab/terraform-provider-gitea)](https://github.com/thegeeklab/terraform-provider-gitea/graphs/contributors)
+[![Source: GitHub](https://img.shields.io/badge/source-github-blue.svg?logo=github&logoColor=white)](https://github.com/thegeeklab/terraform-provider-gitea)
+[![License: MIT](https://img.shields.io/github/license/thegeeklab/terraform-provider-gitea)](https://github.com/thegeeklab/terraform-provider-gitea/blob/main/LICENSE)
 
-## Usage
+The Terraform/OpenTofu provider is used to interact with Gitea organizations, repositories, teams, branch protections, and related resources.
 
-This is not a 1.0 release, so usage is subject to change!
+## Contributors
 
-```terraform
-terraform {
-  required_providers {
-    gitea = {
-      source = "go-gitea/gitea"
-      version = "0.6.0"
-    }
-  }
-}
+Special thanks to all [contributors](https://github.com/thegeeklab/terraform-provider-gitea/graphs/contributors). If you would like to contribute, please see the [instructions](https://github.com/thegeeklab/terraform-provider-gitea/blob/main/CONTRIBUTING.md).
 
-provider "gitea" {
-  base_url = var.gitea_url # optionally use GITEA_BASE_URL env var
-  token    = var.gitea_token # optionally use GITEA_TOKEN env var
-
-  # Username/Password authentication is mutally exclusive with token authentication
-  # username = var.username # optionally use GITEA_USERNAME env var
-  # password = var.password # optionally use GITEA_PASSWORD env var
-
-  # A file containing the ca certificate to use in case ssl certificate is not from a standard chain
-  cacert_file = var.cacert_file 
-  
-  # If you are running a gitea instance with self signed TLS certificates
-  # and you want to disable certificate validation you can deactivate it with this flag
-  insecure = false 
-}
-
-resource "gitea_repository" "test" {
-  username     = "lerentis"
-  name         = "test"
-  private      = true
-  issue_labels = "Default"
-  license      = "MIT"
-  gitignores   = "Go"
-}
-
-resource "gitea_repository" "mirror" {
-  username                     = "lerentis"
-  name                         = "terraform-provider-gitea-mirror"
-  description                  = "Mirror of Terraform Provider"
-  mirror                       = true
-  migration_clone_addresse     = "https://git.uploadfilter24.eu/lerentis/terraform-provider-gitea.git"
-  migration_service            = "gitea"
-  migration_service_auth_token = var.gitea_mirror_token
-}
-
-resource "gitea_org" "test_org" {
-  name = "test-org"
-}
-
-resource "gitea_repository" "org_repo" {
-  username = gitea_org.test_org.name
-  name = "org-test-repo"
-}
-
-```
+This project is a hard fork of [go-gitea/terraform-provider-gitea](https://gitea.com/gitea/terraform-provider-gitea). Thanks for the work of all upstream contributors. The provider implementation has been migrated to the Terraform plugin framework and is developed independently from the upstream project. This provider is **not** a drop-in replacement for the original provider.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## History
-
-This codebase was created at https://gitea.com/gitea/terraform-provider-gitea, was forked by @lerentis, and then their changes were merged back into the original repo. Thank you to everyone who contributed!
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/thegeeklab/terraform-provider-gitea/blob/main/LICENSE) file for details.

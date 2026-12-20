@@ -1,6 +1,10 @@
 .vscode
 .idea/
 dist/
+coverage.out
+coverage.html
 tests/terraform.tfvars
 tests/.terraform
 tests/.terraform.lock.hcl
+/terraform-provider-gitea*
+CHANGELOG.md

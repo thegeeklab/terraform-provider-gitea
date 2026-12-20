@@ -1,42 +1,99 @@
-TEST?=./gitea
-GOFMT_FILES?=$$(find . -name '*.go' |grep -v vendor)
-GOFMT ?= gofmt -s
-ARCH?=$$(uname -m | sed 's/x86_64/amd64/g')
-KERNEL?=$$(uname -s | tr '[:upper:]' '[:lower:]')
+# renovate: datasource=github-releases depName=mvdan/gofumpt
+GOFUMPT_PACKAGE_VERSION := v0.12.0
+# renovate: datasource=github-releases depName=golangci/golangci-lint
+GOLANGCI_LINT_PACKAGE_VERSION := v2.16.0
+# renovate: datasource=github-releases depName=goreleaser/goreleaser
+GORELEASER_PACKAGE_VERSION := v2.20.6
 
-VERSION = 0.2.0
+EXECUTABLE := terraform-provider-gitea
 
-test: fmt-check
-	go test -i $(TEST) || exit 1
-	echo $(TEST) | \
-		xargs -t -n4 go test $(TESTARGS) -timeout=30s -parallel=4
+DIST := dist
+DIST_DIRS := $(DIST)
 
-testacc: fmt-check
-	TF_ACC=1 go test -v $(TEST) $(TESTARGS) -timeout 40m
+GO ?= go
+CWD ?= $(shell pwd)
+PACKAGES ?= $(shell go list ./...)
+SOURCES ?= $(shell find . -name "*.go" -type f)
 
-vet:
-	@echo "go vet ."
-	@go vet $$(go list ./... | grep -v vendor/) ; if [ $$? -eq 1 ]; then \
-		echo ""; \
-		echo "Vet found suspicious constructs. Please check the reported constructs"; \
-		echo "and fix them if necessary before submitting the code for review."; \
-		exit 1; \
-	fi
+GOFUMPT_PACKAGE ?= mvdan.cc/gofumpt@$(GOFUMPT_PACKAGE_VERSION)
+GOTESTSUM_PACKAGE ?= gotest.tools/gotestsum@latest
+GORELEASER_PACKAGE ?= github.com/goreleaser/goreleaser/v2@$(GORELEASER_PACKAGE_VERSION)
 
-.PHONY: fmt-check
-fmt-check:
-	@diff=$$($(GOFMT) -d $(GOFMT_FILES)); \
-	if [ -n "$$diff" ]; then \
-		echo "Please run 'make fmt' and commit the result:"; \
-		echo "$${diff}"; \
-		exit 1; \
-	fi;
-build: 
-	go build -ldflags="-X 'main.Version=${VERSION}'" -o terraform-provider-gitea_${VERSION}
-doc:
-	tfplugindocs
-install: build 
-	@echo installing to 
-	@echo ~/.terraform.d/plugins/terraform.local/go-gitea/gitea/${VERSION}/${KERNEL}_${ARCH}/terraform-provider-gitea_${VERSION}
-	@mkdir -p ~/.terraform.d/plugins/terraform.local/go-gitea/gitea/${VERSION}/${KERNEL}_${ARCH}
-	@mv terraform-provider-gitea_${VERSION} ~/.terraform.d/plugins/terraform.local/go-gitea/gitea/${VERSION}/${KERNEL}_${ARCH}/terraform-provider-gitea_${VERSION}
+TARGETOS ?= linux
+TARGETARCH ?= amd64
+ifneq ("$(TARGETVARIANT)","")
+GOARM ?= $(subst v,,$(TARGETVARIANT))
+endif
+TAGS ?= netgo
+
+GENERATE ?= ./...
+
+ifndef VERSION
+	ifneq ($(CI_COMMIT_TAG),)
+		VERSION ?= $(subst v,,$(CI_COMMIT_TAG))
+	else
+		VERSION ?= $(shell git rev-parse --short HEAD)
+	endif
+endif
+
+ifndef DATE
+	DATE := $(shell date -u +"%Y-%m-%dT%H:%M:%S%z")
+endif
+
+LDFLAGS += -s -w -X "main.version=$(VERSION)"
+
+.PHONY: all
+all: clean build
+
+.PHONY: clean
+clean:
+	$(GO) clean -i ./...
+	rm -rf $(DIST_DIRS)
+
+.PHONY: fmt
+fmt:
+	$(shell go env GOPATH)/bin/gofumpt -extra -w $(SOURCES)
+
+.PHONY: golangci-lint
+golangci-lint:
+	$(shell go env GOPATH)/bin/golangci-lint run
+
+.PHONY: lint
+lint: golangci-lint
+
+.PHONY: generate
+generate:
+	$(GO) generate $(GENERATE)
+
+.PHONY: test
+test:
+	$(shell go env GOPATH)/bin/gotestsum --no-color=false -- -coverprofile=coverage.out $(PACKAGES)
+	@$(GO) tool cover -html coverage.out -o coverage.html
+
+.PHONY: testacc
+testacc:
+	TF_ACC=1 $(shell go env GOPATH)/bin/gotestsum --no-color=false -- $(PACKAGES)
+
+.PHONY: build
+build: $(DIST)/$(EXECUTABLE)
+
+$(DIST)/$(EXECUTABLE): $(SOURCES)
+	GOOS=$(TARGETOS) GOARCH=$(TARGETARCH) GOARM=$(GOARM) $(GO) build -v -tags '$(TAGS)' -ldflags '-extldflags "-static" $(LDFLAGS)' -o $@ .
+
+$(DIST_DIRS):
+	mkdir -p $(DIST_DIRS)
+
+.PHONY: release
+release: goreleaser
+
+.PHONY: goreleaser
+goreleaser:
+	$(GO) run $(GORELEASER_PACKAGE) release --clean --skip=validate
+
+.PHONY: deps
+deps:
+	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(shell go env GOPATH)/bin $(GOLANGCI_LINT_PACKAGE_VERSION)
+	$(GO) mod download
+	$(GO) install $(GOFUMPT_PACKAGE)
+	$(GO) install $(GOTESTSUM_PACKAGE)
+	$(GO) install $(GORELEASER_PACKAGE)

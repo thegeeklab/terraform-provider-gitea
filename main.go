@@ -1,13 +1,33 @@
-package main // import "gitea.dev/terraform-provider-gitea"
+package main
 
 import (
-	"gitea.dev/terraform-provider-gitea/gitea"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/plugin"
+	"context"
+	"flag"
+	"log"
+
+	"github.com/thegeeklab/terraform-provider-gitea/internal/provider"
+
+	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 )
 
-var Version = "development"
+//go:generate go run github.com/opentofu/opentofu/cmd/tofu@v1.6.2 fmt -recursive ./examples/
+//go:generate go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@latest generate -provider-name gitea
+
+var version = "dev"
 
 func main() {
-	plugin.Serve(&plugin.ServeOpts{
-		ProviderFunc: gitea.Provider})
+	var debug bool
+
+	flag.BoolVar(&debug, "debug", false, "set to true to run the provider with support for debuggers like delve")
+	flag.Parse()
+
+	opts := providerserver.ServeOpts{
+		Address: "registry.terraform.io/thegeeklab/gitea",
+		Debug:   debug,
+	}
+
+	err := providerserver.Serve(context.Background(), provider.New(version), opts)
+	if err != nil {
+		log.Fatal(err.Error())
+	}
 }

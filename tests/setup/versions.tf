@@ -1,8 +1,7 @@
 terraform {
   required_providers {
     gitea = {
-      source  = "go-gitea/gitea"
-      version = "0.6.0"
+      source  = "thegeeklab/gitea"
     }
   }
   required_version = ">= 0.13"

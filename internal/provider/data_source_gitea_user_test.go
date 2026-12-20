@@ -1,0 +1,59 @@
+package provider
+
+import (
+	"fmt"
+	"testing"
+
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/terraform"
+)
+
+func TestAccDataSourceGiteaUser_basic(t *testing.T) {
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccDataGiteaUserConfigUsername(),
+				Check: resource.ComposeTestCheckFunc(
+					testAccDataSourceGiteaUser("data.gitea_user.foo"),
+				),
+			},
+			{
+				Config: testAccDataGiteaUserConfigUsername(),
+				Check: resource.ComposeTestCheckFunc(
+					testAccDataSourceGiteaUser("data.gitea_user.self"),
+				),
+			},
+		},
+	})
+}
+
+func testAccDataSourceGiteaUser(src string) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		user := s.RootModule().Resources[src]
+		userResource := user.Primary.Attributes
+
+		testAttributes := []string{
+			"username",
+		}
+
+		for _, attribute := range testAttributes {
+			if userResource[attribute] != "test01" {
+				return fmt.Errorf("Expected user's parameter `%s` to be: %s, but got: `%s`", attribute, userResource[attribute], "test01")
+			}
+		}
+
+		return nil
+	}
+}
+
+func testAccDataGiteaUserConfigUsername() string {
+	return `
+data "gitea_user" "foo" {
+  username = "test01"
+}
+data "gitea_user" "self" {
+}
+`
+}

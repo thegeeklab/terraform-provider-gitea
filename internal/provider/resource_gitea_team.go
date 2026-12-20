@@ -1,0 +1,509 @@
+package provider
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"sort"
+	"strconv"
+	"strings"
+
+	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+)
+
+var (
+	_ resource.Resource                = &GiteaTeamResource{}
+	_ resource.ResourceWithImportState = &GiteaTeamResource{}
+)
+
+func NewGiteaTeamResource() resource.Resource {
+	return &GiteaTeamResource{}
+}
+
+type GiteaTeamResource struct {
+	client *gitea.Client
+}
+
+type GiteaTeamResourceModel struct {
+	ID                     types.String `tfsdk:"id"`
+	Name                   types.String `tfsdk:"name"`
+	Organisation           types.String `tfsdk:"organisation"`
+	Description            types.String `tfsdk:"description"`
+	Permission             types.String `tfsdk:"permission"`
+	CanCreateRepos         types.Bool   `tfsdk:"can_create_repos"`
+	IncludeAllRepositories types.Bool   `tfsdk:"include_all_repositories"`
+	Units                  types.String `tfsdk:"units"`
+	UnitsMap               types.Map    `tfsdk:"units_map"`
+	Repositories           types.List   `tfsdk:"repositories"`
+}
+
+func (r *GiteaTeamResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_team"
+}
+
+func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Description: "`gitea_team` manages Team that are part of an organisation.",
+		Attributes: map[string]schema.Attribute{
+			"id": schema.StringAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"name": schema.StringAttribute{
+				Required:    true,
+				Description: "Name of the Team",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplace(),
+				},
+			},
+			"organisation": schema.StringAttribute{
+				Required:    true,
+				Description: "The organisation which this Team is part of.",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplace(),
+				},
+			},
+			"description": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Default:     stringdefault.StaticString(""),
+				Description: "Description of the Team",
+			},
+			"permission": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString(""),
+				Description: "Permissions associated with this Team\n" +
+					"Can be `none`, `read`, `write`, `admin` or `owner`",
+			},
+			"can_create_repos": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Flag if the Teams members should be able to create Rpositories in the Organisation",
+			},
+			"include_all_repositories": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Flag if the Teams members should have access to all Repositories in the Organisation",
+			},
+			"units": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString("[repo.code, repo.issues, repo.ext_issues, repo.wiki, repo.pulls, repo.releases, repo.projects, repo.ext_wiki, repo.actions, repo.packages]"),
+				Description: "List of types of Repositories that should be allowed to be created from Team members.\n" +
+					"Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`",
+			},
+			"units_map": schema.MapAttribute{
+				ElementType: types.StringType,
+				Optional:    true,
+				Computed:    true,
+				Description: "Map of repository units to their permissions",
+				PlanModifiers: []planmodifier.Map{
+					mapplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"repositories": schema.ListAttribute{
+				ElementType: types.StringType,
+				Optional:    true,
+				Computed:    true,
+				Description: "List of Repositories that should be part of this team",
+				PlanModifiers: []planmodifier.List{
+					listplanmodifier.UseStateForUnknown(),
+				},
+			},
+		},
+	}
+}
+
+func (r *GiteaTeamResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
+	if req.ProviderData == nil {
+		return
+	}
+
+	client, ok := req.ProviderData.(*gitea.Client)
+	if !ok {
+		resp.Diagnostics.AddError(
+			"Unexpected Resource Configure Type",
+			fmt.Sprintf("Expected *gitea.Client, got: %T. Please report this issue to the provider developers.", req.ProviderData),
+		)
+
+		return
+	}
+
+	r.client = client
+}
+
+func (r *GiteaTeamResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	var data GiteaTeamResourceModel
+
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	units, unitsMap := buildTeamUnits(ctx, data)
+
+	opts := gitea.CreateTeamOption{
+		Name:                    data.Name.ValueString(),
+		Description:             data.Description.ValueString(),
+		Permission:              gitea.AccessMode(data.Permission.ValueString()),
+		CanCreateOrgRepo:        data.CanCreateRepos.ValueBool(),
+		IncludesAllRepositories: data.IncludeAllRepositories.ValueBool(),
+		Units:                   units,
+		UnitsMap:                unitsMap,
+	}
+
+	team, _, err := r.client.CreateTeam(data.Organisation.ValueString(), opts)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to create team", err.Error())
+		return
+	}
+
+	if !data.IncludeAllRepositories.ValueBool() {
+		if err := r.setTeamRepositories(team, data.Organisation.ValueString(), listToStringSlice(ctx, data.Repositories), false); err != nil {
+			resp.Diagnostics.AddError("Failed to set team repositories", err.Error())
+			return
+		}
+	}
+
+	repositories, err := getTeamRepositoryNames(r.client, team.ID)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read team repositories", err.Error())
+		return
+	}
+
+	resp.Diagnostics.Append(setTeamResourceData(ctx, team, repositories, &data)...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
+}
+
+func (r *GiteaTeamResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	var data GiteaTeamResourceModel
+
+	resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	id, err := strconv.ParseInt(data.ID.ValueString(), 10, 64)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to parse team ID", err.Error())
+		return
+	}
+
+	team, respGet, err := r.client.GetTeam(id)
+	if err != nil {
+		if respGet != nil && respGet.StatusCode == http.StatusNotFound {
+			resp.State.RemoveResource(ctx)
+			return
+		}
+		resp.Diagnostics.AddError("Failed to read team", err.Error())
+		return
+	}
+
+	repositories, err := getTeamRepositoryNames(r.client, team.ID)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read team repositories", err.Error())
+		return
+	}
+
+	resp.Diagnostics.Append(setTeamResourceData(ctx, team, repositories, &data)...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
+}
+
+func (r *GiteaTeamResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	var data GiteaTeamResourceModel
+
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	id, err := strconv.ParseInt(data.ID.ValueString(), 10, 64)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to parse team ID", err.Error())
+		return
+	}
+
+	team, respGet, err := r.client.GetTeam(id)
+	if err != nil {
+		if respGet != nil && respGet.StatusCode == http.StatusNotFound {
+			r.createFromModel(ctx, data, resp)
+			return
+		}
+		resp.Diagnostics.AddError("Failed to read team", err.Error())
+		return
+	}
+
+	description := data.Description.ValueString()
+	canCreateRepo := data.CanCreateRepos.ValueBool()
+	includeAllRepos := data.IncludeAllRepositories.ValueBool()
+
+	units, unitsMap := buildTeamUnits(ctx, data)
+
+	opts := gitea.EditTeamOption{
+		Name:                    data.Name.ValueString(),
+		Description:             &description,
+		Permission:              gitea.AccessMode(data.Permission.ValueString()),
+		CanCreateOrgRepo:        &canCreateRepo,
+		IncludesAllRepositories: &includeAllRepos,
+		Units:                   units,
+		UnitsMap:                unitsMap,
+	}
+
+	if _, err := r.client.EditTeam(id, opts); err != nil {
+		resp.Diagnostics.AddError("Failed to update team", err.Error())
+		return
+	}
+
+	if !includeAllRepos {
+		if err := r.setTeamRepositories(team, data.Organisation.ValueString(), listToStringSlice(ctx, data.Repositories), true); err != nil {
+			resp.Diagnostics.AddError("Failed to set team repositories", err.Error())
+			return
+		}
+	}
+
+	team, _, err = r.client.GetTeam(id)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read team", err.Error())
+		return
+	}
+
+	repositories, err := getTeamRepositoryNames(r.client, team.ID)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read team repositories", err.Error())
+		return
+	}
+
+	resp.Diagnostics.Append(setTeamResourceData(ctx, team, repositories, &data)...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
+}
+
+func (r *GiteaTeamResource) createFromModel(ctx context.Context, data GiteaTeamResourceModel, resp *resource.UpdateResponse) {
+	units, unitsMap := buildTeamUnits(ctx, data)
+
+	opts := gitea.CreateTeamOption{
+		Name:                    data.Name.ValueString(),
+		Description:             data.Description.ValueString(),
+		Permission:              gitea.AccessMode(data.Permission.ValueString()),
+		CanCreateOrgRepo:        data.CanCreateRepos.ValueBool(),
+		IncludesAllRepositories: data.IncludeAllRepositories.ValueBool(),
+		Units:                   units,
+		UnitsMap:                unitsMap,
+	}
+
+	team, _, err := r.client.CreateTeam(data.Organisation.ValueString(), opts)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to create team", err.Error())
+		return
+	}
+
+	if !data.IncludeAllRepositories.ValueBool() {
+		if err := r.setTeamRepositories(team, data.Organisation.ValueString(), listToStringSlice(ctx, data.Repositories), false); err != nil {
+			resp.Diagnostics.AddError("Failed to set team repositories", err.Error())
+			return
+		}
+	}
+
+	repositories, err := getTeamRepositoryNames(r.client, team.ID)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read team repositories", err.Error())
+		return
+	}
+
+	resp.Diagnostics.Append(setTeamResourceData(ctx, team, repositories, &data)...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
+}
+
+func (r *GiteaTeamResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	var data GiteaTeamResourceModel
+
+	resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	id, err := strconv.ParseInt(data.ID.ValueString(), 10, 64)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to parse team ID", err.Error())
+		return
+	}
+
+	respDelete, err := r.client.DeleteTeam(id)
+	if err != nil && (respDelete == nil || respDelete.StatusCode != http.StatusNotFound) {
+		resp.Diagnostics.AddError("Failed to delete team", err.Error())
+	}
+}
+
+func (r *GiteaTeamResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
+}
+
+func (r *GiteaTeamResource) setTeamRepositories(team *gitea.Team, org string, desired []string, update bool) error {
+	repositories := make(map[string]bool)
+	for _, repo := range desired {
+		if repo != "" {
+			repositories[repo] = true
+		}
+	}
+
+	if update {
+		for page := 1; page <= maxPaginatedPages; page++ {
+			existingRepositories, _, err := r.client.ListTeamRepositories(team.ID, gitea.ListTeamRepositoriesOptions{
+				ListOptions: gitea.ListOptions{
+					Page:     page,
+					PageSize: 50,
+				},
+			})
+			if err != nil {
+				return fmt.Errorf("error listing team repositories: %w", err)
+			}
+			if len(existingRepositories) == 0 {
+				break
+			}
+
+			for _, exr := range existingRepositories {
+				_, exists := repositories[exr.Name]
+				if exists {
+					repositories[exr.Name] = false
+				} else {
+					if _, err := r.client.RemoveTeamRepository(team.ID, org, exr.Name); err != nil {
+						return fmt.Errorf("error removing team repository %q: %w", exr.Name, err)
+					}
+				}
+			}
+		}
+	}
+
+	for repo, flag := range repositories {
+		if flag {
+			if _, err := r.client.AddTeamRepository(team.ID, org, repo); err != nil {
+				return fmt.Errorf("error adding team repository %q: %w", repo, err)
+			}
+		}
+	}
+
+	return nil
+}
+
+func buildTeamUnits(ctx context.Context, data GiteaTeamResourceModel) ([]gitea.RepoUnitType, map[string]string) {
+	var units []gitea.RepoUnitType
+	var unitsMap map[string]string
+
+	if !data.UnitsMap.IsNull() && !data.UnitsMap.IsUnknown() {
+		unitsMap = make(map[string]string)
+
+		for key, val := range data.UnitsMap.Elements() {
+			permission := ""
+			if v, ok := val.(types.String); ok {
+				permission = v.ValueString()
+			}
+			unitsMap[key] = permission
+			if permission != "none" {
+				units = append(units, gitea.RepoUnitType(key))
+			}
+		}
+	} else {
+		unitsString := data.Units.ValueString()
+		for _, unit := range []struct {
+			key  string
+			enum gitea.RepoUnitType
+		}{
+			{"repo.code", gitea.RepoUnitCode},
+			{"repo.issues", gitea.RepoUnitIssues},
+			{"repo.ext_issues", gitea.RepoUnitExtIssues},
+			{"repo.wiki", gitea.RepoUnitWiki},
+			{"repo.pulls", gitea.RepoUnitPulls},
+			{"repo.releases", gitea.RepoUnitReleases},
+			{"repo.ext_wiki", gitea.RepoUnitExtWiki},
+			{"repo.projects", gitea.RepoUnitProjects},
+			{"repo.actions", gitea.RepoUnitActions},
+			{"repo.packages", gitea.RepoUnitPackages},
+		} {
+			if strings.Contains(unitsString, unit.key) {
+				units = append(units, unit.enum)
+			}
+		}
+	}
+
+	return units, unitsMap
+}
+
+func getTeamRepositoryNames(client *gitea.Client, teamID int64) ([]string, error) {
+	repos, err := collectPaginated(func(page int) ([]*gitea.Repository, error) {
+		items, _, callErr := client.ListTeamRepositories(teamID, gitea.ListTeamRepositoriesOptions{
+			ListOptions: gitea.ListOptions{
+				Page:     page,
+				PageSize: 50,
+			},
+		})
+		return items, callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	repositories := make([]string, 0, len(repos))
+	for _, repo := range repos {
+		repositories = append(repositories, repo.Name)
+	}
+
+	sort.Strings(repositories)
+
+	return repositories, nil
+}
+
+func setTeamResourceData(ctx context.Context, team *gitea.Team, repositories []string, data *GiteaTeamResourceModel) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	if team.Organization != nil {
+		data.Organisation = types.StringValue(team.Organization.Name)
+	} else if data.Organisation.IsNull() || data.Organisation.IsUnknown() {
+		data.Organisation = types.StringValue("")
+	}
+
+	data.ID = types.StringValue(fmt.Sprintf("%d", team.ID))
+	data.CanCreateRepos = types.BoolValue(team.CanCreateOrgRepo)
+	data.Description = types.StringValue(team.Description)
+	data.Name = types.StringValue(team.Name)
+	data.Permission = types.StringValue(string(team.Permission))
+	data.IncludeAllRepositories = types.BoolValue(team.IncludesAllRepositories)
+	data.Units = types.StringValue(fmt.Sprintf("%v", team.Units))
+
+	if !data.UnitsMap.IsNull() && !data.UnitsMap.IsUnknown() {
+		stateMap := make(map[string]attr.Value, len(data.UnitsMap.Elements()))
+		for key := range data.UnitsMap.Elements() {
+			apiVal := "none"
+			if team.UnitsMap != nil {
+				if v, exists := team.UnitsMap[key]; exists {
+					apiVal = v
+				}
+			}
+			stateMap[key] = types.StringValue(apiVal)
+		}
+		unitsMap, d := types.MapValue(types.StringType, stateMap)
+		diags.Append(d...)
+		data.UnitsMap = unitsMap
+	} else {
+		data.UnitsMap = types.MapNull(types.StringType)
+	}
+
+	data.Repositories = sortedStringSliceToListValue(ctx, repositories)
+
+	return diags
+}

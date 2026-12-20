@@ -1,0 +1,17 @@
+---
+when:
+  - event: [pull_request, tag]
+  - event: [push, manual]
+    branch:
+      - ${CI_REPO_DEFAULT_BRANCH}
+
+steps:
+  - name: lint
+    image: docker.io/library/golang:1.26.11
+    commands:
+      - make deps lint
+
+  - name: test
+    image: docker.io/library/golang:1.26.11
+    commands:
+      - make deps test

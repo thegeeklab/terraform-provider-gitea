@@ -15,8 +15,7 @@ description: |-
 terraform {
   required_providers {
     gitea = {
-      source  = "go-gitea/gitea"
-      version = "0.6.0"
+      source = "thegeeklab/gitea"
     }
   }
 }
@@ -43,9 +42,9 @@ provider "gitea" {
 
 ### Optional
 
-- `base_url` (String) The Gitea Base API URL
-- `cacert_file` (String) A file containing the ca certificate to use in case ssl certificate is not from a standard chain
-- `insecure` (Boolean) Disable SSL verification of API calls
-- `password` (String) Password in case of using basic auth
-- `token` (String) The application token used to connect to Gitea.
-- `username` (String) Username in case of using basic auth
+- `base_url` (String) The Gitea Base API URL.
+- `cacert_file` (String) A file containing the ca certificate to use in case ssl certificate is not from a standard chain.
+- `insecure` (Boolean) Disable SSL verification of API calls.
+- `password` (String, Sensitive) Password in case of using basic auth.
+- `token` (String, Sensitive) The application token used to connect to Gitea.
+- `username` (String, Sensitive) Username in case of using basic auth.
