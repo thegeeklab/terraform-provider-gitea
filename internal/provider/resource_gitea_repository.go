@@ -154,17 +154,23 @@ func repositoryResourceSchema() schema.Schema {
 			},
 			"gitignores": schema.StringAttribute{
 				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString(""),
 				Description: "A specific gitignore that should be committed to the repository " +
 					"on creation if `auto_init` is set to `true`\n" +
 					"Need to exist in the gitea instance",
 			},
 			"license": schema.StringAttribute{
 				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString(""),
 				Description: "The license under which the source code of this repository should be.\n" +
 					"Need to exist in the gitea instance",
 			},
 			"readme": schema.StringAttribute{
 				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString(""),
 			},
 			"description": schema.StringAttribute{
 				Optional:    true,
@@ -310,6 +316,8 @@ func repositoryResourceSchema() schema.Schema {
 			},
 			"migration_service_auth_username": schema.StringAttribute{
 				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString(""),
 			},
 			"migration_service_auth_password": schema.StringAttribute{
 				Optional:  true,
@@ -347,6 +355,8 @@ func repositoryResourceSchema() schema.Schema {
 			},
 			"migration_lfs_endpoint": schema.StringAttribute{
 				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString(""),
 			},
 			"clone_url": schema.StringAttribute{
 				Computed: true,
@@ -441,6 +451,15 @@ func (r *GiteaRepositoryResource) UpgradeState(_ context.Context) map[int64]reso
 				if data.IssueLabels.IsNull() {
 					data.IssueLabels = types.StringValue("Default")
 				}
+				if data.Gitignores.IsNull() {
+					data.Gitignores = types.StringValue("")
+				}
+				if data.License.IsNull() {
+					data.License = types.StringValue("")
+				}
+				if data.Readme.IsNull() {
+					data.Readme = types.StringValue("")
+				}
 				if data.Description.IsNull() {
 					data.Description = types.StringValue("")
 				}
@@ -506,6 +525,12 @@ func (r *GiteaRepositoryResource) UpgradeState(_ context.Context) map[int64]reso
 				}
 				if data.MigrationMirrorInterval.IsNull() {
 					data.MigrationMirrorInterval = types.StringValue("8h0m0s")
+				}
+				if data.MigrationServiceAuthName.IsNull() {
+					data.MigrationServiceAuthName = types.StringValue("")
+				}
+				if data.MigrationLFSEndpoint.IsNull() {
+					data.MigrationLFSEndpoint = types.StringValue("")
 				}
 
 				data.MigrationCloneAddress = migrateLegacyMigrationCloneAddresseValue(data.MigrationCloneAddresse, data.MigrationCloneAddress)
