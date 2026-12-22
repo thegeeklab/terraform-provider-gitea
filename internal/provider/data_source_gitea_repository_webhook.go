@@ -4,11 +4,13 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"code.gitea.io/sdk/gitea"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -23,7 +25,7 @@ type GiteaRepositoryWebhookDataSource struct {
 }
 
 type GiteaRepositoryWebhookDataSourceModel struct {
-	ID                  types.Int64  `tfsdk:"id"`
+	ID                  types.String `tfsdk:"id"`
 	Username            types.String `tfsdk:"username"`
 	Name                types.String `tfsdk:"name"`
 	Type                types.String `tfsdk:"type"`
@@ -59,9 +61,12 @@ func (d *GiteaRepositoryWebhookDataSource) Schema(_ context.Context, _ datasourc
 				Required:    true,
 				Description: "Repository name",
 			},
-			"id": schema.Int64Attribute{
+			"id": schema.StringAttribute{
 				Required:    true,
 				Description: "Webhook ID",
+				Validators: []validator.String{
+					validateIntegerString{},
+				},
 			},
 			"type": schema.StringAttribute{
 				Computed:    true,
@@ -145,7 +150,11 @@ func (d *GiteaRepositoryWebhookDataSource) Read(ctx context.Context, req datasou
 
 	owner := strings.ToLower(data.Username.ValueString())
 	repo := strings.ToLower(data.Name.ValueString())
-	id := data.ID.ValueInt64()
+	id, err := strconv.ParseInt(data.ID.ValueString(), 10, 64)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read repository webhook", fmt.Sprintf("invalid webhook ID %q: %s", data.ID.ValueString(), err.Error()))
+		return
+	}
 
 	hook, respGet, err := d.client.GetRepoHook(owner, repo, id)
 	if err != nil {
@@ -157,7 +166,7 @@ func (d *GiteaRepositoryWebhookDataSource) Read(ctx context.Context, req datasou
 		return
 	}
 
-	data.ID = types.Int64Value(hook.ID)
+	data.ID = types.StringValue(fmt.Sprintf("%d", hook.ID))
 	data.Username = types.StringValue(owner)
 	data.Name = types.StringValue(repo)
 	data.Type = types.StringValue(hook.Type)

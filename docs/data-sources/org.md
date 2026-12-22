@@ -24,7 +24,7 @@ description: |-
 - `avatar_url` (String)
 - `description` (String)
 - `full_name` (String)
-- `id` (Number) The ID of this resource.
+- `id` (String) The ID of this resource.
 - `location` (String)
 - `visibility` (String)
 - `website` (String)

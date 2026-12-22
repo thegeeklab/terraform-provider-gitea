@@ -17,7 +17,7 @@ Fetches details of a specific repository webhook.
 
 ### Required
 
-- `id` (Number) Webhook ID
+- `id` (String) Webhook ID
 - `name` (String) Repository name
 - `username` (String) Owner of the repository
 

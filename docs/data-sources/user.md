@@ -25,7 +25,7 @@ description: |-
 - `created` (String)
 - `email` (String)
 - `full_name` (String)
-- `id` (Number) The ID of this resource.
+- `id` (String) The ID of this resource.
 - `is_admin` (Boolean)
 - `language` (String)
 - `last_login` (String)

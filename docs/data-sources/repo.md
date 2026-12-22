@@ -31,7 +31,7 @@ description: |-
 - `forks` (Number)
 - `full_name` (String)
 - `html_url` (String)
-- `id` (Number) The ID of this resource.
+- `id` (String) The ID of this resource.
 - `mirror` (Boolean)
 - `open_issue_count` (Number)
 - `permission_admin` (Boolean)

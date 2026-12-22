@@ -3,10 +3,12 @@ package provider
 import (
 	"context"
 	"fmt"
+	"strconv"
 
 	"code.gitea.io/sdk/gitea"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -21,7 +23,7 @@ type GiteaTeamDataSource struct {
 }
 
 type GiteaTeamDataSourceModel struct {
-	ID                     types.Int64  `tfsdk:"id"`
+	ID                     types.String `tfsdk:"id"`
 	Name                   types.String `tfsdk:"name"`
 	Organisation           types.String `tfsdk:"organisation"`
 	Description            types.String `tfsdk:"description"`
@@ -39,8 +41,12 @@ func (d *GiteaTeamDataSource) Metadata(_ context.Context, req datasource.Metadat
 func (d *GiteaTeamDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Attributes: map[string]schema.Attribute{
-			"id": schema.Int64Attribute{
-				Required: true,
+			"id": schema.StringAttribute{
+				Required:    true,
+				Description: "The team ID.",
+				Validators: []validator.String{
+					validateIntegerString{},
+				},
 			},
 			"name": schema.StringAttribute{
 				Computed: true,
@@ -99,7 +105,11 @@ func (d *GiteaTeamDataSource) Read(ctx context.Context, req datasource.ReadReque
 		return
 	}
 
-	id := data.ID.ValueInt64()
+	id, err := strconv.ParseInt(data.ID.ValueString(), 10, 64)
+	if err != nil {
+		resp.Diagnostics.AddError("Failed to read team", fmt.Sprintf("invalid team ID %q: %s", data.ID.ValueString(), err.Error()))
+		return
+	}
 
 	team, _, err := d.client.GetTeam(id)
 	if err != nil {
@@ -107,7 +117,7 @@ func (d *GiteaTeamDataSource) Read(ctx context.Context, req datasource.ReadReque
 		return
 	}
 
-	data.ID = types.Int64Value(team.ID)
+	data.ID = types.StringValue(fmt.Sprintf("%d", team.ID))
 	data.Name = types.StringValue(team.Name)
 	data.Description = types.StringValue(team.Description)
 	data.Permission = types.StringValue(string(team.Permission))
