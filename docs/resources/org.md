@@ -3,15 +3,15 @@
 page_title: "gitea_org Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_org manages a gitea organisation.
-  Organisations are a way to group repositories and abstract permission management in a gitea instance.
+  gitea_org manages a Gitea organization.
+  Organizations are a way to group repositories and abstract permission management in a Gitea instance.
 ---
 
 # gitea_org (Resource)
 
-`gitea_org` manages a gitea organisation.
+`gitea_org` manages a Gitea organization.
 
-Organisations are a way to group repositories and abstract permission management in a gitea instance.
+Organizations are a way to group repositories and abstract permission management in a Gitea instance.
 
 ## Example Usage
 
@@ -31,19 +31,19 @@ resource "gitea_repository" "example" {
 
 ### Required
 
-- `name` (String) The name of the organisation without spaces.
+- `name` (String) The name of the organization without spaces.
 
 ### Optional
 
-- `description` (String) A description of this organisation.
-- `full_name` (String) The display name of the organisation. Defaults to the value of `name`.
-- `location` (String)
-- `repo_admin_change_team_access` (Boolean)
-- `visibility` (String) Visibility of the organisation. Can be `public`, `limited` or `private`.
-- `website` (String) A link to a website with more information about this organisation.
+- `description` (String) A description of this organization.
+- `full_name` (String) The display name of the organization. Defaults to the value of `name`.
+- `location` (String) The location of the organization.
+- `repo_admin_change_team_access` (Boolean) Whether repository admins can change team access permissions.
+- `visibility` (String) The visibility of the organization. Can be `public`, `limited` or `private`.
+- `website` (String) A link to a website with more information about this organization.
 
 ### Read-Only
 
-- `avatar_url` (String)
-- `id` (String) The ID of this resource.
-- `repos` (List of String) List of all Repositories that are part of this organisation
+- `avatar_url` (String) The avatar URL.
+- `id` (String) The organization ID.
+- `repos` (List of String) The list of all repositories that are part of this organization.

@@ -3,12 +3,12 @@
 page_title: "gitea_team Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Gets a single team.
 ---
 
 # gitea_team (Data Source)
 
-
+Gets a single team.
 
 
 
@@ -21,11 +21,11 @@ description: |-
 
 ### Read-Only
 
-- `can_create_repos` (Boolean)
-- `description` (String)
-- `include_all_repositories` (Boolean)
-- `name` (String)
-- `organisation` (String)
-- `permission` (String)
-- `units` (List of String)
-- `units_map` (Map of String) Map of repository units to their permissions
+- `can_create_repos` (Boolean) Whether the team can create repositories.
+- `description` (String) The team description.
+- `include_all_repositories` (Boolean) Whether the team includes all repositories.
+- `name` (String) The team name.
+- `organisation` (String) The organization name.
+- `permission` (String) The team permission.
+- `units` (List of String) The repository units enabled for the team.
+- `units_map` (Map of String) The map of repository units to their permissions.

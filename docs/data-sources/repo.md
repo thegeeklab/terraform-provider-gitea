@@ -3,12 +3,12 @@
 page_title: "gitea_repo Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Fetches a repository by owner and name.
 ---
 
 # gitea_repo (Data Source)
 
-
+Fetches a repository by owner and name.
 
 
 
@@ -17,30 +17,30 @@ description: |-
 
 ### Required
 
-- `name` (String)
-- `username` (String)
+- `name` (String) The repository name.
+- `username` (String) The repository owner.
 
 ### Read-Only
 
-- `clone_url` (String)
-- `created` (String)
-- `default_branch` (String)
-- `default_merge_style` (String) Default merge style for pull requests in the repository
-- `description` (String)
-- `fork` (Boolean)
-- `forks` (Number)
-- `full_name` (String)
-- `html_url` (String)
-- `id` (String) The ID of this resource.
-- `mirror` (Boolean)
-- `open_issue_count` (Number)
-- `permission_admin` (Boolean)
-- `permission_pull` (Boolean)
-- `permission_push` (Boolean)
-- `private` (Boolean)
-- `size` (Number)
-- `ssh_url` (String)
-- `stars` (Number)
-- `updated` (String)
-- `watchers` (Number)
-- `website` (String)
+- `clone_url` (String) The repository clone URL.
+- `created` (String) The creation timestamp.
+- `default_branch` (String) The repository default branch.
+- `default_merge_style` (String) The default merge style for pull requests in the repository.
+- `description` (String) The repository description.
+- `fork` (Boolean) Whether the repository is a fork.
+- `forks` (Number) The number of forks of the repository.
+- `full_name` (String) The repository full name.
+- `html_url` (String) The repository HTML URL.
+- `id` (String) The repository ID.
+- `mirror` (Boolean) Whether the repository is a mirror.
+- `open_issue_count` (Number) The number of open issues in the repository.
+- `permission_admin` (Boolean) Whether the user has admin permissions on the repository.
+- `permission_pull` (Boolean) Whether the user has pull permissions on the repository.
+- `permission_push` (Boolean) Whether the user has push permissions on the repository.
+- `private` (Boolean) Whether the repository is private.
+- `size` (Number) The repository size.
+- `ssh_url` (String) The repository SSH URL.
+- `stars` (Number) The number of stars on the repository.
+- `updated` (String) The last update timestamp.
+- `watchers` (Number) The number of watchers on the repository.
+- `website` (String) The repository website URL.

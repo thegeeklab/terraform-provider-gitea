@@ -4,14 +4,14 @@ page_title: "gitea_repository_key Resource - gitea"
 subcategory: ""
 description: |-
   gitea_repository_key manages a deploy key for a single gitea_repository.
-  Every key needs a unique name and unique key, i.e. no key can be added twice to the same repo
+  Every key needs a unique name and unique key, i.e. no key can be added twice to the same repo.
 ---
 
 # gitea_repository_key (Resource)
 
-`gitea_repository_key` manages a deploy key for a single gitea_repository.
+`gitea_repository_key` manages a deploy key for a single `gitea_repository`.
 
-Every key needs a unique name and unique key, i.e. no key can be added twice to the same repo
+Every key needs a unique name and unique key, i.e. no key can be added twice to the same repo.
 
 ## Example Usage
 
@@ -47,14 +47,14 @@ resource "gitea_repository_key" "example" {
 
 ### Required
 
-- `key` (String) Armored SSH key to add
-- `repository` (Number) The ID of the repository where the deploy key belongs to
-- `title` (String) Name of the deploy key
+- `key` (String) The armored SSH key to add.
+- `repository` (Number) The ID of the repository where the deploy key belongs to.
+- `title` (String) The name of the deploy key.
 
 ### Optional
 
-- `read_only` (Boolean) Whether this key has read or read/write access
+- `read_only` (Boolean) Whether this key has read or read/write access.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The deploy key ID.

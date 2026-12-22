@@ -30,9 +30,9 @@ Import expects the resource ID in the form `owner:repo:workflow_id`.
 
 ### Read-Only
 
-- `created_at` (String)
-- `id` (String) The ID of this resource.
+- `created_at` (String) The creation timestamp.
+- `id` (String) The resource ID.
 - `name` (String) The workflow display name.
 - `path` (String) The workflow file path.
 - `state` (String) The workflow state returned by Gitea.
-- `updated_at` (String)
+- `updated_at` (String) The last update timestamp.

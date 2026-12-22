@@ -21,11 +21,11 @@ Creates and returns an Actions runner registration token for the selected scope.
 
 ### Optional
 
-- `org` (String) The organisation, when `scope = "org"`.
-- `repository` (String) The repository name, when `scope = "repo"`.
-- `repository_owner` (String) The repository owner, when `scope = "repo"`.
+- `org` (String) The organization, when `scope = "org"`.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The Actions runner registration token resource ID.
 - `token` (String, Sensitive) The runner registration token.

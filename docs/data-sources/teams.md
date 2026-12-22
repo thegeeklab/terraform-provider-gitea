@@ -3,12 +3,12 @@
 page_title: "gitea_teams Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Lists the teams of an organization.
 ---
 
 # gitea_teams (Data Source)
 
-
+Lists the teams of an organization.
 
 
 
@@ -17,12 +17,12 @@ description: |-
 
 ### Required
 
-- `organisation` (String) The organisation whose teams to list.
+- `organisation` (String) The organization whose teams to list.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `teams` (List of Object) (see [below for nested schema](#nestedatt--teams))
+- `id` (String) The resource ID.
+- `teams` (List of Object) The list of teams. (see [below for nested schema](#nestedatt--teams))
 
 <a id="nestedatt--teams"></a>
 ### Nested Schema for `teams`

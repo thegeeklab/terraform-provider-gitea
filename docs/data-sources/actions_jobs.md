@@ -21,17 +21,17 @@ Lists Actions jobs for the selected scope.
 
 ### Optional
 
-- `org` (String) The organisation, when `scope = "org"`.
-- `repository` (String) The repository name, when `scope = "repo"`.
-- `repository_owner` (String) The repository owner, when `scope = "repo"`.
-- `run_id` (Number) For `scope = "repo"`, list jobs for a specific run.
-- `status` (String) Filter jobs by status.
+- `org` (String) The organization, when `scope = "org"`.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
+- `run_id` (Number) The run ID to list jobs for, when `scope = "repo"`.
+- `status` (String) The status to filter jobs by.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The Actions jobs resource ID.
 - `jobs` (List of Object) The matching Actions jobs. (see [below for nested schema](#nestedatt--jobs))
-- `total_count` (Number)
+- `total_count` (Number) The total number of jobs returned.
 
 <a id="nestedatt--jobs"></a>
 ### Nested Schema for `jobs`

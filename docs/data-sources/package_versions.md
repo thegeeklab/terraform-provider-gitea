@@ -23,8 +23,8 @@ Lists all versions of a package.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `versions` (List of Object) All discovered versions for the package. (see [below for nested schema](#nestedatt--versions))
+- `id` (String) The package versions resource ID.
+- `versions` (List of Object) The discovered package versions. (see [below for nested schema](#nestedatt--versions))
 
 <a id="nestedatt--versions"></a>
 ### Nested Schema for `versions`

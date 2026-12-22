@@ -36,9 +36,9 @@ resource "gitea_repository_branch" "test-branch" {
 
 ### Required
 
-- `name` (String) The name of the created branch
-- `repository` (Number) The ID of the target repository
+- `name` (String) The name of the created branch.
+- `repository` (Number) The ID of the target repository.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The branch ID.

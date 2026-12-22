@@ -4,19 +4,19 @@ page_title: "gitea_git_hook Resource - gitea"
 subcategory: ""
 description: |-
   gitea_git_hook manages git hooks on a repository.
-  import is currently not supported
-  WARNING: using this resource requires to enable server side hooks which are known to cause security issues https://github.com/go-gitea/gitea/pull/13058!
-  if you want to proceed, you need to enable server side hooks as stated here https://docs.gitea.com/administration/config-cheat-sheet/#security-security
+  Import is currently not supported.
+  WARNING: Using this resource requires to enable server side hooks which are known to cause security issues https://github.com/go-gitea/gitea/pull/13058.
+  If you want to proceed, you need to enable server side hooks as stated here https://docs.gitea.com/administration/config-cheat-sheet/#security-security.
 ---
 
 # gitea_git_hook (Resource)
 
 `gitea_git_hook` manages git hooks on a repository.
-import is currently not supported
+Import is currently not supported.
 
-WARNING: using this resource requires to enable server side hooks which are known to cause [security issues](https://github.com/go-gitea/gitea/pull/13058)!
+WARNING: Using this resource requires to enable server side hooks which are known to cause [security issues](https://github.com/go-gitea/gitea/pull/13058).
 
-if you want to proceed, you need to enable server side hooks as stated [here](https://docs.gitea.com/administration/config-cheat-sheet/#security-security)
+If you want to proceed, you need to enable server side hooks as stated [here](https://docs.gitea.com/administration/config-cheat-sheet/#security-security).
 
 ## Example Usage
 
@@ -43,11 +43,11 @@ resource "gitea_git_hook" "org_repo_post_receive" {
 
 ### Required
 
-- `content` (String) Content of the git hook
-- `name` (String) Name of the git hook to configure
-- `repo` (String) The repository that this hook belongs too.
-- `user` (String) The user (or organisation) owning the repo this hook belongs too
+- `content` (String) The content of the git hook.
+- `name` (String) The name of the git hook to configure.
+- `repo` (String) The repository name.
+- `user` (String) The repository owner.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The git hook ID.

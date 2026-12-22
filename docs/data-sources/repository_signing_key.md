@@ -17,11 +17,11 @@ Fetches repository signing keys.
 
 ### Required
 
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
 - `gpg_public_key` (String) The repository GPG signing key, if available.
-- `id` (String) The ID of this resource.
+- `id` (String) The resource ID.
 - `ssh_public_key` (String) The repository SSH signing key, if available.

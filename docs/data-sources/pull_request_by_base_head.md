@@ -19,12 +19,12 @@ Fetches a pull request by base and head branch names.
 
 - `base_ref` (String) The base branch name.
 - `head_ref` (String) The head branch name.
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The pull request resource ID.
 - `pull_request` (List of Object) The matching pull request. (see [below for nested schema](#nestedatt--pull_request))
 
 <a id="nestedatt--pull_request"></a>

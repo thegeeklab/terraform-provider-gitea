@@ -23,13 +23,13 @@ Fetches metadata for a single repository Actions artifact.
 
 ### Read-Only
 
-- `archive_download_url` (String)
-- `created_at` (String)
-- `expired` (Boolean)
-- `expires_at` (String)
-- `id` (String) The ID of this resource.
-- `name` (String)
-- `size_in_bytes` (Number)
-- `updated_at` (String)
-- `url` (String)
-- `workflow_run_id` (Number)
+- `archive_download_url` (String) The archive download URL.
+- `created_at` (String) The creation timestamp.
+- `expired` (Boolean) Whether the artifact has expired.
+- `expires_at` (String) The expiration timestamp.
+- `id` (String) The repository Actions artifact resource ID.
+- `name` (String) The artifact name.
+- `size_in_bytes` (Number) The artifact size in bytes.
+- `updated_at` (String) The last update timestamp.
+- `url` (String) The artifact URL.
+- `workflow_run_id` (Number) The workflow run ID associated with the artifact.

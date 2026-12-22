@@ -3,12 +3,12 @@
 page_title: "gitea_repository_file Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Fetches a single file from a repository.
 ---
 
 # gitea_repository_file (Data Source)
 
-
+Fetches a single file from a repository.
 
 
 
@@ -17,20 +17,20 @@ description: |-
 
 ### Required
 
-- `file_path` (String) Path to the file relative to repo root
-- `name` (String) Repository name
-- `username` (String) Owner of the repository
+- `file_path` (String) The path to the file relative to the repository root.
+- `name` (String) The repository name.
+- `username` (String) The repository owner.
 
 ### Optional
 
-- `branch` (String) Branch to read from; default branch if empty
+- `branch` (String) The branch to read from; the default branch if empty.
 
 ### Read-Only
 
-- `commit_message` (String) Commit message of the last commit that modified this file
-- `content` (String) Base64-encoded file content
-- `created_at` (String) Timestamp of last commit that modified this file
-- `file_sha` (String) File blob SHA
-- `id` (String) The ID of this resource.
-- `last_commit_sha` (String) Last commit SHA touching the file
-- `size` (Number) File size in bytes
+- `commit_message` (String) The commit message of the last commit that modified this file.
+- `content` (String) The base64-encoded file content.
+- `created_at` (String) The timestamp of the last commit that modified this file.
+- `file_sha` (String) The file blob SHA.
+- `id` (String) The repository file resource ID.
+- `last_commit_sha` (String) The last commit SHA touching the file.
+- `size` (Number) The file size in bytes.

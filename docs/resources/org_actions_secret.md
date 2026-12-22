@@ -3,14 +3,14 @@
 page_title: "gitea_org_actions_secret Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_org_actions_secret manages an organisation-scoped Actions secret.
+  gitea_org_actions_secret manages an organization-scoped Actions secret.
   Import expects the resource ID in the form org:secret_name.
   Because Gitea does not return secret values, secret_value must still be configured when importing.
 ---
 
 # gitea_org_actions_secret (Resource)
 
-`gitea_org_actions_secret` manages an organisation-scoped Actions secret.
+`gitea_org_actions_secret` manages an organization-scoped Actions secret.
 
 Import expects the resource ID in the form `org:secret_name`.
 Because Gitea does not return secret values, `secret_value` must still be configured when importing.
@@ -22,7 +22,7 @@ Because Gitea does not return secret values, `secret_value` must still be config
 
 ### Required
 
-- `org` (String) The organisation owning the Actions secret.
+- `org` (String) The organization owning the Actions secret.
 - `secret_name` (String) The Actions secret name.
 - `secret_value` (String, Sensitive) The Actions secret value.
 
@@ -33,4 +33,4 @@ Because Gitea does not return secret values, `secret_value` must still be config
 ### Read-Only
 
 - `created_at` (String) The Actions secret creation timestamp.
-- `id` (String) The ID of this resource.
+- `id` (String) The resource ID.

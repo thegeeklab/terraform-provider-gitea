@@ -3,22 +3,22 @@
 page_title: "gitea_token Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_token manages gitea Access Tokens.
+  gitea_token manages Gitea access tokens.
   Due to upstream limitations (see https://gitea.com/gitea/go-sdk/issues/610) this resource
   can only be used with username/password provider configuration.
   WARNING:
-  Tokens will be stored in the terraform state!
+  Tokens will be stored in the Terraform state.
 ---
 
 # gitea_token (Resource)
 
-`gitea_token` manages gitea Access Tokens.
+`gitea_token` manages Gitea access tokens.
 
 Due to upstream limitations (see https://gitea.com/gitea/go-sdk/issues/610) this resource
 can only be used with username/password provider configuration.
 
 WARNING:
-Tokens will be stored in the terraform state!
+Tokens will be stored in the Terraform state.
 
 ## Example Usage
 
@@ -47,11 +47,11 @@ output "token" {
 
 ### Required
 
-- `name` (String) The name of the Access Token
-- `scopes` (Set of String) List of string representations of scopes for the token
+- `name` (String) The name of the access token.
+- `scopes` (Set of String) The list of scopes for the token.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `last_eight` (String)
-- `token` (String, Sensitive) The actual Access Token
+- `id` (String) The token ID.
+- `last_eight` (String) The last eight characters of the token.
+- `token` (String, Sensitive) The actual access token.

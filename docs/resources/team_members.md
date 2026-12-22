@@ -48,4 +48,4 @@ resource "gitea_team_members" "example_members" {
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The resource ID.

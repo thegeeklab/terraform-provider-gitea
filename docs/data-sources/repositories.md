@@ -3,12 +3,12 @@
 page_title: "gitea_repositories Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Lists repositories of a user.
 ---
 
 # gitea_repositories (Data Source)
 
-
+Lists repositories of a user.
 
 
 
@@ -17,12 +17,12 @@ description: |-
 
 ### Required
 
-- `username` (String) Owner whose repositories to list.
+- `username` (String) The owner whose repositories to list.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `repositories` (List of Object) (see [below for nested schema](#nestedatt--repositories))
+- `id` (String) The repositories resource ID.
+- `repositories` (List of Object) The repositories returned for the user. (see [below for nested schema](#nestedatt--repositories))
 
 <a id="nestedatt--repositories"></a>
 ### Nested Schema for `repositories`

@@ -3,16 +3,16 @@
 page_title: "gitea_fork Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_fork manages repository fork to the current user or an organisation
-  Forking a repository to a dedicated user is currently unsupported
-  Creating a fork using this resource without an organisation will create the fork in the executors name
+  gitea_fork manages a repository fork to the current user or an organization.
+  Forking a repository to a dedicated user is currently unsupported.
+  Creating a fork using this resource without an organization will create the fork in the executor's name.
 ---
 
 # gitea_fork (Resource)
 
-`gitea_fork` manages repository fork to the current user or an organisation
-Forking a repository to a dedicated user is currently unsupported
-Creating a fork using this resource without an organisation will create the fork in the executors name
+`gitea_fork` manages a repository fork to the current user or an organization.
+Forking a repository to a dedicated user is currently unsupported.
+Creating a fork using this resource without an organization will create the fork in the executor's name.
 
 ## Example Usage
 
@@ -47,13 +47,13 @@ resource "gitea_fork" "org2_fork_of_repo1_in_org1" {
 
 ### Required
 
-- `owner` (String) The owner or owning organization of the repository to fork
-- `repo` (String) The name of the repository to fork
+- `owner` (String) The owner or owning organization of the repository to fork.
+- `repo` (String) The name of the repository to fork.
 
 ### Optional
 
-- `organization` (String) The organization that owns the forked repo
+- `organization` (String) The organization that owns the forked repo.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The fork ID.

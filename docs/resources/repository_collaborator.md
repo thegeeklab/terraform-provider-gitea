@@ -46,8 +46,8 @@ resource "gitea_repository_collaborator" "example" {
 
 ### Required
 
-- `owner` (String) The owner of the repository (user or organization).
-- `repo` (String) The name of the repository.
+- `owner` (String) The repository owner.
+- `repo` (String) The repository name.
 - `username` (String) The username of the collaborator to add.
 
 ### Optional
@@ -56,4 +56,4 @@ resource "gitea_repository_collaborator" "example" {
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The collaborator ID.

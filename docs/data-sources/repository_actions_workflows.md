@@ -22,9 +22,9 @@ Lists repository Actions workflows.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `total_count` (Number)
-- `workflows` (List of Object) Repository workflow definitions. (see [below for nested schema](#nestedatt--workflows))
+- `id` (String) The repository Actions workflows resource ID.
+- `total_count` (Number) The total number of workflows returned.
+- `workflows` (List of Object) The repository workflow definitions. (see [below for nested schema](#nestedatt--workflows))
 
 <a id="nestedatt--workflows"></a>
 ### Nested Schema for `workflows`

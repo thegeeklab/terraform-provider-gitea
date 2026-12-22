@@ -3,18 +3,18 @@
 page_title: "gitea_repository Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_repository manages a gitea repository.
-  Per default this repository will be initialized with the provided configuration (gitignore, License etc.).
-  If the username property is set to a organisation name, the provider will try to look if this organisation exists and create the repository under the organisation scope.
+  gitea_repository manages a Gitea repository.
+  Per default this repository will be initialized with the provided configuration (gitignore, license etc.).
+  If the username property is set to an organization name, the provider will try to look if this organization exists and create the repository under the organization scope.
   Repository migrations have some properties that are not available to regular repositories. These are all prefixed with migration_.
 ---
 
 # gitea_repository (Resource)
 
-`gitea_repository` manages a gitea repository.
+`gitea_repository` manages a Gitea repository.
 
-Per default this repository will be initialized with the provided configuration (gitignore, License etc.).
-If the `username` property is set to a organisation name, the provider will try to look if this organisation exists and create the repository under the organisation scope.
+Per default this repository will be initialized with the provided configuration (gitignore, license etc.).
+If the `username` property is set to an organization name, the provider will try to look if this organization exists and create the repository under the organization scope.
 
 Repository migrations have some properties that are not available to regular repositories. These are all prefixed with `migration_`.
 
@@ -75,63 +75,64 @@ variable "gitea_clone_token" {
 
 ### Required
 
-- `name` (String) The Name of the repository
-- `username` (String) The Owner of the repository
+- `name` (String) The repository name.
+- `username` (String) The repository owner.
 
 ### Optional
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-- `allow_manual_merge` (Boolean)
-- `allow_merge_commits` (Boolean)
-- `allow_rebase` (Boolean)
-- `allow_rebase_explicit` (Boolean)
-- `allow_squash_merge` (Boolean)
-- `archive_on_destroy` (Boolean) Set to 'true' to archive the repository instead of deleting on destroy.
-- `archived` (Boolean)
-- `auto_init` (Boolean) Flag if the repository should be initiated with the configured values
-- `autodetect_manual_merge` (Boolean)
-- `default_branch` (String) The default branch of the repository. Defaults to `main`
+- `allow_manual_merge` (Boolean) Whether manually-merged pull requests are allowed.
+- `allow_merge_commits` (Boolean) Whether merge commits are allowed.
+- `allow_rebase` (Boolean) Whether rebase merges are allowed.
+- `allow_rebase_explicit` (Boolean) Whether rebase merges with an explicit merge commit are allowed.
+- `allow_squash_merge` (Boolean) Whether squash merges are allowed.
+- `archive_on_destroy` (Boolean) Whether to archive the repository instead of deleting it on destroy.
+- `archived` (Boolean) Whether the repository is archived.
+- `auto_init` (Boolean) Whether the repository should be initiated with the configured values.
+- `autodetect_manual_merge` (Boolean) Whether manually-merged pull requests are automatically detected.
+- `default_branch` (String) The default branch of the repository. Defaults to `main`.
 - `default_merge_style` (String) The default merge style for pull requests in this repository. Possible values are `merge`, `rebase`, `rebase-merge`, `squash`, `fast-forward-only`, or `manually-merged`.
 - `description` (String) The description of the repository.
 - `gitignores` (String) A specific gitignore that should be committed to the repository on creation if `auto_init` is set to `true`
-Need to exist in the gitea instance
-- `has_issues` (Boolean) A flag if the repository should have issue management enabled or not.
-- `has_projects` (Boolean) A flag if the repository should have the native project management enabled or not.
-- `has_pull_requests` (Boolean) A flag if the repository should accept pull requests or not.
-- `has_wiki` (Boolean) A flag if the repository should have the native wiki enabled or not.
-- `ignore_whitespace_conflicts` (Boolean)
-- `issue_labels` (String) The Issue Label configuration to be used in this repository.
-Need to exist in the gitea instance
+Need to exist in the Gitea instance.
+- `has_issues` (Boolean) Whether the repository has issue management enabled.
+- `has_projects` (Boolean) Whether the repository has the native project management enabled.
+- `has_pull_requests` (Boolean) Whether the repository accepts pull requests.
+- `has_wiki` (Boolean) Whether the repository has the native wiki enabled.
+- `ignore_whitespace_conflicts` (Boolean) Whether to ignore whitespace conflicts when merging pull requests.
+- `issue_labels` (String) The issue label configuration to be used in this repository.
+Need to exist in the Gitea instance.
 - `license` (String) The license under which the source code of this repository should be.
-Need to exist in the gitea instance
-- `migration_clone_address` (String)
-- `migration_issue_labels` (Boolean)
-- `migration_lfs` (Boolean)
-- `migration_lfs_endpoint` (String)
-- `migration_milestones` (Boolean)
-- `migration_mirror_interval` (String) valid time units are 'h', 'm', 's'. 0 to disable automatic sync
-- `migration_releases` (Boolean)
+Need to exist in the Gitea instance.
+- `migration_clone_address` (String) The address of the repository to migrate from.
+- `migration_issue_labels` (Boolean) Whether to migrate issue labels.
+- `migration_lfs` (Boolean) Whether to migrate Git LFS objects.
+- `migration_lfs_endpoint` (String) The endpoint for Git LFS objects during migration.
+- `migration_milestones` (Boolean) Whether to migrate milestones.
+- `migration_mirror_interval` (String) Valid time units are `h`, `m`, `s`. `0` to disable automatic sync.
+- `migration_releases` (Boolean) Whether to migrate releases.
 - `migration_service` (String) The migration service to use, e.g. `git`, `github`, `gitlab`, `gitea`, `gogs`, `onedev`, `gitbucket`, `codebase`, or `codecommit`. The supported values depend on the Gitea server version.
-- `migration_service_auth_password` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments))
-- `migration_service_auth_token` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments))
-- `migration_service_auth_username` (String)
-- `mirror` (Boolean)
-- `private` (Boolean) Flag if the repository should be private or not.
-- `readme` (String)
-- `repo_template` (Boolean)
-- `source_template` (String) The name of the template repository in format <owner>/<repository_name>
-- `source_template_items` (List of String) List of items that will be used from the template.Possible values are `gitcontent`, `githooks`, `webhooks`, `topics`, `avatar`, `labels`
+- `migration_service_auth_password` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The password for authenticating to the migration source.
+- `migration_service_auth_token` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The token for authenticating to the migration source.
+- `migration_service_auth_username` (String) The username for authenticating to the migration source.
+- `mirror` (Boolean) Whether the repository is a mirror.
+- `private` (Boolean) Whether the repository is private.
+- `readme` (String) A specific README template that should be committed to the repository on creation if `auto_init` is set to `true`
+Need to exist in the Gitea instance.
+- `repo_template` (Boolean) Whether the repository is a template repository.
+- `source_template` (String) The name of the template repository in the format `<owner>/<repository_name>`.
+- `source_template_items` (List of String) The list of items that will be used from the template. Possible values are `gitcontent`, `githooks`, `webhooks`, `topics`, `avatar`, `labels`.
 - `website` (String) A link to a website with more information.
 
 ### Read-Only
 
-- `clone_url` (String)
-- `created` (String)
-- `html_url` (String)
-- `id` (String) The ID of this resource.
-- `permission_admin` (Boolean)
-- `permission_pull` (Boolean)
-- `permission_push` (Boolean)
-- `ssh_url` (String)
-- `updated` (String)
+- `clone_url` (String) The repository clone URL.
+- `created` (String) The creation timestamp.
+- `html_url` (String) The repository HTML URL.
+- `id` (String) The repository ID.
+- `permission_admin` (Boolean) Whether the user has admin permissions.
+- `permission_pull` (Boolean) Whether the user has pull permissions.
+- `permission_push` (Boolean) Whether the user has push permissions.
+- `ssh_url` (String) The repository SSH URL.
+- `updated` (String) The last update timestamp.

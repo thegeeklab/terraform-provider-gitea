@@ -17,9 +17,9 @@ description: |-
 
 ### Required
 
-- `armored_public_key` (String) An armored GPG public key
+- `armored_public_key` (String) The armored GPG public key.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `key_id` (String) The ID of the GPG key
+- `id` (String) The GPG key ID.
+- `key_id` (String) The ID of the GPG key.
