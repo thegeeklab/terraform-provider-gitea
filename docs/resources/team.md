@@ -68,11 +68,12 @@ resource "gitea_team" "test_team_units" {
 - `description` (String) Description of the Team
 - `include_all_repositories` (Boolean) Flag if the Teams members should have access to all Repositories in the Organisation
 - `permission` (String) Permissions associated with this Team
-Can be `none`, `read`, `write`, `admin` or `owner`
+Can be `read`, `write`, `admin` or `owner`
 - `repositories` (List of String) List of Repositories that should be part of this team
 - `units` (String) List of types of Repositories that should be allowed to be created from Team members.
 Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`
-- `units_map` (Map of String) Map of repository units to their permissions
+- `units_map` (Map of String) Map of repository units to their permissions.
+Use `none` to disable a unit, `read` or `write` to enable it with specific access. This is distinct from the team-level `permission` attribute, which sets the overall team permission.
 
 ### Read-Only
 

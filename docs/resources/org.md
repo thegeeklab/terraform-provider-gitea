@@ -39,7 +39,7 @@ resource "gitea_repository" "example" {
 - `full_name` (String) The display name of the organisation. Defaults to the value of `name`.
 - `location` (String)
 - `repo_admin_change_team_access` (Boolean)
-- `visibility` (String) Flag is this organisation should be publicly visible or not.
+- `visibility` (String) Visibility of the organisation. Can be `public`, `limited` or `private`.
 - `website` (String) A link to a website with more information about this organisation.
 
 ### Read-Only

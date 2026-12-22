@@ -136,9 +136,13 @@ func orgResourceSchema() schema.Schema {
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("public"),
-				Description: "Flag is this organisation should be publicly visible or not.",
+				Description: "Visibility of the organisation. Can be `public`, `limited` or `private`.",
 				Validators: []validator.String{
-					stringvalidator.OneOf("public", "limited", "private"),
+					stringvalidator.OneOf(
+						string(gitea.VisibleTypePublic),
+						string(gitea.VisibleTypeLimited),
+						string(gitea.VisibleTypePrivate),
+					),
 				},
 			},
 			"repos": schema.ListAttribute{

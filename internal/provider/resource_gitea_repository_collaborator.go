@@ -7,12 +7,14 @@ import (
 	"strings"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -77,6 +79,13 @@ func (r *GiteaRepositoryCollaboratorResource) Schema(_ context.Context, _ resour
 				Computed:    true,
 				Default:     stringdefault.StaticString("read"),
 				Description: "The permission level for the collaborator: `read`, `write`, or `admin`.",
+				Validators: []validator.String{
+					stringvalidator.OneOf(
+						string(gitea.AccessModeRead),
+						string(gitea.AccessModeWrite),
+						string(gitea.AccessModeAdmin),
+					),
+				},
 			},
 		},
 	}

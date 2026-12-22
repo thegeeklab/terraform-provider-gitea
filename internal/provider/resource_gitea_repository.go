@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -306,12 +307,9 @@ func repositoryResourceSchema() schema.Schema {
 			},
 			"migration_service": schema.StringAttribute{
 				Optional:    true,
-				Description: "git/github/gitlab/gitea/gogs",
+				Description: "The migration service to use, e.g. `git`, `github`, `gitlab`, `gitea`, `gogs`, `onedev`, `gitbucket`, `codebase`, or `codecommit`. The supported values depend on the Gitea server version.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
-				},
-				Validators: []validator.String{
-					stringvalidator.OneOf("git", "github", "gitlab", "gitea", "gogs"),
 				},
 			},
 			"migration_service_auth_username": schema.StringAttribute{
@@ -391,6 +389,11 @@ func repositoryResourceSchema() schema.Schema {
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.RequiresReplace(),
 				},
+				Validators: []validator.List{
+					listvalidator.ValueStringsAre(
+						stringvalidator.OneOf("gitcontent", "githooks", "webhooks", "topics", "avatar", "labels"),
+					),
+				},
 			},
 			"default_merge_style": schema.StringAttribute{
 				Optional:    true,
@@ -400,7 +403,14 @@ func repositoryResourceSchema() schema.Schema {
 					stringplanmodifier.UseStateForUnknown(),
 				},
 				Validators: []validator.String{
-					stringvalidator.OneOf("merge", "rebase", "rebase-merge", "squash", "fast-forward-only", "manually-merged"),
+					stringvalidator.OneOf(
+						string(gitea.MergeStyleMerge),
+						string(gitea.MergeStyleRebase),
+						string(gitea.MergeStyleRebaseMerge),
+						string(gitea.MergeStyleSquash),
+						string(gitea.MergeStyleFastForwardOnly),
+						string(gitea.MergeStyleManuallyMerged),
+					),
 				},
 			},
 		},
