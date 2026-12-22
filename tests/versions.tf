@@ -4,7 +4,7 @@ terraform {
       source  = "thegeeklab/gitea"
     }
   }
-  required_version = ">= 0.13"
+  required_version = ">= 1.11"
 }
 
 provider "gitea" {
