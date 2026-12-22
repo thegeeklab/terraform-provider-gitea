@@ -38,31 +38,40 @@ func (d *GiteaOrgDataSource) Metadata(_ context.Context, req datasource.Metadata
 
 func (d *GiteaOrgDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Gets a single organization.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The organization ID.",
 			},
 			"name": schema.StringAttribute{
-				Optional: true,
-				Computed: true,
+				Optional:    true,
+				Computed:    true,
+				Description: "The name of the organization.",
 			},
 			"full_name": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The full name of the organization.",
 			},
 			"description": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "A description of this organization.",
 			},
 			"avatar_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The avatar URL.",
 			},
 			"website": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "A link to a website with more information about this organization.",
 			},
 			"location": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The location of the organization.",
 			},
 			"visibility": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The visibility of the organization. Can be `public`, `limited` or `private`.",
 			},
 		},
 	}

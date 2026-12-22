@@ -45,32 +45,33 @@ func (r *GiteaOauthAppResource) Metadata(_ context.Context, req resource.Metadat
 
 func (r *GiteaOauthAppResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Handling [gitea oauth application](https://docs.gitea.com/development/oauth2-provider/) resources",
+		Description: "Manages [Gitea OAuth2 application](https://docs.gitea.com/development/oauth2-provider/) resources.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The OAuth2 application ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "OAuth Application name",
+				Description: "The OAuth2 application name.",
 			},
 			"redirect_uris": schema.SetAttribute{
 				ElementType: types.StringType,
 				Required:    true,
-				Description: "Accepted redirect URIs",
+				Description: "The accepted redirect URIs.",
 			},
 			"confidential_client": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "If set to false, it will be a public client (PKCE will be required)",
+				Description: "Whether the client is confidential. If set to `false`, it will be a public client (PKCE will be required).",
 			},
 			"client_id": schema.StringAttribute{
 				Computed:    true,
-				Description: "OAuth2 Application client id",
+				Description: "The OAuth2 application client ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -78,7 +79,7 @@ func (r *GiteaOauthAppResource) Schema(_ context.Context, _ resource.SchemaReque
 			"client_secret": schema.StringAttribute{
 				Computed:    true,
 				Sensitive:   true,
-				Description: "Oauth2 Application client secret",
+				Description: "The OAuth2 application client secret.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

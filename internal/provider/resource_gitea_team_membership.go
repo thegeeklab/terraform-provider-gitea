@@ -45,7 +45,8 @@ func (r *GiteaTeamMembershipResource) Schema(_ context.Context, _ resource.Schem
 		Description: "`gitea_team_membership` manages a single user's membership of a single team.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

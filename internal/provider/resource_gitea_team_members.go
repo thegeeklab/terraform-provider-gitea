@@ -44,7 +44,8 @@ func (r *GiteaTeamMembersResource) Schema(_ context.Context, _ resource.SchemaRe
 		Description: "`gitea_team_members` manages all members of a single team. This resource will be recreated on member changes.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

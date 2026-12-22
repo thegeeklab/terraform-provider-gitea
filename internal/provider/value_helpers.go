@@ -8,6 +8,7 @@ import (
 	"code.gitea.io/sdk/gitea"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -29,6 +30,21 @@ func configureDataSource(req datasource.ConfigureRequest, resp *datasource.Confi
 	}
 
 	return client
+}
+
+// repositoryIdentityDataSourceAttributes returns the shared repository owner
+// and repository name attributes used by repository-scoped data sources.
+func repositoryIdentityDataSourceAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		repositoryOwnerField: schema.StringAttribute{
+			Required:    true,
+			Description: "The repository owner.",
+		},
+		repositoryNameField: schema.StringAttribute{
+			Required:    true,
+			Description: "The repository name.",
+		},
+	}
 }
 
 // listToStringSlice converts a types.List of strings into a []string.

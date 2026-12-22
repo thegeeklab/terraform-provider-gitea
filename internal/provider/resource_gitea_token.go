@@ -70,21 +70,22 @@ func (r *GiteaTokenResource) Metadata(_ context.Context, req resource.MetadataRe
 
 func (r *GiteaTokenResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_token` manages gitea Access Tokens.\n\n" +
+		Description: "`gitea_token` manages Gitea access tokens.\n\n" +
 			"Due to upstream limitations (see https://gitea.com/gitea/go-sdk/issues/610) this resource\n" +
 			"can only be used with username/password provider configuration.\n\n" +
 			"WARNING:\n" +
-			"Tokens will be stored in the terraform state!",
+			"Tokens will be stored in the Terraform state.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The token ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "The name of the Access Token",
+				Description: "The name of the access token.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -92,13 +93,14 @@ func (r *GiteaTokenResource) Schema(_ context.Context, _ resource.SchemaRequest,
 			"token": schema.StringAttribute{
 				Computed:    true,
 				Sensitive:   true,
-				Description: "The actual Access Token",
+				Description: "The actual access token.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"last_eight": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The last eight characters of the token.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -106,7 +108,7 @@ func (r *GiteaTokenResource) Schema(_ context.Context, _ resource.SchemaRequest,
 			"scopes": schema.SetAttribute{
 				ElementType: types.StringType,
 				Required:    true,
-				Description: "List of string representations of scopes for the token",
+				Description: "The list of scopes for the token.",
 				PlanModifiers: []planmodifier.Set{
 					setplanmodifier.RequiresReplace(),
 				},

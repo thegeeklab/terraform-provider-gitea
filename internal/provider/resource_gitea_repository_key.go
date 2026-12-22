@@ -46,39 +46,40 @@ func (r *GiteaRepositoryKeyResource) Metadata(_ context.Context, req resource.Me
 
 func (r *GiteaRepositoryKeyResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_repository_key` manages a deploy key for a single gitea_repository.\n\n" +
-			"Every key needs a unique name and unique key, i.e. no key can be added twice to the same repo",
+		Description: "`gitea_repository_key` manages a deploy key for a single `gitea_repository`.\n\n" +
+			"Every key needs a unique name and unique key, i.e. no key can be added twice to the same repo.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The deploy key ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"repository": schema.Int64Attribute{
 				Required:    true,
-				Description: "The ID of the repository where the deploy key belongs to",
+				Description: "The ID of the repository where the deploy key belongs to.",
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.RequiresReplace(),
 				},
 			},
 			"key": schema.StringAttribute{
 				Required:      true,
-				Description:   "Armored SSH key to add",
+				Description:   "The armored SSH key to add.",
 				PlanModifiers: sshKeyPlanModifiers(),
 			},
 			"read_only": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Whether this key has read or read/write access",
+				Description: "Whether this key has read or read/write access.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.RequiresReplace(),
 				},
 			},
 			"title": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the deploy key",
+				Description: "The name of the deploy key.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},

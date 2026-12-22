@@ -112,46 +112,48 @@ func (r *GiteaRepositoryResource) Schema(_ context.Context, _ resource.SchemaReq
 func repositoryResourceSchema() schema.Schema {
 	return schema.Schema{
 		Version: 2,
-		Description: "`gitea_repository` manages a gitea repository.\n\n" +
-			"Per default this repository will be initialized with the provided configuration (gitignore, License etc.).\n" +
-			"If the `username` property is set to a organisation name, the provider will try to look if this organisation exists " +
-			"and create the repository under the organisation scope.\n\n" +
+		Description: "`gitea_repository` manages a Gitea repository.\n\n" +
+			"Per default this repository will be initialized with the provided configuration (gitignore, license etc.).\n" +
+			"If the `username` property is set to an organization name, the provider will try to look if this organization exists " +
+			"and create the repository under the organization scope.\n\n" +
 			"Repository migrations have some properties that are not available to regular repositories. These are all prefixed with `migration_`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "The Owner of the repository",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "The Name of the repository",
+				Description: "The repository name.",
 			},
 			"auto_init": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if the repository should be initiated with the configured values",
+				Description: "Whether the repository should be initiated with the configured values.",
 			},
 			"repo_template": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(false),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(false),
+				Description: "Whether the repository is a template repository.",
 			},
 			"issue_labels": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
 				Default:  stringdefault.StaticString("Default"),
-				Description: "The Issue Label configuration to be used in this repository.\n" +
-					"Need to exist in the gitea instance",
+				Description: "The issue label configuration to be used in this repository.\n" +
+					"Need to exist in the Gitea instance.",
 			},
 			"gitignores": schema.StringAttribute{
 				Optional: true,
@@ -159,19 +161,22 @@ func repositoryResourceSchema() schema.Schema {
 				Default:  stringdefault.StaticString(""),
 				Description: "A specific gitignore that should be committed to the repository " +
 					"on creation if `auto_init` is set to `true`\n" +
-					"Need to exist in the gitea instance",
+					"Need to exist in the Gitea instance.",
 			},
 			"license": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
 				Default:  stringdefault.StaticString(""),
 				Description: "The license under which the source code of this repository should be.\n" +
-					"Need to exist in the gitea instance",
+					"Need to exist in the Gitea instance.",
 			},
 			"readme": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
 				Default:  stringdefault.StaticString(""),
+				Description: "A specific README template that should be committed to the repository " +
+					"on creation if `auto_init` is set to `true`\n" +
+					"Need to exist in the Gitea instance.",
 			},
 			"description": schema.StringAttribute{
 				Optional:    true,
@@ -183,37 +188,42 @@ func repositoryResourceSchema() schema.Schema {
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if the repository should be private or not.",
+				Description: "Whether the repository is private.",
 			},
 			"default_branch": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("main"),
-				Description: "The default branch of the repository. Defaults to `main`",
+				Description: "The default branch of the repository. Defaults to `main`.",
 			},
 			"created": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The creation timestamp.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"updated": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The last update timestamp.",
 			},
 			"permission_admin": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user has admin permissions.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"permission_push": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user has push permissions.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"permission_pull": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user has pull permissions.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
@@ -228,79 +238,89 @@ func repositoryResourceSchema() schema.Schema {
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "A flag if the repository should have issue management enabled or not.",
+				Description: "Whether the repository has issue management enabled.",
 			},
 			"has_wiki": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "A flag if the repository should have the native wiki enabled or not.",
+				Description: "Whether the repository has the native wiki enabled.",
 			},
 			"has_pull_requests": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "A flag if the repository should accept pull requests or not.",
+				Description: "Whether the repository accepts pull requests.",
 			},
 			"has_projects": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "A flag if the repository should have the native project management enabled or not.",
+				Description: "Whether the repository has the native project management enabled.",
 			},
 			"ignore_whitespace_conflicts": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether to ignore whitespace conflicts when merging pull requests.",
 			},
 			"allow_merge_commits": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether merge commits are allowed.",
 			},
 			"allow_rebase": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether rebase merges are allowed.",
 			},
 			"allow_rebase_explicit": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether rebase merges with an explicit merge commit are allowed.",
 			},
 			"allow_squash_merge": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether squash merges are allowed.",
 			},
 			"archived": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(false),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(false),
+				Description: "Whether the repository is archived.",
 			},
 			"archive_on_destroy": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Set to 'true' to archive the repository instead of deleting on destroy.",
+				Description: "Whether to archive the repository instead of deleting it on destroy.",
 			},
 			"allow_manual_merge": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether manually-merged pull requests are allowed.",
 			},
 			"autodetect_manual_merge": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether manually-merged pull requests are automatically detected.",
 			},
 			"mirror": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(false),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(false),
+				Description: "Whether the repository is a mirror.",
 			},
 			"migration_clone_address": schema.StringAttribute{
-				Optional: true,
+				Optional:    true,
+				Description: "The address of the repository to migrate from.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -313,70 +333,81 @@ func repositoryResourceSchema() schema.Schema {
 				},
 			},
 			"migration_service_auth_username": schema.StringAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  stringdefault.StaticString(""),
+				Optional:    true,
+				Computed:    true,
+				Default:     stringdefault.StaticString(""),
+				Description: "The username for authenticating to the migration source.",
 			},
 			"migration_service_auth_password": schema.StringAttribute{
-				Optional:  true,
-				Sensitive: true,
-				WriteOnly: true,
+				Optional:    true,
+				Sensitive:   true,
+				WriteOnly:   true,
+				Description: "The password for authenticating to the migration source.",
 			},
 			"migration_service_auth_token": schema.StringAttribute{
-				Optional:  true,
-				Sensitive: true,
-				WriteOnly: true,
+				Optional:    true,
+				Sensitive:   true,
+				WriteOnly:   true,
+				Description: "The token for authenticating to the migration source.",
 			},
 			"migration_milestones": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether to migrate milestones.",
 			},
 			"migration_releases": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether to migrate releases.",
 			},
 			"migration_issue_labels": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether to migrate issue labels.",
 			},
 			"migration_mirror_interval": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("8h0m0s"),
-				Description: "valid time units are 'h', 'm', 's'. 0 to disable automatic sync",
+				Description: "Valid time units are `h`, `m`, `s`. `0` to disable automatic sync.",
 			},
 			"migration_lfs": schema.BoolAttribute{
-				Optional: true,
+				Optional:    true,
+				Description: "Whether to migrate Git LFS objects.",
 			},
 			"migration_lfs_endpoint": schema.StringAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  stringdefault.StaticString(""),
+				Optional:    true,
+				Computed:    true,
+				Default:     stringdefault.StaticString(""),
+				Description: "The endpoint for Git LFS objects during migration.",
 			},
 			"clone_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository clone URL.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"html_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository HTML URL.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"ssh_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository SSH URL.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"source_template": schema.StringAttribute{
 				Optional:    true,
-				Description: "The name of the template repository in format <owner>/<repository_name>",
+				Description: "The name of the template repository in the format `<owner>/<repository_name>`.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -384,8 +415,8 @@ func repositoryResourceSchema() schema.Schema {
 			"source_template_items": schema.ListAttribute{
 				ElementType: types.StringType,
 				Optional:    true,
-				Description: "List of items that will be used from the template." +
-					"Possible values are `gitcontent`, `githooks`, `webhooks`, `topics`, `avatar`, `labels`",
+				Description: "The list of items that will be used from the template. " +
+					"Possible values are `gitcontent`, `githooks`, `webhooks`, `topics`, `avatar`, `labels`.",
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.RequiresReplace(),
 				},
@@ -424,7 +455,8 @@ func repositoryResourceSchema() schema.Schema {
 func repositoryResourceSchemaV1() schema.Schema {
 	s := repositoryResourceSchema()
 	s.Attributes["migration_clone_addresse"] = schema.StringAttribute{
-		Optional: true,
+		Optional:    true,
+		Description: "Deprecated. Use `migration_clone_address` instead.",
 		PlanModifiers: []planmodifier.String{
 			stringplanmodifier.RequiresReplace(),
 		},

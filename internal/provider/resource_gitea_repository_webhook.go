@@ -63,36 +63,37 @@ func (r *GiteaRepositoryWebhookResource) Schema(_ context.Context, _ resource.Sc
 		Description: "This resource allows you to create and manage webhooks for repositories.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The webhook ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "User name or organization name",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "Repository name",
+				Description: "The repository name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"type": schema.StringAttribute{
 				Required:    true,
-				Description: "Webhook type, e.g. `gitea`, `gogs`, `slack`, `discord`, `dingtalk`, `msteams`, `telegram`, `feishu`, `matrix`, `wechatwork`, `packagist`",
+				Description: "The webhook type, e.g. `gitea`, `gogs`, `slack`, `discord`, `dingtalk`, `msteams`, `telegram`, `feishu`, `matrix`, `wechatwork`, `packagist`.",
 			},
 			"url": schema.StringAttribute{
 				Optional:    true,
-				Description: "Target URL of the webhook",
+				Description: "The target URL of the webhook.",
 			},
 			"content_type": schema.StringAttribute{
 				Optional:    true,
-				Description: "The content type of the payload. It can be `json`, or `form`",
+				Description: "The content type of the payload. It can be `json` or `form`.",
 				Validators: []validator.String{
 					stringvalidator.OneOf("json", "form"),
 				},
@@ -100,61 +101,61 @@ func (r *GiteaRepositoryWebhookResource) Schema(_ context.Context, _ resource.Sc
 			"secret": schema.StringAttribute{
 				Optional:    true,
 				Sensitive:   true,
-				Description: "Webhook secret",
+				Description: "The webhook secret.",
 			},
 			"authorization_header": schema.StringAttribute{
 				Optional:    true,
 				Sensitive:   true,
-				Description: "Webhook authorization header",
+				Description: "The webhook authorization header.",
 			},
 			"events": schema.ListAttribute{
 				ElementType: types.StringType,
 				Required:    true,
-				Description: "A list of events that will trigger the webhook, e.g. `[\"push\"]`",
+				Description: "A list of events that will trigger the webhook, e.g. `[\"push\"]`.",
 			},
 			"branch_filter": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("*"),
-				Description: "Set branch filter on the webhook, e.g. `\"*\"`",
+				Description: "The branch filter for the webhook, e.g. `\"*\"`.",
 			},
 			"active": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Set webhook to active, e.g. `true`",
+				Description: "Whether the webhook is active.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "Webhook creation timestamp",
+				Description: "The webhook creation timestamp.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"channel": schema.StringAttribute{
 				Optional:    true,
-				Description: "Channel name for Slack webhooks (e.g. `#general` or `@username`)",
+				Description: "The channel name for Slack webhooks (e.g. `#general` or `@username`).",
 			},
 			"slack_username": schema.StringAttribute{
 				Optional:    true,
-				Description: "Bot username for Slack webhooks",
+				Description: "The bot username for Slack webhooks.",
 			},
 			"icon_url": schema.StringAttribute{
 				Optional:    true,
-				Description: "Icon URL for Slack or Discord webhooks",
+				Description: "The icon URL for Slack or Discord webhooks.",
 			},
 			"color": schema.StringAttribute{
 				Optional:    true,
-				Description: "Hex color code for Slack webhooks (e.g. `#ff0000`)",
+				Description: "The hex color code for Slack webhooks (e.g. `#ff0000`).",
 			},
 			"http_method": schema.StringAttribute{
 				Optional:    true,
-				Description: "HTTP method used for the webhook",
+				Description: "The HTTP method used for the webhook.",
 			},
 			"config": schema.MapAttribute{
 				ElementType: types.StringType,
 				Optional:    true,
-				Description: "Additional key-value configuration options for webhooks",
+				Description: "Additional key-value configuration options for webhooks.",
 			},
 		},
 	}

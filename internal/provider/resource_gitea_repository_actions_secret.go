@@ -42,33 +42,34 @@ func (r *GiteaRepositoryActionsSecretResource) Metadata(_ context.Context, req r
 
 func (r *GiteaRepositoryActionsSecretResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_repository_actions_secret` manages a repository actions secret.\n\n" +
+		Description: "`gitea_repository_actions_secret` manages a repository Actions secret.\n\n" +
 			"Import expects the resource ID in the form `owner:repository:secret_name`.\n" +
 			"Because Gitea does not return secret values, `secret_value` must still be configured when importing.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"repository_owner": schema.StringAttribute{
 				Required:    true,
-				Description: "Owner of the repository.",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"repository": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the repository.",
+				Description: "The repository name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"secret_name": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the secret.",
+				Description: "The secret name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -76,11 +77,11 @@ func (r *GiteaRepositoryActionsSecretResource) Schema(_ context.Context, _ resou
 			"secret_value": schema.StringAttribute{
 				Required:    true,
 				Sensitive:   true,
-				Description: "Value of the secret.",
+				Description: "The secret value.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "Date of 'actions_secret' creation.",
+				Description: "The creation timestamp.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

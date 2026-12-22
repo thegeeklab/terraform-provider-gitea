@@ -55,82 +55,82 @@ func (d *GiteaRepositoryWebhookDataSource) Schema(_ context.Context, _ datasourc
 		Attributes: map[string]schema.Attribute{
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "Owner of the repository",
+				Description: "The repository owner.",
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "Repository name",
+				Description: "The repository name.",
 			},
 			"id": schema.StringAttribute{
 				Required:    true,
-				Description: "Webhook ID",
+				Description: "The webhook ID.",
 				Validators: []validator.String{
 					validateIntegerString{},
 				},
 			},
 			"type": schema.StringAttribute{
 				Computed:    true,
-				Description: "Webhook type, e.g. `gitea`, `slack`, etc.",
+				Description: "The webhook type, e.g. `gitea`, `slack`, etc.",
 			},
 			"url": schema.StringAttribute{
 				Computed:    true,
-				Description: "Target URL of the webhook",
+				Description: "The target URL of the webhook.",
 			},
 			"content_type": schema.StringAttribute{
 				Computed:    true,
-				Description: "Payload content type (`json` or `form`)",
+				Description: "The payload content type (`json` or `form`).",
 			},
 			"secret": schema.StringAttribute{
 				Computed:    true,
 				Sensitive:   true,
-				Description: "Webhook secret",
+				Description: "The webhook secret.",
 			},
 			"authorization_header": schema.StringAttribute{
 				Computed:    true,
 				Sensitive:   true,
-				Description: "Webhook authorization header",
+				Description: "The webhook authorization header.",
 			},
 			"http_method": schema.StringAttribute{
 				Computed:    true,
-				Description: "HTTP method used for the webhook",
+				Description: "The HTTP method used for the webhook.",
 			},
 			"events": schema.ListAttribute{
 				ElementType: types.StringType,
 				Computed:    true,
-				Description: "List of events that trigger the webhook",
+				Description: "The list of events that trigger the webhook.",
 			},
 			"branch_filter": schema.StringAttribute{
 				Computed:    true,
-				Description: "Branch filter on the webhook",
+				Description: "The branch filter on the webhook.",
 			},
 			"active": schema.BoolAttribute{
 				Computed:    true,
-				Description: "Whether the webhook is active",
+				Description: "Whether the webhook is active.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "Webhook creation timestamp",
+				Description: "The webhook creation timestamp.",
 			},
 			"channel": schema.StringAttribute{
 				Computed:    true,
-				Description: "Channel name for Slack webhooks",
+				Description: "The channel name for Slack webhooks.",
 			},
 			"slack_username": schema.StringAttribute{
 				Computed:    true,
-				Description: "Bot username for Slack webhooks",
+				Description: "The bot username for Slack webhooks.",
 			},
 			"icon_url": schema.StringAttribute{
 				Computed:    true,
-				Description: "Icon URL for Slack or Discord webhooks",
+				Description: "The icon URL for Slack or Discord webhooks.",
 			},
 			"color": schema.StringAttribute{
 				Computed:    true,
-				Description: "Hex color code for Slack webhooks",
+				Description: "The hex color code for Slack webhooks.",
 			},
 			"config": schema.MapAttribute{
 				ElementType: types.StringType,
 				Computed:    true,
-				Description: "Key-value configuration map for the webhook",
+				Description: "The key-value configuration map for the webhook.",
 			},
 		},
 	}

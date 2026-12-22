@@ -43,50 +43,52 @@ func (d *GiteaRepositoryFileDataSource) Metadata(_ context.Context, req datasour
 
 func (d *GiteaRepositoryFileDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Fetches a single file from a repository.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository file resource ID.",
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "Owner of the repository",
+				Description: "The repository owner.",
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "Repository name",
+				Description: "The repository name.",
 			},
 			"file_path": schema.StringAttribute{
 				Required:    true,
-				Description: "Path to the file relative to repo root",
+				Description: "The path to the file relative to the repository root.",
 			},
 			"branch": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "Branch to read from; default branch if empty",
+				Description: "The branch to read from; the default branch if empty.",
 			},
 			"file_sha": schema.StringAttribute{
 				Computed:    true,
-				Description: "File blob SHA",
+				Description: "The file blob SHA.",
 			},
 			"last_commit_sha": schema.StringAttribute{
 				Computed:    true,
-				Description: "Last commit SHA touching the file",
+				Description: "The last commit SHA touching the file.",
 			},
 			"size": schema.Int64Attribute{
 				Computed:    true,
-				Description: "File size in bytes",
+				Description: "The file size in bytes.",
 			},
 			"content": schema.StringAttribute{
 				Computed:    true,
-				Description: "Base64-encoded file content",
+				Description: "The base64-encoded file content.",
 			},
 			"commit_message": schema.StringAttribute{
 				Computed:    true,
-				Description: "Commit message of the last commit that modified this file",
+				Description: "The commit message of the last commit that modified this file.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "Timestamp of last commit that modified this file",
+				Description: "The timestamp of the last commit that modified this file.",
 			},
 		},
 	}

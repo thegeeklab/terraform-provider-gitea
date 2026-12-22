@@ -106,32 +106,33 @@ func (r *GiteaRepositoryFileResource) Metadata(_ context.Context, req resource.M
 
 func (r *GiteaRepositoryFileResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_repository_file` manages a file in a gitea repository.\n\n" +
-			"If the file does not exist it will be created. If the file exists and overwrite is false, an error is returned.\n",
+		Description: "`gitea_repository_file` manages a file in a Gitea repository.\n\n" +
+			"If the file does not exist it will be created. If the file exists and `overwrite` is `false`, an error is returned.\n",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository file ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "The Owner of the repository",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "The Name of the repository",
+				Description: "The repository name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"file_path": schema.StringAttribute{
 				Required:    true,
-				Description: "The path to the file relative to the root of the repository",
+				Description: "The path to the file relative to the root of the repository.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -140,21 +141,21 @@ func (r *GiteaRepositoryFileResource) Schema(_ context.Context, _ resource.Schem
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("text"),
-				Description: "The encoding of the file content. Currently only 'base64' and 'text' are supported. Defaults to 'text'",
+				Description: "The encoding of the file content. Currently only `base64` and `text` are supported. Defaults to `text`.",
 				Validators: []validator.String{
 					validateEncoding{},
 				},
 			},
 			"content": schema.StringAttribute{
 				Required:      true,
-				Description:   "The content of the file",
+				Description:   "The content of the file.",
 				PlanModifiers: []planmodifier.String{fileContentModifier{}},
 			},
 			"branch": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString(""),
-				Description: "The branch to create or modify the file in. If not provided, the default branch will be used",
+				Description: "The branch to create or modify the file in. If not provided, the default branch will be used.",
 			},
 			"overwrite": schema.BoolAttribute{
 				Optional:    true,
@@ -166,33 +167,33 @@ func (r *GiteaRepositoryFileResource) Schema(_ context.Context, _ resource.Schem
 				Optional:      true,
 				Computed:      true,
 				Default:       stringdefault.StaticString(""),
-				Description:   "The commit message to use when creating or updating the file. If not supplied, a default message will be used",
+				Description:   "The commit message to use when creating or updating the file. If not supplied, a default message will be used.",
 				PlanModifiers: []planmodifier.String{alwaysSuppressDiffModifier{}},
 			},
 			"file_sha": schema.StringAttribute{
 				Computed:    true,
-				Description: "The SHA of the file",
+				Description: "The SHA of the file.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"last_commit_sha": schema.StringAttribute{
 				Computed:    true,
-				Description: "The SHA of the last commit",
+				Description: "The SHA of the last commit.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"size": schema.Int64Attribute{
 				Computed:    true,
-				Description: "The size of the file in bytes",
+				Description: "The size of the file in bytes.",
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.UseStateForUnknown(),
 				},
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "The creation date of the file commit",
+				Description: "The creation date of the file commit.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

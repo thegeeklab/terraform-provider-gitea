@@ -42,37 +42,40 @@ func (r *GiteaRepositoryActionsVariableResource) Metadata(_ context.Context, req
 
 func (r *GiteaRepositoryActionsVariableResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "`gitea_repository_actions_variable` manages a repository Actions variable.\n\n" +
+			"Import expects the resource ID in the form `owner:repository:variable_name`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"repository_owner": schema.StringAttribute{
 				Required:    true,
-				Description: "Owner of the repository.",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"repository": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the repository.",
+				Description: "The repository name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"variable_name": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the variable.",
+				Description: "The variable name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"value": schema.StringAttribute{
 				Required:    true,
-				Description: "Value of the variable.",
+				Description: "The variable value.",
 			},
 		},
 	}

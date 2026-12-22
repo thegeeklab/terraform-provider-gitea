@@ -43,21 +43,22 @@ func (r *GiteaGPGKeyResource) Schema(_ context.Context, _ resource.SchemaRequest
 		Description: "`gitea_gpg_key` manages gpg keys that are associated with the current user.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The GPG key ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"armored_public_key": schema.StringAttribute{
 				Required:    true,
-				Description: "An armored GPG public key",
+				Description: "The armored GPG public key.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"key_id": schema.StringAttribute{
 				Computed:    true,
-				Description: "The ID of the GPG key",
+				Description: "The ID of the GPG key.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

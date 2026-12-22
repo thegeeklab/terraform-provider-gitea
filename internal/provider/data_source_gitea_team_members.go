@@ -33,16 +33,19 @@ func (d *GiteaTeamMembersDataSource) Metadata(_ context.Context, req datasource.
 
 func (d *GiteaTeamMembersDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Lists the members of a team.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 			},
 			"team_id": schema.Int64Attribute{
 				Required:    true,
 				Description: "The ID of the team.",
 			},
 			"members": schema.ListAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The list of team members.",
 				ElementType: types.ObjectType{
 					AttrTypes: userModelType.AttrTypes,
 				},

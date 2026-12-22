@@ -77,28 +77,29 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 		Description: "This resource allows you to create and manage branch protections for repositories.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The branch protection ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "User name or organization name",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "Repository name",
+				Description: "The repository name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"rule_name": schema.StringAttribute{
 				Required:    true,
-				Description: "Protected Branch Name Pattern",
+				Description: "The protected branch name pattern.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -107,25 +108,25 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString(""),
-				Description: "Protected file patterns (separated using semicolon ';')",
+				Description: "The protected file patterns (separated using semicolon `;`).",
 			},
 			"unprotected_file_patterns": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString(""),
-				Description: "Unprotected file patterns (separated using semicolon ';')",
+				Description: "The unprotected file patterns (separated using semicolon `;`).",
 			},
 			"enable_push": schema.BoolAttribute{
 				Optional: true,
 				Computed: true,
 				Default:  booldefault.StaticBool(false),
-				Description: `Anyone with write access will be allowed to push to this branch
-								(but not force push), add a whitelist users or teams to limit
+				Description: `Whether anyone with write access is allowed to push to this branch
+								(but not force push). Add allowlisted users or teams to limit
 								access.`,
 			},
 			"enable_push_whitelist": schema.BoolAttribute{
 				Computed:    true,
-				Description: "True if a push whitelist is used.",
+				Description: "Whether a push whitelist is used.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
@@ -134,7 +135,7 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				ElementType: types.StringType,
 				Optional:    true,
 				Computed:    true,
-				Description: "Allowlisted users for pushing. Requires enable_push to be set to true.",
+				Description: "Allowlisted users for pushing. Requires `enable_push` to be set to `true`.",
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.UseStateForUnknown(),
 				},
@@ -146,7 +147,7 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				ElementType: types.StringType,
 				Optional:    true,
 				Computed:    true,
-				Description: "Allowlisted teams for pushing. Requires enable_push to be set to true.",
+				Description: "Allowlisted teams for pushing. Requires `enable_push` to be set to `true`.",
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.UseStateForUnknown(),
 				},
@@ -158,7 +159,7 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Allow deploy keys with write access to push. Requires enable_push to be set to true.",
+				Description: "Whether deploy keys with write access are allowed to push. Requires `enable_push` to be set to `true`.",
 				Validators: []validator.Bool{
 					boolvalidator.AlsoRequires(path.MatchRoot("enable_push")),
 				},
@@ -167,17 +168,17 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Reject pushes to this branch if they are unsigned or unverifiable.",
+				Description: "Whether to reject pushes to this branch if they are unsigned or unverifiable.",
 			},
 			"required_approvals": schema.Int64Attribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     int64default.StaticInt64(0),
-				Description: "Allow only to merge pull request with enough positive reviews.",
+				Description: "The number of approvals required to merge a pull request.",
 			},
 			"enable_approval_whitelist": schema.BoolAttribute{
 				Computed:    true,
-				Description: "True if a approval whitelist is used.",
+				Description: "Whether an approval whitelist is used.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
@@ -208,16 +209,16 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				Optional: true,
 				Computed: true,
 				Default:  booldefault.StaticBool(false),
-				Description: `When new commits that change the content of the pull request
-								are pushed to the branch, old approvals will be dismissed.`,
+				Description: `Whether old approvals are dismissed when new commits that change the content of the pull request
+								are pushed to the branch.`,
 			},
 			"enable_status_check": schema.BoolAttribute{
 				Computed: true,
-				Description: `Require status checks to pass before merging. When enabled,
+				Description: `Whether status checks are required to pass before merging. When enabled,
 								commits must first be pushed to another branch, then merged
 								or pushed directly to a branch that matches this rule after
 								status checks have passed. If no contexts are matched, the
-								last commit must be successful regardless of context`,
+								last commit must be successful regardless of context.`,
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
@@ -226,7 +227,7 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				ElementType: types.StringType,
 				Optional:    true,
 				Computed:    true,
-				Description: `Enter patterns to specify which status checks must pass before
+				Description: `The patterns that specify which status checks must pass before
 								branches can be merged into a branch that matches this rule.
 								Each line specifies a pattern. Patterns cannot be empty.`,
 				PlanModifiers: []planmodifier.List{
@@ -235,7 +236,7 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 			},
 			"enable_merge_whitelist": schema.BoolAttribute{
 				Computed:    true,
-				Description: "True if a merge whitelist is used.",
+				Description: "Whether a merge whitelist is used.",
 				PlanModifiers: []planmodifier.Bool{
 					boolplanmodifier.UseStateForUnknown(),
 				},
@@ -262,7 +263,7 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				Optional: true,
 				Computed: true,
 				Default:  booldefault.StaticBool(false),
-				Description: `Merging will not be possible when changes are
+				Description: `Whether merging is prevented when changes are
 								requested by official reviewers, even if there are enough
 								approvals.`,
 			},
@@ -270,28 +271,28 @@ func (r *GiteaRepositoryBranchProtectionResource) Schema(_ context.Context, _ re
 				Optional: true,
 				Computed: true,
 				Default:  booldefault.StaticBool(false),
-				Description: `Merging will not be possible when it has official
+				Description: `Whether merging is prevented when it has official
 								review requests, even if there are enough approvals.`,
 			},
 			"block_merge_on_outdated_branch": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Merging will not be possible when head branch is behind base branch.",
+				Description: "Whether merging is prevented when the head branch is behind the base branch.",
 			},
 			"block_admin_merge_override": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Prevent admins from bypassing branch protection rules when merging.",
+				Description: "Whether admins are prevented from bypassing branch protection rules when merging.",
 			},
 			"updated_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "Branch protection update timestamp",
+				Description: "The branch protection update timestamp.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
-				Description: "Branch protection creation timestamp",
+				Description: "The branch protection creation timestamp.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

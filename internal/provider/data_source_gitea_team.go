@@ -40,6 +40,7 @@ func (d *GiteaTeamDataSource) Metadata(_ context.Context, req datasource.Metadat
 
 func (d *GiteaTeamDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Gets a single team.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Required:    true,
@@ -49,31 +50,38 @@ func (d *GiteaTeamDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 				},
 			},
 			"name": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The team name.",
 			},
 			"organisation": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The organization name.",
 			},
 			"description": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The team description.",
 			},
 			"permission": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The team permission.",
 			},
 			"can_create_repos": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the team can create repositories.",
 			},
 			"include_all_repositories": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the team includes all repositories.",
 			},
 			"units": schema.ListAttribute{
 				ElementType: types.StringType,
 				Computed:    true,
+				Description: "The repository units enabled for the team.",
 			},
 			"units_map": schema.MapAttribute{
 				ElementType: types.StringType,
 				Computed:    true,
-				Description: "Map of repository units to their permissions",
+				Description: "The map of repository units to their permissions.",
 			},
 		},
 	}

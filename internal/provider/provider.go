@@ -58,7 +58,7 @@ func (p *GiteaProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp
 			"username": schema.StringAttribute{
 				Optional:    true,
 				Sensitive:   true,
-				Description: "Username in case of using basic auth.",
+				Description: "The username used for basic authentication.",
 				Validators: []validator.String{
 					stringvalidator.ConflictsWith(path.MatchRoot("token")),
 				},
@@ -66,25 +66,25 @@ func (p *GiteaProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp
 			"password": schema.StringAttribute{
 				Optional:    true,
 				Sensitive:   true,
-				Description: "Password in case of using basic auth.",
+				Description: "The password used for basic authentication.",
 				Validators: []validator.String{
 					stringvalidator.ConflictsWith(path.MatchRoot("token")),
 				},
 			},
 			"base_url": schema.StringAttribute{
 				Optional:    true,
-				Description: "The Gitea Base API URL.",
+				Description: "The Gitea base API URL.",
 				Validators: []validator.String{
 					validateAPIURLVersion{},
 				},
 			},
 			"cacert_file": schema.StringAttribute{
 				Optional:    true,
-				Description: "A file containing the ca certificate to use in case ssl certificate is not from a standard chain.",
+				Description: "A file containing the CA certificate to use when the SSL certificate is not from a standard chain.",
 			},
 			"insecure": schema.BoolAttribute{
 				Optional:    true,
-				Description: "Disable SSL verification of API calls.",
+				Description: "Whether to disable SSL verification of API calls.",
 			},
 		},
 	}

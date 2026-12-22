@@ -37,33 +37,34 @@ func (r *GiteaGitHookResource) Metadata(_ context.Context, req resource.Metadata
 func (r *GiteaGitHookResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "`gitea_git_hook` manages git hooks on a repository.\n" +
-			"import is currently not supported\n\n" +
-			"WARNING: using this resource requires to enable server side hooks " +
-			"which are known to cause [security issues](https://github.com/go-gitea/gitea/pull/13058)!\n\n" +
-			"if you want to proceed, you need to enable server side hooks as stated" +
-			" [here](https://docs.gitea.com/administration/config-cheat-sheet/#security-security)",
+			"Import is currently not supported.\n\n" +
+			"WARNING: Using this resource requires to enable server side hooks " +
+			"which are known to cause [security issues](https://github.com/go-gitea/gitea/pull/13058).\n\n" +
+			"If you want to proceed, you need to enable server side hooks as stated" +
+			" [here](https://docs.gitea.com/administration/config-cheat-sheet/#security-security).",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The git hook ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the git hook to configure",
+				Description: "The name of the git hook to configure.",
 			},
 			"repo": schema.StringAttribute{
 				Required:    true,
-				Description: "The repository that this hook belongs too.",
+				Description: "The repository name.",
 			},
 			"user": schema.StringAttribute{
 				Required:    true,
-				Description: "The user (or organisation) owning the repo this hook belongs too",
+				Description: "The repository owner.",
 			},
 			"content": schema.StringAttribute{
 				Required:    true,
-				Description: "Content of the git hook",
+				Description: "The content of the git hook.",
 			},
 		},
 	}
