@@ -7,7 +7,10 @@ import (
 
 	"code.gitea.io/sdk/gitea"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
 const (
@@ -78,28 +81,28 @@ func TestAccGiteaRepositoryCollaborator_basic(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				Config: testAccGiteaRepositoryCollaboratorConfig("read"),
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(
-						"gitea_repository_collaborator.test", "owner", testCollabOwner,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(
+						"gitea_repository_collaborator.test", tfjsonpath.New("owner"), knownvalue.StringExact(testCollabOwner),
 					),
-					resource.TestCheckResourceAttr(
-						"gitea_repository_collaborator.test", "repo", testCollabRepo,
+					statecheck.ExpectKnownValue(
+						"gitea_repository_collaborator.test", tfjsonpath.New("repo"), knownvalue.StringExact(testCollabRepo),
 					),
-					resource.TestCheckResourceAttr(
-						"gitea_repository_collaborator.test", "username", testCollabUser,
+					statecheck.ExpectKnownValue(
+						"gitea_repository_collaborator.test", tfjsonpath.New("username"), knownvalue.StringExact(testCollabUser),
 					),
-					resource.TestCheckResourceAttr(
-						"gitea_repository_collaborator.test", "permission", "read",
+					statecheck.ExpectKnownValue(
+						"gitea_repository_collaborator.test", tfjsonpath.New("permission"), knownvalue.StringExact("read"),
 					),
-				),
+				},
 			},
 			{
 				Config: testAccGiteaRepositoryCollaboratorConfig("write"),
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(
-						"gitea_repository_collaborator.test", "permission", "write",
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(
+						"gitea_repository_collaborator.test", tfjsonpath.New("permission"), knownvalue.StringExact("write"),
 					),
-				),
+				},
 			},
 			{
 				ResourceName:      "gitea_repository_collaborator.test",
