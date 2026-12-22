@@ -92,6 +92,14 @@ type GiteaRepositoryResourceModel struct {
 	DefaultMergeStyle            types.String `tfsdk:"default_merge_style"`
 }
 
+// GiteaRepositoryResourceModelV1 represents the resource state at schema
+// versions 0 and 1, which additionally contained the deprecated
+// `migration_clone_addresse` typo attribute.
+type GiteaRepositoryResourceModelV1 struct {
+	GiteaRepositoryResourceModel
+	MigrationCloneAddresse types.String `tfsdk:"migration_clone_addresse"`
+}
+
 func (r *GiteaRepositoryResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_repository"
 }
@@ -102,7 +110,7 @@ func (r *GiteaRepositoryResource) Schema(_ context.Context, _ resource.SchemaReq
 
 func repositoryResourceSchema() schema.Schema {
 	return schema.Schema{
-		Version: 1,
+		Version: 2,
 		Description: "`gitea_repository` manages a gitea repository.\n\n" +
 			"Per default this repository will be initialized with the provided configuration (gitignore, License etc.).\n" +
 			"If the `username` property is set to a organisation name, the provider will try to look if this organisation exists " +
@@ -389,14 +397,30 @@ func repositoryResourceSchema() schema.Schema {
 	}
 }
 
+// repositoryResourceSchemaV1 returns the schema used by state version 1, which
+// still contained the deprecated `migration_clone_addresse` typo attribute. It
+// is reused as the prior schema for both the version 0 and version 1 state
+// upgraders, as both prior states carry the same attribute set.
+func repositoryResourceSchemaV1() schema.Schema {
+	s := repositoryResourceSchema()
+	s.Attributes["migration_clone_addresse"] = schema.StringAttribute{
+		Optional: true,
+		PlanModifiers: []planmodifier.String{
+			stringplanmodifier.RequiresReplace(),
+		},
+	}
+
+	return s
+}
+
 func (r *GiteaRepositoryResource) UpgradeState(_ context.Context) map[int64]resource.StateUpgrader {
-	priorSchema := repositoryResourceSchema()
+	priorSchema := repositoryResourceSchemaV1()
 
 	return map[int64]resource.StateUpgrader{
 		0: {
 			PriorSchema: &priorSchema,
 			StateUpgrader: func(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
-				var data GiteaRepositoryResourceModel
+				var data GiteaRepositoryResourceModelV1
 
 				resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
 				if resp.Diagnostics.HasError() {
@@ -484,10 +508,39 @@ func (r *GiteaRepositoryResource) UpgradeState(_ context.Context) map[int64]reso
 					data.MigrationMirrorInterval = types.StringValue("8h0m0s")
 				}
 
-				resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+				data.MigrationCloneAddress = migrateLegacyMigrationCloneAddresseValue(data.MigrationCloneAddresse, data.MigrationCloneAddress)
+
+				resp.Diagnostics.Append(resp.State.Set(ctx, data.GiteaRepositoryResourceModel)...)
+			},
+		},
+		1: {
+			PriorSchema: &priorSchema,
+			StateUpgrader: func(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
+				var data GiteaRepositoryResourceModelV1
+
+				resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
+				if resp.Diagnostics.HasError() {
+					return
+				}
+
+				data.MigrationCloneAddress = migrateLegacyMigrationCloneAddresseValue(data.MigrationCloneAddresse, data.MigrationCloneAddress)
+
+				resp.Diagnostics.Append(resp.State.Set(ctx, data.GiteaRepositoryResourceModel)...)
 			},
 		},
 	}
+}
+
+func migrateLegacyMigrationCloneAddresseValue(legacyCloneAddresse, cloneAddress types.String) types.String {
+	if legacyCloneAddresse.IsNull() || legacyCloneAddresse.ValueString() == "" {
+		return cloneAddress
+	}
+
+	if cloneAddress.IsNull() || cloneAddress.ValueString() == "" {
+		return legacyCloneAddresse
+	}
+
+	return cloneAddress
 }
 
 func normalizeLegacyTimestamp(value types.String) types.String {
