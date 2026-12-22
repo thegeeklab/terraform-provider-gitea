@@ -1,11 +1,12 @@
 package provider
 
 import (
-	"fmt"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
-	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/statecheck"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
 func TestAccDataSourceGiteaUser_basic(t *testing.T) {
@@ -15,37 +16,26 @@ func TestAccDataSourceGiteaUser_basic(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				Config: testAccDataGiteaUserConfigUsername(),
-				Check: resource.ComposeTestCheckFunc(
-					testAccDataSourceGiteaUser("data.gitea_user.foo"),
-				),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(
+						"data.gitea_user.foo",
+						tfjsonpath.New("username"),
+						knownvalue.StringExact("test01"),
+					),
+				},
 			},
 			{
 				Config: testAccDataGiteaUserConfigUsername(),
-				Check: resource.ComposeTestCheckFunc(
-					testAccDataSourceGiteaUser("data.gitea_user.self"),
-				),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(
+						"data.gitea_user.self",
+						tfjsonpath.New("username"),
+						knownvalue.StringExact("test01"),
+					),
+				},
 			},
 		},
 	})
-}
-
-func testAccDataSourceGiteaUser(src string) resource.TestCheckFunc {
-	return func(s *terraform.State) error {
-		user := s.RootModule().Resources[src]
-		userResource := user.Primary.Attributes
-
-		testAttributes := []string{
-			"username",
-		}
-
-		for _, attribute := range testAttributes {
-			if userResource[attribute] != "test01" {
-				return fmt.Errorf("Expected user's parameter `%s` to be: %s, but got: `%s`", attribute, userResource[attribute], "test01")
-			}
-		}
-
-		return nil
-	}
 }
 
 func testAccDataGiteaUserConfigUsername() string {

@@ -67,12 +67,12 @@ generate:
 
 .PHONY: test
 test:
-	$(shell go env GOPATH)/bin/gotestsum --no-color=false -- -coverprofile=coverage.out $(PACKAGES)
+	$(shell go env GOPATH)/bin/gotestsum --no-color=false -- -skip '^TestAcc' -coverprofile=coverage.out $(PACKAGES)
 	@$(GO) tool cover -html coverage.out -o coverage.html
 
 .PHONY: testacc
 testacc:
-	TF_ACC=1 $(shell go env GOPATH)/bin/gotestsum --no-color=false -- $(PACKAGES)
+	TF_ACC=1 $(shell go env GOPATH)/bin/gotestsum --no-color=false -- -run '^TestAcc' $(PACKAGES)
 
 .PHONY: build
 build: $(DIST)/$(EXECUTABLE)
