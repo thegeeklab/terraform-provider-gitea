@@ -6,8 +6,10 @@ import (
 	"strings"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -16,6 +18,9 @@ func actionScopeDataSourceAttributes() map[string]schema.Attribute {
 		actionScopeField: schema.StringAttribute{
 			Required:    true,
 			Description: "The Actions scope: `admin`, `user`, `org` or `repo`.",
+			Validators: []validator.String{
+				stringvalidator.OneOf("admin", "user", "org", "repo"),
+			},
 		},
 		actionOrgField: schema.StringAttribute{
 			Optional:    true,

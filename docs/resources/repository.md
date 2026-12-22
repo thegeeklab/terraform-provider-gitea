@@ -112,7 +112,7 @@ Need to exist in the gitea instance
 - `migration_milestones` (Boolean)
 - `migration_mirror_interval` (String) valid time units are 'h', 'm', 's'. 0 to disable automatic sync
 - `migration_releases` (Boolean)
-- `migration_service` (String) git/github/gitlab/gitea/gogs
+- `migration_service` (String) The migration service to use, e.g. `git`, `github`, `gitlab`, `gitea`, `gogs`, `onedev`, `gitbucket`, `codebase`, or `codecommit`. The supported values depend on the Gitea server version.
 - `migration_service_auth_password` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments))
 - `migration_service_auth_token` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments))
 - `migration_service_auth_username` (String)

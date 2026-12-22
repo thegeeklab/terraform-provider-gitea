@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -20,6 +22,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -86,9 +89,17 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 			"permission": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
-				Default:  stringdefault.StaticString(""),
+				Default:  stringdefault.StaticString("read"),
 				Description: "Permissions associated with this Team\n" +
-					"Can be `none`, `read`, `write`, `admin` or `owner`",
+					"Can be `read`, `write`, `admin` or `owner`",
+				Validators: []validator.String{
+					stringvalidator.OneOf(
+						string(gitea.AccessModeRead),
+						string(gitea.AccessModeWrite),
+						string(gitea.AccessModeAdmin),
+						string(gitea.AccessModeOwner),
+					),
+				},
 			},
 			"can_create_repos": schema.BoolAttribute{
 				Optional:    true,
@@ -113,9 +124,30 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				ElementType: types.StringType,
 				Optional:    true,
 				Computed:    true,
-				Description: "Map of repository units to their permissions",
+				Description: "Map of repository units to their permissions.\n" +
+					"Use `none` to disable a unit, `read` or `write` to enable it with specific access. " +
+					"This is distinct from the team-level `permission` attribute, which sets the overall team permission.",
 				PlanModifiers: []planmodifier.Map{
 					mapplanmodifier.UseStateForUnknown(),
+				},
+				Validators: []validator.Map{
+					mapvalidator.KeysAre(
+						stringvalidator.OneOf(
+							string(gitea.RepoUnitCode),
+							string(gitea.RepoUnitIssues),
+							string(gitea.RepoUnitExtIssues),
+							string(gitea.RepoUnitWiki),
+							string(gitea.RepoUnitPulls),
+							string(gitea.RepoUnitReleases),
+							string(gitea.RepoUnitExtWiki),
+							string(gitea.RepoUnitProjects),
+							string(gitea.RepoUnitActions),
+							string(gitea.RepoUnitPackages),
+						),
+					),
+					mapvalidator.ValueStringsAre(
+						stringvalidator.OneOf("none", "read", "write"),
+					),
 				},
 			},
 			"repositories": schema.ListAttribute{

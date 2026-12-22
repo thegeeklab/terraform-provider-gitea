@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -15,6 +16,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -91,6 +93,9 @@ func (r *GiteaRepositoryWebhookResource) Schema(_ context.Context, _ resource.Sc
 			"content_type": schema.StringAttribute{
 				Optional:    true,
 				Description: "The content type of the payload. It can be `json`, or `form`",
+				Validators: []validator.String{
+					stringvalidator.OneOf("json", "form"),
+				},
 			},
 			"secret": schema.StringAttribute{
 				Optional:    true,
