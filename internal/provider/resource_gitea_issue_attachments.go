@@ -40,6 +40,10 @@ func attachmentSchema(subjectField, subjectDescription string) map[string]schema
 		Description:   subjectDescription,
 		PlanModifiers: []planmodifier.Int64{int64planmodifier.RequiresReplace()},
 	}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The attachment resource ID.",
+	}
 	attrs[sourcePathField] = schema.StringAttribute{
 		Required:      true,
 		Description:   "The local source file to upload.",

@@ -35,5 +35,6 @@ Import expects the resource ID in the form `owner:repo:comment_id:attachment_id`
 - `created_at` (String) The attachment creation timestamp.
 - `download_count` (Number) The attachment download count.
 - `download_url` (String) The attachment download URL.
+- `id` (String) The attachment resource ID.
 - `size` (Number) The attachment size in bytes.
 - `uuid` (String) The attachment UUID.
