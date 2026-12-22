@@ -42,7 +42,7 @@ resource "gitea_repository" "mirror" {
   name                         = "terraform-provider-gitea-mirror"
   description                  = "Mirror of Terraform Provider"
   mirror                       = true
-  migration_clone_addresse     = "https://github.com/thegeeklab/terraform-provider-gitea.git"
+  migration_clone_address      = "https://github.com/thegeeklab/terraform-provider-gitea.git"
   migration_service            = "gitea"
   migration_service_auth_token = var.gitea_mirror_token
 
@@ -106,7 +106,6 @@ Need to exist in the gitea instance
 - `license` (String) The license under which the source code of this repository should be.
 Need to exist in the gitea instance
 - `migration_clone_address` (String)
-- `migration_clone_addresse` (String, Deprecated) DEPRECATED in favor of `migration_clone_address`
 - `migration_issue_labels` (Boolean)
 - `migration_lfs` (Boolean)
 - `migration_lfs_endpoint` (String)

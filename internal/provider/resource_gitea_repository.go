@@ -73,7 +73,6 @@ type GiteaRepositoryResourceModel struct {
 	AllowManualMerge             types.Bool   `tfsdk:"allow_manual_merge"`
 	AutodetectManualMerge        types.Bool   `tfsdk:"autodetect_manual_merge"`
 	Mirror                       types.Bool   `tfsdk:"mirror"`
-	MigrationCloneAddresse       types.String `tfsdk:"migration_clone_addresse"`
 	MigrationCloneAddress        types.String `tfsdk:"migration_clone_address"`
 	MigrationService             types.String `tfsdk:"migration_service"`
 	MigrationServiceAuthName     types.String `tfsdk:"migration_service_auth_username"`
@@ -284,14 +283,6 @@ func repositoryResourceSchema() schema.Schema {
 				Optional: true,
 				Computed: true,
 				Default:  booldefault.StaticBool(false),
-			},
-			"migration_clone_addresse": schema.StringAttribute{
-				Optional:           true,
-				DeprecationMessage: "DEPRECATED in favor of `migration_clone_address`",
-				Description:        "DEPRECATED in favor of `migration_clone_address`",
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.RequiresReplace(),
-				},
 			},
 			"migration_clone_address": schema.StringAttribute{
 				Optional: true,
@@ -699,12 +690,7 @@ func (r *GiteaRepositoryResource) createRepository(ctx context.Context, data *Gi
 		orgRepo = true
 	}
 
-	cloneAddr := data.MigrationCloneAddresse.ValueString()
-	if cloneAddr == "" {
-		cloneAddr = data.MigrationCloneAddress.ValueString()
-	}
-
-	if cloneAddr != "" {
+	if cloneAddr := data.MigrationCloneAddress.ValueString(); cloneAddr != "" {
 		opts := gitea.MigrateRepoOption{
 			RepoName:       data.Name.ValueString(),
 			RepoOwner:      data.Username.ValueString(),
