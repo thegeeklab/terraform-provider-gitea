@@ -21,7 +21,7 @@ type GiteaUserDataSource struct {
 }
 
 type GiteaUserDataSourceModel struct {
-	ID        types.Int64  `tfsdk:"id"`
+	ID        types.String `tfsdk:"id"`
 	Username  types.String `tfsdk:"username"`
 	Email     types.String `tfsdk:"email"`
 	FullName  types.String `tfsdk:"full_name"`
@@ -39,7 +39,7 @@ func (d *GiteaUserDataSource) Metadata(_ context.Context, req datasource.Metadat
 func (d *GiteaUserDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Attributes: map[string]schema.Attribute{
-			"id": schema.Int64Attribute{
+			"id": schema.StringAttribute{
 				Computed: true,
 			},
 			"username": schema.StringAttribute{
@@ -114,7 +114,7 @@ func (d *GiteaUserDataSource) Read(ctx context.Context, req datasource.ReadReque
 		return
 	}
 
-	data.ID = types.Int64Value(user.ID)
+	data.ID = types.StringValue(fmt.Sprintf("%d", user.ID))
 	data.Username = types.StringValue(user.UserName)
 	data.Email = types.StringValue(user.Email)
 	data.FullName = types.StringValue(user.FullName)

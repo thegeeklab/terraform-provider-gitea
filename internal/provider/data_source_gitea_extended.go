@@ -538,7 +538,7 @@ type GiteaTeamRepositoryDataSource struct {
 }
 
 type GiteaTeamRepositoryDataSourceModel struct {
-	ID              types.Int64  `tfsdk:"id"`
+	ID              types.String `tfsdk:"id"`
 	TeamID          types.Int64  `tfsdk:"team_id"`
 	RepositoryOwner types.String `tfsdk:"repository_owner"`
 	Repository      types.String `tfsdk:"repository"`
@@ -556,7 +556,7 @@ func (d *GiteaTeamRepositoryDataSource) Schema(_ context.Context, _ datasource.S
 	resp.Schema = schema.Schema{
 		Description: "Gets a repository attached to a team.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.Int64Attribute{
+			"id": schema.StringAttribute{
 				Computed: true,
 			},
 			"team_id": schema.Int64Attribute{
@@ -611,7 +611,7 @@ func (d *GiteaTeamRepositoryDataSource) Read(ctx context.Context, req datasource
 		return
 	}
 
-	data.ID = types.Int64Value(repo.ID)
+	data.ID = types.StringValue(fmt.Sprintf("%d", repo.ID))
 	data.FullName = types.StringValue(repo.FullName)
 	data.Private = types.BoolValue(repo.Private)
 	data.HTMLURL = types.StringValue(repo.HTMLURL)

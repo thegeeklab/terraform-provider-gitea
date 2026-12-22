@@ -26,5 +26,5 @@ Gets a repository attached to a team.
 - `default_branch` (String)
 - `full_name` (String)
 - `html_url` (String)
-- `id` (Number) The ID of this resource.
+- `id` (String) The ID of this resource.
 - `private` (Boolean)
