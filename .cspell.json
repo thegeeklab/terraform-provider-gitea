@@ -58,6 +58,7 @@
     "tmpl",
     "trimpath",
     "Upgrader",
+    "upgraders",
     "wechatwork",
     "woodpecker"
   ],
