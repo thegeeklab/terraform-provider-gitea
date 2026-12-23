@@ -117,14 +117,14 @@ func (r *GiteaOrgActionsVariableResource) Create(ctx context.Context, req resour
 		Description: data.Description.ValueString(),
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to create organisation Actions variable", err.Error())
+		resp.Diagnostics.AddError("Failed to create organization Actions variable", err.Error())
 		return
 	}
 
 	data.ID = types.StringValue(buildTwoPartID(org, name))
 
 	if err := r.readModel(ctx, &data); err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation Actions variable", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization Actions variable", err.Error())
 		return
 	}
 
@@ -144,7 +144,7 @@ func (r *GiteaOrgActionsVariableResource) Read(ctx context.Context, req resource
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Failed to read organisation Actions variable", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization Actions variable", err.Error())
 		return
 	}
 
@@ -168,12 +168,12 @@ func (r *GiteaOrgActionsVariableResource) Update(ctx context.Context, req resour
 		Description: data.Description.ValueString(),
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to update organisation Actions variable", err.Error())
+		resp.Diagnostics.AddError("Failed to update organization Actions variable", err.Error())
 		return
 	}
 
 	if err := r.readModel(ctx, &data); err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation Actions variable", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization Actions variable", err.Error())
 		return
 	}
 
@@ -190,12 +190,12 @@ func (r *GiteaOrgActionsVariableResource) Delete(ctx context.Context, req resour
 
 	org, name, err := parseTwoPartID(data.ID.ValueString(), "org", "variable_name")
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to parse organisation Actions variable ID", err.Error())
+		resp.Diagnostics.AddError("Failed to parse organization Actions variable ID", err.Error())
 		return
 	}
 
 	if _, err := r.client.DeleteOrgActionVariable(org, name); err != nil {
-		resp.Diagnostics.AddError("Failed to delete organisation Actions variable", err.Error())
+		resp.Diagnostics.AddError("Failed to delete organization Actions variable", err.Error())
 	}
 }
 
@@ -319,14 +319,14 @@ func (r *GiteaOrgActionsSecretResource) Create(ctx context.Context, req resource
 		Description: data.Description.ValueString(),
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to create organisation Actions secret", err.Error())
+		resp.Diagnostics.AddError("Failed to create organization Actions secret", err.Error())
 		return
 	}
 
 	data.ID = types.StringValue(buildTwoPartID(org, name))
 
 	if err := r.readModel(ctx, &data); err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation Actions secret", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization Actions secret", err.Error())
 		return
 	}
 
@@ -346,7 +346,7 @@ func (r *GiteaOrgActionsSecretResource) Read(ctx context.Context, req resource.R
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Failed to read organisation Actions secret", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization Actions secret", err.Error())
 		return
 	}
 
@@ -369,12 +369,12 @@ func (r *GiteaOrgActionsSecretResource) Update(ctx context.Context, req resource
 		Description: data.Description.ValueString(),
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to update organisation Actions secret", err.Error())
+		resp.Diagnostics.AddError("Failed to update organization Actions secret", err.Error())
 		return
 	}
 
 	if err := r.readModel(ctx, &data); err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation Actions secret", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization Actions secret", err.Error())
 		return
 	}
 
@@ -391,12 +391,12 @@ func (r *GiteaOrgActionsSecretResource) Delete(ctx context.Context, req resource
 
 	org, name, err := parseTwoPartID(data.ID.ValueString(), "org", "secret_name")
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to parse organisation Actions secret ID", err.Error())
+		resp.Diagnostics.AddError("Failed to parse organization Actions secret ID", err.Error())
 		return
 	}
 
 	if _, err := r.client.DeleteOrgActionSecret(org, name); err != nil {
-		resp.Diagnostics.AddError("Failed to delete organisation Actions secret", err.Error())
+		resp.Diagnostics.AddError("Failed to delete organization Actions secret", err.Error())
 	}
 }
 

@@ -25,7 +25,8 @@ Gets a single team.
 - `description` (String) The team description.
 - `include_all_repositories` (Boolean) Whether the team includes all repositories.
 - `name` (String) The team name.
-- `organisation` (String) The organization name.
+- `organisation` (String, Deprecated) The organization name.
+- `organization` (String) The organization name.
 - `permission` (String) The team permission.
 - `units` (List of String) The repository units enabled for the team.
 - `units_map` (Map of String) The map of repository units to their permissions.

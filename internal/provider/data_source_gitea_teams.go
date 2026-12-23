@@ -5,8 +5,11 @@ import (
 	"fmt"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -22,6 +25,7 @@ type GiteaTeamsDataSource struct {
 
 type GiteaTeamsDataSourceModel struct {
 	ID           types.String `tfsdk:"id"`
+	Organization types.String `tfsdk:"organization"`
 	Organisation types.String `tfsdk:"organisation"`
 	Teams        types.List   `tfsdk:"teams"`
 }
@@ -38,9 +42,20 @@ func (d *GiteaTeamsDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 				Computed:    true,
 				Description: "The resource ID.",
 			},
-			"organisation": schema.StringAttribute{
-				Required:    true,
+			"organization": schema.StringAttribute{
+				Optional:    true,
 				Description: "The organization whose teams to list.",
+				Validators: []validator.String{
+					stringvalidator.ExactlyOneOf(path.MatchRoot("organisation")),
+				},
+			},
+			"organisation": schema.StringAttribute{
+				Optional:           true,
+				DeprecationMessage: "Use `organization` instead.",
+				Description:        "The organization whose teams to list.",
+				Validators: []validator.String{
+					stringvalidator.ExactlyOneOf(path.MatchRoot("organization")),
+				},
 			},
 			"teams": schema.ListAttribute{
 				Computed:    true,
@@ -79,7 +94,7 @@ func (d *GiteaTeamsDataSource) Read(ctx context.Context, req datasource.ReadRequ
 		return
 	}
 
-	org := data.Organisation.ValueString()
+	org := resolveOrganization(data.Organization, data.Organisation)
 
 	teams, err := collectPaginated(func(page int) ([]*gitea.Team, error) {
 		items, _, err := d.client.ListOrgTeams(org, gitea.ListTeamsOptions{

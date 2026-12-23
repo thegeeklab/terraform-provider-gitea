@@ -27,8 +27,9 @@ import (
 )
 
 var (
-	_ resource.Resource                = &GiteaTeamResource{}
-	_ resource.ResourceWithImportState = &GiteaTeamResource{}
+	_ resource.Resource                 = &GiteaTeamResource{}
+	_ resource.ResourceWithImportState  = &GiteaTeamResource{}
+	_ resource.ResourceWithUpgradeState = &GiteaTeamResource{}
 )
 
 func NewGiteaTeamResource() resource.Resource {
@@ -40,6 +41,13 @@ type GiteaTeamResource struct {
 }
 
 type GiteaTeamResourceModel struct {
+	GiteaTeamResourceModelV0
+	Organization types.String `tfsdk:"organization"`
+}
+
+// GiteaTeamResourceModelV0 represents the resource state at schema version 0,
+// before the `organisation` attribute was renamed to `organization`.
+type GiteaTeamResourceModelV0 struct {
 	ID                     types.String `tfsdk:"id"`
 	Name                   types.String `tfsdk:"name"`
 	Organisation           types.String `tfsdk:"organisation"`
@@ -57,7 +65,12 @@ func (r *GiteaTeamResource) Metadata(_ context.Context, req resource.MetadataReq
 }
 
 func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{
+	resp.Schema = teamResourceSchema()
+}
+
+func teamResourceSchema() schema.Schema {
+	return schema.Schema{
+		Version:     1,
 		Description: "`gitea_team` manages a team that is part of an organization.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
@@ -74,11 +87,27 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"organisation": schema.StringAttribute{
-				Required:    true,
+			"organization": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
 				Description: "The organization which this team is part of.",
 				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.RequiresReplace(),
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Validators: []validator.String{
+					stringvalidator.ExactlyOneOf(path.MatchRoot("organisation")),
+				},
+			},
+			"organisation": schema.StringAttribute{
+				Optional:           true,
+				Computed:           true,
+				DeprecationMessage: "Use `organization` instead.",
+				Description:        "The organization which this team is part of.",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Validators: []validator.String{
+					stringvalidator.ExactlyOneOf(path.MatchRoot("organization")),
 				},
 			},
 			"description": schema.StringAttribute{
@@ -164,6 +193,54 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 	}
 }
 
+func (r *GiteaTeamResource) UpgradeState(_ context.Context) map[int64]resource.StateUpgrader {
+	priorSchema := teamResourceSchemaV0()
+
+	return map[int64]resource.StateUpgrader{
+		0: {
+			PriorSchema: &priorSchema,
+			StateUpgrader: func(ctx context.Context, req resource.UpgradeStateRequest, resp *resource.UpgradeStateResponse) {
+				var data GiteaTeamResourceModelV0
+
+				resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
+				if resp.Diagnostics.HasError() {
+					return
+				}
+
+				resp.Diagnostics.Append(resp.State.Set(ctx, GiteaTeamResourceModel{
+					GiteaTeamResourceModelV0: data,
+					Organization:             data.Organisation,
+				})...)
+			},
+		},
+	}
+}
+
+// teamResourceSchemaV0 returns the schema as it existed at state version 0,
+// before the `organisation` attribute was renamed to `organization`. It is
+// frozen so that upgrading from version 0 keeps working after future schema
+// versions are introduced.
+func teamResourceSchemaV0() schema.Schema {
+	s := teamResourceSchema()
+	s.Version = 0
+
+	delete(s.Attributes, "organization")
+
+	s.Attributes["organisation"] = schema.StringAttribute{
+		Required:    true,
+		Description: "The organization which this team is part of.",
+		PlanModifiers: []planmodifier.String{
+			stringplanmodifier.RequiresReplace(),
+		},
+	}
+
+	return s
+}
+
+func teamOrganization(data GiteaTeamResourceModel) string {
+	return resolveOrganization(data.Organization, data.Organisation)
+}
+
 func (r *GiteaTeamResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	if req.ProviderData == nil {
 		return
@@ -202,14 +279,14 @@ func (r *GiteaTeamResource) Create(ctx context.Context, req resource.CreateReque
 		UnitsMap:                unitsMap,
 	}
 
-	team, _, err := r.client.CreateTeam(data.Organisation.ValueString(), opts)
+	team, _, err := r.client.CreateTeam(teamOrganization(data), opts)
 	if err != nil {
 		resp.Diagnostics.AddError("Failed to create team", err.Error())
 		return
 	}
 
 	if !data.IncludeAllRepositories.ValueBool() {
-		if err := r.setTeamRepositories(team, data.Organisation.ValueString(), listToStringSlice(ctx, data.Repositories), false); err != nil {
+		if err := r.setTeamRepositories(team, teamOrganization(data), listToStringSlice(ctx, data.Repositories), false); err != nil {
 			resp.Diagnostics.AddError("Failed to set team repositories", err.Error())
 			return
 		}
@@ -305,7 +382,7 @@ func (r *GiteaTeamResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 
 	if !includeAllRepos {
-		if err := r.setTeamRepositories(team, data.Organisation.ValueString(), listToStringSlice(ctx, data.Repositories), true); err != nil {
+		if err := r.setTeamRepositories(team, teamOrganization(data), listToStringSlice(ctx, data.Repositories), true); err != nil {
 			resp.Diagnostics.AddError("Failed to set team repositories", err.Error())
 			return
 		}
@@ -340,14 +417,14 @@ func (r *GiteaTeamResource) createFromModel(ctx context.Context, data GiteaTeamR
 		UnitsMap:                unitsMap,
 	}
 
-	team, _, err := r.client.CreateTeam(data.Organisation.ValueString(), opts)
+	team, _, err := r.client.CreateTeam(teamOrganization(data), opts)
 	if err != nil {
 		resp.Diagnostics.AddError("Failed to create team", err.Error())
 		return
 	}
 
 	if !data.IncludeAllRepositories.ValueBool() {
-		if err := r.setTeamRepositories(team, data.Organisation.ValueString(), listToStringSlice(ctx, data.Repositories), false); err != nil {
+		if err := r.setTeamRepositories(team, teamOrganization(data), listToStringSlice(ctx, data.Repositories), false); err != nil {
 			resp.Diagnostics.AddError("Failed to set team repositories", err.Error())
 			return
 		}
@@ -505,9 +582,13 @@ func setTeamResourceData(ctx context.Context, team *gitea.Team, repositories []s
 	var diags diag.Diagnostics
 
 	if team.Organization != nil {
+		data.Organization = types.StringValue(team.Organization.Name)
 		data.Organisation = types.StringValue(team.Organization.Name)
-	} else if data.Organisation.IsNull() || data.Organisation.IsUnknown() {
-		data.Organisation = types.StringValue("")
+	} else {
+		data.Organization = types.StringValue("")
+		if data.Organisation.IsNull() || data.Organisation.IsUnknown() {
+			data.Organisation = types.StringValue("")
+		}
 	}
 
 	data.ID = types.StringValue(fmt.Sprintf("%d", team.ID))

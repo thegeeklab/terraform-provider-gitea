@@ -27,7 +27,7 @@ resource "gitea_user" "example_users" {
 
 resource "gitea_team" "example_team" {
   name         = "membership_example_team"
-  organisation = gitea_org.example_org.name
+  organization = gitea_org.example_org.name
   description  = "An example team for membership testing"
   permission   = "read"
 }

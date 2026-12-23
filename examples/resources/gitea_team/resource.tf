@@ -4,7 +4,7 @@ resource "gitea_org" "test_org" {
 
 resource "gitea_team" "test_team" {
   name         = "Devs"
-  organisation = gitea_org.test_org.name
+  organization = gitea_org.test_org.name
   description  = "Devs of Test Org"
   permission   = "write"
 }
@@ -20,7 +20,7 @@ resource "gitea_repository" "test" {
 
 resource "gitea_team" "test_team_restricted" {
   name                     = "Devs-Restricted"
-  organisation             = gitea_org.test_org.name
+  organization             = gitea_org.test_org.name
   description              = "Restricted Devs of Test Org"
   permission               = "write"
   include_all_repositories = false
@@ -29,7 +29,7 @@ resource "gitea_team" "test_team_restricted" {
 
 resource "gitea_team" "test_team_units" {
   name         = "Devs-Granular-Permissions"
-  organisation = gitea_org.test_org.name
+  organization = gitea_org.test_org.name
   description  = "Devs with granular unit permissions"
   units_map = {
     "repo.code"   = "write"
