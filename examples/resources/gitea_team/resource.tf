@@ -31,6 +31,7 @@ resource "gitea_team" "test_team_units" {
   name         = "Devs-Granular-Permissions"
   organization = gitea_org.test_org.name
   description  = "Devs with granular unit permissions"
+  permission   = "none"
   units_map = {
     "repo.code"   = "write"
     "repo.issues" = "read"

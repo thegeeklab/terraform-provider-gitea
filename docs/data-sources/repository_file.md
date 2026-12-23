@@ -23,7 +23,7 @@ Fetches a single file from a repository.
 
 ### Optional
 
-- `branch` (String) The branch to read from; the default branch if empty.
+- `branch` (String) The branch to read from. Defaults to the default branch if empty.
 
 ### Read-Only
 

@@ -27,9 +27,11 @@ import (
 )
 
 var (
-	_ resource.Resource                 = &GiteaTeamResource{}
-	_ resource.ResourceWithImportState  = &GiteaTeamResource{}
-	_ resource.ResourceWithUpgradeState = &GiteaTeamResource{}
+	_ resource.Resource                   = &GiteaTeamResource{}
+	_ resource.ResourceWithImportState    = &GiteaTeamResource{}
+	_ resource.ResourceWithModifyPlan     = &GiteaTeamResource{}
+	_ resource.ResourceWithUpgradeState   = &GiteaTeamResource{}
+	_ resource.ResourceWithValidateConfig = &GiteaTeamResource{}
 )
 
 func NewGiteaTeamResource() resource.Resource {
@@ -68,6 +70,62 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 	resp.Schema = teamResourceSchema()
 }
 
+func (r *GiteaTeamResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var data GiteaTeamResourceModel
+
+	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	if data.Permission.IsNull() || data.Permission.IsUnknown() {
+		return
+	}
+
+	permission := data.Permission.ValueString()
+	unitsMapSet := !data.UnitsMap.IsNull() && !data.UnitsMap.IsUnknown() && len(data.UnitsMap.Elements()) > 0
+
+	if permission == string(gitea.AccessModeNone) {
+		if !data.UnitsMap.IsUnknown() && !unitsMapSet {
+			resp.Diagnostics.AddAttributeError(
+				path.Root("permission"),
+				"Invalid Team Permission",
+				fmt.Sprintf("permission %q requires a non-empty units_map", permission),
+			)
+		}
+		return
+	}
+
+	if unitsMapSet {
+		resp.Diagnostics.AddAttributeError(
+			path.Root("permission"),
+			"Invalid Team Permission",
+			fmt.Sprintf("permission %q is ignored by Gitea when units_map is set. Use permission = \"none\"", permission),
+		)
+	}
+}
+
+func (r *GiteaTeamResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.Plan.Raw.IsNull() {
+		return
+	}
+
+	var data GiteaTeamResourceModel
+
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	if data.UnitsMap.IsNull() || data.UnitsMap.IsUnknown() || len(data.UnitsMap.Elements()) == 0 {
+		return
+	}
+
+	if data.Permission.IsNull() || data.Permission.IsUnknown() || data.Permission.ValueString() != string(gitea.AccessModeNone) {
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("permission"), types.StringValue(string(gitea.AccessModeNone)))...)
+	}
+}
+
 func teamResourceSchema() schema.Schema {
 	return schema.Schema{
 		Version:     1,
@@ -92,6 +150,7 @@ func teamResourceSchema() schema.Schema {
 				Computed:    true,
 				Description: "The organization which this team is part of.",
 				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
 				Validators: []validator.String{
@@ -104,6 +163,7 @@ func teamResourceSchema() schema.Schema {
 				DeprecationMessage: "Use `organization` instead.",
 				Description:        "The organization which this team is part of.",
 				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
 				Validators: []validator.String{
@@ -121,9 +181,11 @@ func teamResourceSchema() schema.Schema {
 				Computed: true,
 				Default:  stringdefault.StaticString("read"),
 				Description: "The permissions associated with this team.\n" +
-					"Can be `read`, `write`, `admin` or `owner`.",
+					"Can be `none`, `read`, `write`, `admin` or `owner`. When `units_map` is set, permission must be omitted or `none`. " +
+					"Gitea stores the team permission as `none`.",
 				Validators: []validator.String{
 					stringvalidator.OneOf(
+						string(gitea.AccessModeNone),
 						string(gitea.AccessModeRead),
 						string(gitea.AccessModeWrite),
 						string(gitea.AccessModeAdmin),
@@ -269,10 +331,16 @@ func (r *GiteaTeamResource) Create(ctx context.Context, req resource.CreateReque
 
 	units, unitsMap := buildTeamUnits(ctx, data)
 
+	permission, err := teamPermissionOption(data.Permission.ValueString(), unitsMap)
+	if err != nil {
+		resp.Diagnostics.AddAttributeError(path.Root("permission"), "Invalid team permission", err.Error())
+		return
+	}
+
 	opts := gitea.CreateTeamOption{
 		Name:                    data.Name.ValueString(),
 		Description:             data.Description.ValueString(),
-		Permission:              gitea.AccessMode(data.Permission.ValueString()),
+		Permission:              permission,
 		CanCreateOrgRepo:        data.CanCreateRepos.ValueBool(),
 		IncludesAllRepositories: data.IncludeAllRepositories.ValueBool(),
 		Units:                   units,
@@ -366,10 +434,16 @@ func (r *GiteaTeamResource) Update(ctx context.Context, req resource.UpdateReque
 
 	units, unitsMap := buildTeamUnits(ctx, data)
 
+	permission, err := teamPermissionOption(data.Permission.ValueString(), unitsMap)
+	if err != nil {
+		resp.Diagnostics.AddAttributeError(path.Root("permission"), "Invalid team permission", err.Error())
+		return
+	}
+
 	opts := gitea.EditTeamOption{
 		Name:                    data.Name.ValueString(),
 		Description:             &description,
-		Permission:              gitea.AccessMode(data.Permission.ValueString()),
+		Permission:              permission,
 		CanCreateOrgRepo:        &canCreateRepo,
 		IncludesAllRepositories: &includeAllRepos,
 		Units:                   units,
@@ -407,10 +481,16 @@ func (r *GiteaTeamResource) Update(ctx context.Context, req resource.UpdateReque
 func (r *GiteaTeamResource) createFromModel(ctx context.Context, data GiteaTeamResourceModel, resp *resource.UpdateResponse) {
 	units, unitsMap := buildTeamUnits(ctx, data)
 
+	permission, err := teamPermissionOption(data.Permission.ValueString(), unitsMap)
+	if err != nil {
+		resp.Diagnostics.AddAttributeError(path.Root("permission"), "Invalid team permission", err.Error())
+		return
+	}
+
 	opts := gitea.CreateTeamOption{
 		Name:                    data.Name.ValueString(),
 		Description:             data.Description.ValueString(),
-		Permission:              gitea.AccessMode(data.Permission.ValueString()),
+		Permission:              permission,
 		CanCreateOrgRepo:        data.CanCreateRepos.ValueBool(),
 		IncludesAllRepositories: data.IncludeAllRepositories.ValueBool(),
 		Units:                   units,
@@ -511,6 +591,22 @@ func (r *GiteaTeamResource) setTeamRepositories(team *gitea.Team, org string, de
 	return nil
 }
 
+var teamUnitTypes = []struct {
+	key  string
+	enum gitea.RepoUnitType
+}{
+	{"repo.code", gitea.RepoUnitCode},
+	{"repo.issues", gitea.RepoUnitIssues},
+	{"repo.ext_issues", gitea.RepoUnitExtIssues},
+	{"repo.wiki", gitea.RepoUnitWiki},
+	{"repo.pulls", gitea.RepoUnitPulls},
+	{"repo.releases", gitea.RepoUnitReleases},
+	{"repo.ext_wiki", gitea.RepoUnitExtWiki},
+	{"repo.projects", gitea.RepoUnitProjects},
+	{"repo.actions", gitea.RepoUnitActions},
+	{"repo.packages", gitea.RepoUnitPackages},
+}
+
 func buildTeamUnits(ctx context.Context, data GiteaTeamResourceModel) ([]gitea.RepoUnitType, map[string]string) {
 	var units []gitea.RepoUnitType
 	var unitsMap map[string]string
@@ -524,27 +620,10 @@ func buildTeamUnits(ctx context.Context, data GiteaTeamResourceModel) ([]gitea.R
 				permission = v.ValueString()
 			}
 			unitsMap[key] = permission
-			if permission != "none" {
-				units = append(units, gitea.RepoUnitType(key))
-			}
 		}
 	} else {
 		unitsString := data.Units.ValueString()
-		for _, unit := range []struct {
-			key  string
-			enum gitea.RepoUnitType
-		}{
-			{"repo.code", gitea.RepoUnitCode},
-			{"repo.issues", gitea.RepoUnitIssues},
-			{"repo.ext_issues", gitea.RepoUnitExtIssues},
-			{"repo.wiki", gitea.RepoUnitWiki},
-			{"repo.pulls", gitea.RepoUnitPulls},
-			{"repo.releases", gitea.RepoUnitReleases},
-			{"repo.ext_wiki", gitea.RepoUnitExtWiki},
-			{"repo.projects", gitea.RepoUnitProjects},
-			{"repo.actions", gitea.RepoUnitActions},
-			{"repo.packages", gitea.RepoUnitPackages},
-		} {
+		for _, unit := range teamUnitTypes {
 			if strings.Contains(unitsString, unit.key) {
 				units = append(units, unit.enum)
 			}
@@ -552,6 +631,43 @@ func buildTeamUnits(ctx context.Context, data GiteaTeamResourceModel) ([]gitea.R
 	}
 
 	return units, unitsMap
+}
+
+func normalizeTeamUnits(desired types.String, apiUnits []gitea.RepoUnitType) types.String {
+	if !desired.IsNull() && !desired.IsUnknown() {
+		desiredSet := make(map[string]bool)
+		for _, unit := range teamUnitTypes {
+			if strings.Contains(desired.ValueString(), unit.key) {
+				desiredSet[unit.key] = true
+			}
+		}
+
+		apiSet := make(map[string]bool, len(apiUnits))
+		for _, unit := range apiUnits {
+			apiSet[string(unit)] = true
+		}
+
+		if len(desiredSet) == len(apiSet) {
+			matches := true
+			for key := range apiSet {
+				if !desiredSet[key] {
+					matches = false
+					break
+				}
+			}
+			if matches {
+				return desired
+			}
+		}
+	}
+
+	keys := make([]string, 0, len(apiUnits))
+	for _, unit := range apiUnits {
+		keys = append(keys, string(unit))
+	}
+	sort.Strings(keys)
+
+	return types.StringValue(fmt.Sprintf("%v", keys))
 }
 
 func getTeamRepositoryNames(client *gitea.Client, teamID int64) ([]string, error) {
@@ -595,9 +711,8 @@ func setTeamResourceData(ctx context.Context, team *gitea.Team, repositories []s
 	data.CanCreateRepos = types.BoolValue(team.CanCreateOrgRepo)
 	data.Description = types.StringValue(team.Description)
 	data.Name = types.StringValue(team.Name)
-	data.Permission = types.StringValue(string(team.Permission))
 	data.IncludeAllRepositories = types.BoolValue(team.IncludesAllRepositories)
-	data.Units = types.StringValue(fmt.Sprintf("%v", team.Units))
+	data.Units = normalizeTeamUnits(data.Units, team.Units)
 
 	if !data.UnitsMap.IsNull() && !data.UnitsMap.IsUnknown() {
 		stateMap := make(map[string]attr.Value, len(data.UnitsMap.Elements()))
@@ -617,7 +732,37 @@ func setTeamResourceData(ctx context.Context, team *gitea.Team, repositories []s
 		data.UnitsMap = types.MapNull(types.StringType)
 	}
 
+	if len(data.UnitsMap.Elements()) > 0 {
+		// Older Gitea versions derive the team permission from units_map
+		// (MinUnitAccessMode), while newer versions store none. Normalize to
+		// the plan value so both versions produce consistent state.
+		data.Permission = types.StringValue(string(gitea.AccessModeNone))
+	} else {
+		data.Permission = types.StringValue(string(team.Permission))
+	}
+
 	data.Repositories = sortedStringSliceToListValue(ctx, repositories)
 
 	return diags
+}
+
+func teamPermissionOption(permission string, unitsMap map[string]string) (gitea.AccessMode, error) {
+	if len(unitsMap) > 0 {
+		if permission != string(gitea.AccessModeNone) {
+			return "", fmt.Errorf("permission %q is ignored when units_map is set. Use permission = \"none\"", permission)
+		}
+
+		// The SDK rejects AccessModeNone for teams even though Gitea supports it
+		// for teams with granular units_map permissions. The top-level permission
+		// is ignored when units_map is provided (newer Gitea stores none. Older
+		// Gitea derives it from the unit permissions), so pass a value the SDK
+		// accepts.
+		return gitea.AccessModeRead, nil
+	}
+
+	if permission == string(gitea.AccessModeNone) {
+		return "", fmt.Errorf("permission %q requires a non-empty units_map", permission)
+	}
+
+	return gitea.AccessMode(permission), nil
 }

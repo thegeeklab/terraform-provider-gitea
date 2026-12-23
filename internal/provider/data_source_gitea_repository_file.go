@@ -64,7 +64,7 @@ func (d *GiteaRepositoryFileDataSource) Schema(_ context.Context, _ datasource.S
 			"branch": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "The branch to read from; the default branch if empty.",
+				Description: "The branch to read from. Defaults to the default branch if empty.",
 			},
 			"file_sha": schema.StringAttribute{
 				Computed:    true,

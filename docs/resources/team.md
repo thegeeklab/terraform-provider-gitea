@@ -46,6 +46,7 @@ resource "gitea_team" "test_team_units" {
   name         = "Devs-Granular-Permissions"
   organization = gitea_org.test_org.name
   description  = "Devs with granular unit permissions"
+  permission   = "none"
   units_map = {
     "repo.code"   = "write"
     "repo.issues" = "read"
@@ -69,7 +70,7 @@ resource "gitea_team" "test_team_units" {
 - `organisation` (String, Deprecated) The organization which this team is part of.
 - `organization` (String) The organization which this team is part of.
 - `permission` (String) The permissions associated with this team.
-Can be `read`, `write`, `admin` or `owner`.
+Can be `none`, `read`, `write`, `admin` or `owner`. When `units_map` is set, permission must be omitted or `none`. Gitea stores the team permission as `none`.
 - `repositories` (List of String) The list of repositories that should be part of this team.
 - `units` (String) The repository unit types that team members are allowed to use.
 Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`.
