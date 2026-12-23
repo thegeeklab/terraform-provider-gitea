@@ -3,12 +3,12 @@
 page_title: "gitea_team Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_team manages Team that are part of an organisation.
+  gitea_team manages a team that is part of an organization.
 ---
 
 # gitea_team (Resource)
 
-`gitea_team` manages Team that are part of an organisation.
+`gitea_team` manages a team that is part of an organization.
 
 ## Example Usage
 
@@ -59,22 +59,22 @@ resource "gitea_team" "test_team_units" {
 
 ### Required
 
-- `name` (String) Name of the Team
-- `organisation` (String) The organisation which this Team is part of.
+- `name` (String) The name of the team.
+- `organisation` (String) The organization which this team is part of.
 
 ### Optional
 
-- `can_create_repos` (Boolean) Flag if the Teams members should be able to create Repositories in the Organisation
-- `description` (String) Description of the Team
-- `include_all_repositories` (Boolean) Flag if the Teams members should have access to all Repositories in the Organisation
-- `permission` (String) Permissions associated with this Team
-Can be `read`, `write`, `admin` or `owner`
-- `repositories` (List of String) List of Repositories that should be part of this team
-- `units` (String) List of types of Repositories that should be allowed to be created from Team members.
-Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`
-- `units_map` (Map of String) Map of repository units to their permissions.
+- `can_create_repos` (Boolean) Whether the team members should be able to create repositories in the organization.
+- `description` (String) The description of the team.
+- `include_all_repositories` (Boolean) Whether the team members should have access to all repositories in the organization.
+- `permission` (String) The permissions associated with this team.
+Can be `read`, `write`, `admin` or `owner`.
+- `repositories` (List of String) The list of repositories that should be part of this team.
+- `units` (String) The repository unit types that team members are allowed to use.
+Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`.
+- `units_map` (Map of String) The map of repository units to their permissions.
 Use `none` to disable a unit, `read` or `write` to enable it with specific access. This is distinct from the team-level `permission` attribute, which sets the overall team permission.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The team ID.

@@ -3,16 +3,16 @@
 page_title: "gitea_user Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_user manages a native gitea user.
-  If you are using OIDC or other kinds of authentication mechanisms you can still try to manage ssh keys or other resources this way.
+  gitea_user manages a native Gitea user.
+  If you are using OIDC or other kinds of authentication mechanisms you can still try to manage SSH keys or other resources this way.
   Import requires password to remain configured because Gitea does not return passwords.
 ---
 
 # gitea_user (Resource)
 
-`gitea_user` manages a native gitea user.
+`gitea_user` manages a native Gitea user.
 
-If you are using OIDC or other kinds of authentication mechanisms you can still try to manage ssh keys or other resources this way.
+If you are using OIDC or other kinds of authentication mechanisms you can still try to manage SSH keys or other resources this way.
 
 Import requires `password` to remain configured because Gitea does not return passwords.
 
@@ -33,29 +33,29 @@ resource "gitea_user" "test" {
 
 ### Required
 
-- `email` (String) E-Mail Address of the user
-- `login_name` (String) The login name can differ from the username
-- `password` (String, Sensitive) Password to be set for the user
-- `username` (String) Username of the user to be created
+- `email` (String) The email address of the user.
+- `login_name` (String) The login name can differ from the username.
+- `password` (String, Sensitive) The password to be set for the user.
+- `username` (String) The username of the user to be created.
 
 ### Optional
 
-- `active` (Boolean) Flag if this user should be active or not
-- `admin` (Boolean) Flag if this user should be an administrator or not
-- `allow_create_organization` (Boolean)
-- `allow_git_hook` (Boolean)
-- `allow_import_local` (Boolean)
-- `description` (String) A description of the user
-- `force_password_change` (Boolean) Flag if the user defined password should be overwritten or not
-- `full_name` (String) Full name of the user
-- `location` (String)
-- `max_repo_creation` (Number)
-- `must_change_password` (Boolean) Flag if the user should change the password after first login
-- `prohibit_login` (Boolean) Flag if the user should not be allowed to log in (bot user)
-- `restricted` (Boolean)
-- `send_notification` (Boolean) Flag to send a notification about the user creation to the defined `email`
-- `visibility` (String) Visibility of the user. Can be `public`, `limited` or `private`
+- `active` (Boolean) Whether this user should be active.
+- `admin` (Boolean) Whether this user should be an administrator.
+- `allow_create_organization` (Boolean) Whether the user is allowed to create organizations.
+- `allow_git_hook` (Boolean) Whether the user is allowed to create Git hooks.
+- `allow_import_local` (Boolean) Whether the user is allowed to import local repositories.
+- `description` (String) A description of the user.
+- `force_password_change` (Boolean) Whether the user-defined password should be overwritten.
+- `full_name` (String) The full name of the user.
+- `location` (String) The location of the user.
+- `max_repo_creation` (Number) The maximum number of repositories the user can create.
+- `must_change_password` (Boolean) Whether the user should change the password after the first login.
+- `prohibit_login` (Boolean) Whether the user is prohibited from logging in (bot user).
+- `restricted` (Boolean) Whether the user is restricted.
+- `send_notification` (Boolean) Whether to send a notification about the user creation to the defined `email`.
+- `visibility` (String) The visibility of the user. Can be `public`, `limited` or `private`.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The user ID.

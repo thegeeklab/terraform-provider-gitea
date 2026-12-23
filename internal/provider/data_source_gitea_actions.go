@@ -24,15 +24,15 @@ func actionScopeDataSourceAttributes() map[string]schema.Attribute {
 		},
 		actionOrgField: schema.StringAttribute{
 			Optional:    true,
-			Description: "The organisation, when `scope = \"org\"`.",
+			Description: "The organization, when `scope = \"org\"`.",
 		},
 		repositoryOwnerField: schema.StringAttribute{
 			Optional:    true,
-			Description: "The repository owner, when `scope = \"repo\"`.",
+			Description: "The repository owner.",
 		},
 		repositoryNameField: schema.StringAttribute{
 			Optional:    true,
-			Description: "The repository name, when `scope = \"repo\"`.",
+			Description: "The repository name.",
 		},
 	}
 }
@@ -129,10 +129,13 @@ func (d *GiteaActionsRunnersDataSource) Metadata(_ context.Context, req datasour
 
 func (d *GiteaActionsRunnersDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := actionScopeDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The Actions runners resource ID.",
+	}
 	attrs["disabled"] = schema.BoolAttribute{
 		Optional:    true,
-		Description: "Filter runners by disabled state.",
+		Description: "Whether to filter runners by their disabled state.",
 	}
 	attrs["runners"] = schema.ListAttribute{
 		Computed:    true,
@@ -235,18 +238,39 @@ func (d *GiteaActionsRunsDataSource) Metadata(_ context.Context, req datasource.
 
 func (d *GiteaActionsRunsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := actionScopeDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
-	attrs["branch"] = schema.StringAttribute{Optional: true}
-	attrs["event"] = schema.StringAttribute{Optional: true}
-	attrs["status"] = schema.StringAttribute{Optional: true}
-	attrs["actor"] = schema.StringAttribute{Optional: true}
-	attrs["head_sha"] = schema.StringAttribute{Optional: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The Actions runs resource ID.",
+	}
+	attrs["branch"] = schema.StringAttribute{
+		Optional:    true,
+		Description: "The branch to filter workflow runs by.",
+	}
+	attrs["event"] = schema.StringAttribute{
+		Optional:    true,
+		Description: "The event to filter workflow runs by.",
+	}
+	attrs["status"] = schema.StringAttribute{
+		Optional:    true,
+		Description: "The status to filter workflow runs by.",
+	}
+	attrs["actor"] = schema.StringAttribute{
+		Optional:    true,
+		Description: "The actor to filter workflow runs by.",
+	}
+	attrs["head_sha"] = schema.StringAttribute{
+		Optional:    true,
+		Description: "The head SHA to filter workflow runs by.",
+	}
 	attrs["workflow_runs"] = schema.ListAttribute{
 		Computed:    true,
 		Description: "The matching workflow runs.",
 		ElementType: workflowRunModelType,
 	}
-	attrs["total_count"] = schema.Int64Attribute{Computed: true}
+	attrs["total_count"] = schema.Int64Attribute{
+		Computed:    true,
+		Description: "The total number of workflow runs returned.",
+	}
 
 	resp.Schema = schema.Schema{
 		Description: "Lists Actions workflow runs for the selected scope.",
@@ -336,21 +360,27 @@ func (d *GiteaActionsJobsDataSource) Metadata(_ context.Context, req datasource.
 
 func (d *GiteaActionsJobsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := actionScopeDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The Actions jobs resource ID.",
+	}
 	attrs[runIDField] = schema.Int64Attribute{
 		Optional:    true,
-		Description: "For `scope = \"repo\"`, list jobs for a specific run.",
+		Description: "The run ID to list jobs for, when `scope = \"repo\"`.",
 	}
 	attrs["status"] = schema.StringAttribute{
 		Optional:    true,
-		Description: "Filter jobs by status.",
+		Description: "The status to filter jobs by.",
 	}
 	attrs["jobs"] = schema.ListAttribute{
 		Computed:    true,
 		Description: "The matching Actions jobs.",
 		ElementType: workflowJobModelType,
 	}
-	attrs["total_count"] = schema.Int64Attribute{Computed: true}
+	attrs["total_count"] = schema.Int64Attribute{
+		Computed:    true,
+		Description: "The total number of jobs returned.",
+	}
 
 	resp.Schema = schema.Schema{
 		Description: "Lists Actions jobs for the selected scope.",
@@ -438,13 +468,19 @@ func (d *GiteaRepositoryActionsWorkflowsDataSource) Metadata(_ context.Context, 
 
 func (d *GiteaRepositoryActionsWorkflowsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := repositoryIdentityDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The repository Actions workflows resource ID.",
+	}
 	attrs["workflows"] = schema.ListAttribute{
 		Computed:    true,
-		Description: "Repository workflow definitions.",
+		Description: "The repository workflow definitions.",
 		ElementType: workflowModelType,
 	}
-	attrs["total_count"] = schema.Int64Attribute{Computed: true}
+	attrs["total_count"] = schema.Int64Attribute{
+		Computed:    true,
+		Description: "The total number of workflows returned.",
+	}
 
 	resp.Schema = schema.Schema{
 		Description: "Lists repository Actions workflows.",
@@ -514,21 +550,27 @@ func (d *GiteaRepositoryActionsArtifactsDataSource) Metadata(_ context.Context, 
 
 func (d *GiteaRepositoryActionsArtifactsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := repositoryIdentityDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The repository Actions artifacts resource ID.",
+	}
 	attrs[runIDField] = schema.Int64Attribute{
 		Optional:    true,
-		Description: "List artifacts for a specific run when set.",
+		Description: "The run ID to list artifacts for.",
 	}
 	attrs["name"] = schema.StringAttribute{
 		Optional:    true,
-		Description: "Filter artifacts by name.",
+		Description: "The name to filter artifacts by.",
 	}
 	attrs["artifacts"] = schema.ListAttribute{
 		Computed:    true,
 		Description: "The matching repository artifacts.",
 		ElementType: artifactModelType,
 	}
-	attrs["total_count"] = schema.Int64Attribute{Computed: true}
+	attrs["total_count"] = schema.Int64Attribute{
+		Computed:    true,
+		Description: "The total number of artifacts returned.",
+	}
 
 	resp.Schema = schema.Schema{
 		Description: "Lists repository Actions artifacts.",
@@ -620,7 +662,10 @@ func (d *GiteaActionsRunnerRegistrationTokenDataSource) Metadata(_ context.Conte
 
 func (d *GiteaActionsRunnerRegistrationTokenDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := actionScopeDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The Actions runner registration token resource ID.",
+	}
 	attrs["token"] = schema.StringAttribute{
 		Computed:    true,
 		Sensitive:   true,
@@ -713,20 +758,50 @@ func (d *GiteaRepositoryActionsArtifactDataSource) Metadata(_ context.Context, r
 
 func (d *GiteaRepositoryActionsArtifactDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	attrs := repositoryIdentityDataSourceAttributes()
-	attrs["id"] = schema.StringAttribute{Computed: true}
+	attrs["id"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The repository Actions artifact resource ID.",
+	}
 	attrs["artifact_id"] = schema.Int64Attribute{
 		Required:    true,
 		Description: "The artifact ID.",
 	}
-	attrs["name"] = schema.StringAttribute{Computed: true}
-	attrs["size_in_bytes"] = schema.Int64Attribute{Computed: true}
-	attrs["url"] = schema.StringAttribute{Computed: true}
-	attrs["archive_download_url"] = schema.StringAttribute{Computed: true}
-	attrs["expired"] = schema.BoolAttribute{Computed: true}
-	attrs["workflow_run_id"] = schema.Int64Attribute{Computed: true}
-	attrs[createdAtField] = schema.StringAttribute{Computed: true}
-	attrs[updatedAtField] = schema.StringAttribute{Computed: true}
-	attrs["expires_at"] = schema.StringAttribute{Computed: true}
+	attrs["name"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The artifact name.",
+	}
+	attrs["size_in_bytes"] = schema.Int64Attribute{
+		Computed:    true,
+		Description: "The artifact size in bytes.",
+	}
+	attrs["url"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The artifact URL.",
+	}
+	attrs["archive_download_url"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The archive download URL.",
+	}
+	attrs["expired"] = schema.BoolAttribute{
+		Computed:    true,
+		Description: "Whether the artifact has expired.",
+	}
+	attrs["workflow_run_id"] = schema.Int64Attribute{
+		Computed:    true,
+		Description: "The workflow run ID associated with the artifact.",
+	}
+	attrs[createdAtField] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The creation timestamp.",
+	}
+	attrs[updatedAtField] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The last update timestamp.",
+	}
+	attrs["expires_at"] = schema.StringAttribute{
+		Computed:    true,
+		Description: "The expiration timestamp.",
+	}
 
 	resp.Schema = schema.Schema{
 		Description: "Fetches metadata for a single repository Actions artifact.",

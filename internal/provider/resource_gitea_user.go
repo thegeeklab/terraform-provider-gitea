@@ -62,36 +62,37 @@ func (r *GiteaUserResource) Metadata(_ context.Context, req resource.MetadataReq
 
 func (r *GiteaUserResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_user` manages a native gitea user.\n\n" +
+		Description: "`gitea_user` manages a native Gitea user.\n\n" +
 			"If you are using OIDC or other kinds of authentication mechanisms you can still try to manage " +
-			"ssh keys or other resources this way.\n\n" +
+			"SSH keys or other resources this way.\n\n" +
 			"Import requires `password` to remain configured because Gitea does not return passwords.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The user ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "Username of the user to be created",
+				Description: "The username of the user to be created.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"login_name": schema.StringAttribute{
 				Required:    true,
-				Description: "The login name can differ from the username",
+				Description: "The login name can differ from the username.",
 			},
 			"email": schema.StringAttribute{
 				Required:    true,
-				Description: "E-Mail Address of the user",
+				Description: "The email address of the user.",
 			},
 			"full_name": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "Full name of the user",
+				Description: "The full name of the user.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -99,25 +100,25 @@ func (r *GiteaUserResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 			"password": schema.StringAttribute{
 				Required:    true,
 				Sensitive:   true,
-				Description: "Password to be set for the user",
+				Description: "The password to be set for the user.",
 			},
 			"must_change_password": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if the user should change the password after first login",
+				Description: "Whether the user should change the password after the first login.",
 			},
 			"send_notification": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag to send a notification about the user creation to the defined `email`",
+				Description: "Whether to send a notification about the user creation to the defined `email`.",
 			},
 			"visibility": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("public"),
-				Description: "Visibility of the user. Can be `public`, `limited` or `private`",
+				Description: "The visibility of the user. Can be `public`, `limited` or `private`.",
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						string(gitea.VisibleTypePublic),
@@ -130,61 +131,67 @@ func (r *GiteaUserResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString(""),
-				Description: "A description of the user",
+				Description: "A description of the user.",
 			},
 			"location": schema.StringAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  stringdefault.StaticString(""),
+				Optional:    true,
+				Computed:    true,
+				Default:     stringdefault.StaticString(""),
+				Description: "The location of the user.",
 			},
 			"active": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if this user should be active or not",
+				Description: "Whether this user should be active.",
 			},
 			"admin": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Flag if this user should be an administrator or not",
+				Description: "Whether this user should be an administrator.",
 			},
 			"allow_git_hook": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether the user is allowed to create Git hooks.",
 			},
 			"allow_import_local": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether the user is allowed to import local repositories.",
 			},
 			"max_repo_creation": schema.Int64Attribute{
-				Optional: true,
-				Computed: true,
-				Default:  int64default.StaticInt64(-1),
+				Optional:    true,
+				Computed:    true,
+				Default:     int64default.StaticInt64(-1),
+				Description: "The maximum number of repositories the user can create.",
 			},
 			"prohibit_login": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Flag if the user should not be allowed to log in (bot user)",
+				Description: "Whether the user is prohibited from logging in (bot user).",
 			},
 			"allow_create_organization": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether the user is allowed to create organizations.",
 			},
 			"restricted": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(false),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(false),
+				Description: "Whether the user is restricted.",
 			},
 			"force_password_change": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Flag if the user defined password should be overwritten or not",
+				Description: "Whether the user-defined password should be overwritten.",
 			},
 		},
 	}

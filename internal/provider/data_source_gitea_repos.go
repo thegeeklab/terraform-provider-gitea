@@ -32,16 +32,19 @@ func (d *GiteaReposDataSource) Metadata(_ context.Context, req datasource.Metada
 
 func (d *GiteaReposDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Lists repositories of a user.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repositories resource ID.",
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "Owner whose repositories to list.",
+				Description: "The owner whose repositories to list.",
 			},
 			"repositories": schema.ListAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repositories returned for the user.",
 				ElementType: types.ObjectType{
 					AttrTypes: repositoryModelType.AttrTypes,
 				},

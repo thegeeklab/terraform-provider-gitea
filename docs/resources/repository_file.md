@@ -3,15 +3,15 @@
 page_title: "gitea_repository_file Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_repository_file manages a file in a gitea repository.
+  gitea_repository_file manages a file in a Gitea repository.
   If the file does not exist it will be created. If the file exists and overwrite is false, an error is returned.
 ---
 
 # gitea_repository_file (Resource)
 
-`gitea_repository_file` manages a file in a gitea repository.
+`gitea_repository_file` manages a file in a Gitea repository.
 
-If the file does not exist it will be created. If the file exists and overwrite is false, an error is returned.
+If the file does not exist it will be created. If the file exists and `overwrite` is `false`, an error is returned.
 
 ## Example Usage
 
@@ -66,22 +66,22 @@ resource "gitea_repository_file" "example_base64" {
 
 ### Required
 
-- `content` (String) The content of the file
-- `file_path` (String) The path to the file relative to the root of the repository
-- `name` (String) The Name of the repository
-- `username` (String) The Owner of the repository
+- `content` (String) The content of the file.
+- `file_path` (String) The path to the file relative to the root of the repository.
+- `name` (String) The repository name.
+- `username` (String) The repository owner.
 
 ### Optional
 
-- `branch` (String) The branch to create or modify the file in. If not provided, the default branch will be used
-- `commit_message` (String) The commit message to use when creating or updating the file. If not supplied, a default message will be used
-- `encoding` (String) The encoding of the file content. Currently only 'base64' and 'text' are supported. Defaults to 'text'
+- `branch` (String) The branch to create or modify the file in. If not provided, the default branch will be used.
+- `commit_message` (String) The commit message to use when creating or updating the file. If not supplied, a default message will be used.
+- `encoding` (String) The encoding of the file content. Currently only `base64` and `text` are supported. Defaults to `text`.
 - `overwrite` (Boolean) Whether to overwrite the file if it already exists. This is only applicable when creating a new file.
 
 ### Read-Only
 
-- `created_at` (String) The creation date of the file commit
-- `file_sha` (String) The SHA of the file
-- `id` (String) The ID of this resource.
-- `last_commit_sha` (String) The SHA of the last commit
-- `size` (Number) The size of the file in bytes
+- `created_at` (String) The creation date of the file commit.
+- `file_sha` (String) The SHA of the file.
+- `id` (String) The repository file ID.
+- `last_commit_sha` (String) The SHA of the last commit.
+- `size` (Number) The size of the file in bytes.

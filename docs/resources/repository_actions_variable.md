@@ -3,12 +3,15 @@
 page_title: "gitea_repository_actions_variable Resource - gitea"
 subcategory: ""
 description: |-
-  
+  gitea_repository_actions_variable manages a repository Actions variable.
+  Import expects the resource ID in the form owner:repository:variable_name.
 ---
 
 # gitea_repository_actions_variable (Resource)
 
+`gitea_repository_actions_variable` manages a repository Actions variable.
 
+Import expects the resource ID in the form `owner:repository:variable_name`.
 
 
 
@@ -17,11 +20,11 @@ description: |-
 
 ### Required
 
-- `repository` (String) Name of the repository.
-- `repository_owner` (String) Owner of the repository.
-- `value` (String) Value of the variable.
-- `variable_name` (String) Name of the variable.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
+- `value` (String) The variable value.
+- `variable_name` (String) The variable name.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The resource ID.

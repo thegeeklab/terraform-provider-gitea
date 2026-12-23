@@ -43,9 +43,9 @@ provider "gitea" {
 
 ### Optional
 
-- `base_url` (String) The Gitea Base API URL.
-- `cacert_file` (String) A file containing the ca certificate to use in case ssl certificate is not from a standard chain.
-- `insecure` (Boolean) Disable SSL verification of API calls.
-- `password` (String, Sensitive) Password in case of using basic auth.
+- `base_url` (String) The Gitea base API URL.
+- `cacert_file` (String) A file containing the CA certificate to use when the SSL certificate is not from a standard chain.
+- `insecure` (Boolean) Whether to disable SSL verification of API calls.
+- `password` (String, Sensitive) The password used for basic authentication.
 - `token` (String, Sensitive) The application token used to connect to Gitea.
-- `username` (String, Sensitive) Username in case of using basic auth.
+- `username` (String, Sensitive) The username used for basic authentication.

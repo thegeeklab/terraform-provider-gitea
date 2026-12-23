@@ -18,8 +18,8 @@ Fetches multiple repository files in a single request.
 ### Required
 
 - `paths` (List of String) The repository paths to fetch.
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Optional
 
@@ -28,7 +28,7 @@ Fetches multiple repository files in a single request.
 ### Read-Only
 
 - `files` (List of Object) The fetched file metadata and contents. (see [below for nested schema](#nestedatt--files))
-- `id` (String) The ID of this resource.
+- `id` (String) The repository files resource ID.
 
 <a id="nestedatt--files"></a>
 ### Nested Schema for `files`

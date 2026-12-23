@@ -17,13 +17,13 @@ Lists repository subscribers.
 
 ### Required
 
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `subscribers` (List of Object) Repository subscribers. (see [below for nested schema](#nestedatt--subscribers))
+- `id` (String) The resource ID.
+- `subscribers` (List of Object) The repository subscribers. (see [below for nested schema](#nestedatt--subscribers))
 
 <a id="nestedatt--subscribers"></a>
 ### Nested Schema for `subscribers`

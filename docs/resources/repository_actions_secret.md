@@ -3,14 +3,14 @@
 page_title: "gitea_repository_actions_secret Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_repository_actions_secret manages a repository actions secret.
+  gitea_repository_actions_secret manages a repository Actions secret.
   Import expects the resource ID in the form owner:repository:secret_name.
   Because Gitea does not return secret values, secret_value must still be configured when importing.
 ---
 
 # gitea_repository_actions_secret (Resource)
 
-`gitea_repository_actions_secret` manages a repository actions secret.
+`gitea_repository_actions_secret` manages a repository Actions secret.
 
 Import expects the resource ID in the form `owner:repository:secret_name`.
 Because Gitea does not return secret values, `secret_value` must still be configured when importing.
@@ -22,12 +22,12 @@ Because Gitea does not return secret values, `secret_value` must still be config
 
 ### Required
 
-- `repository` (String) Name of the repository.
-- `repository_owner` (String) Owner of the repository.
-- `secret_name` (String) Name of the secret.
-- `secret_value` (String, Sensitive) Value of the secret.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
+- `secret_name` (String) The secret name.
+- `secret_value` (String, Sensitive) The secret value.
 
 ### Read-Only
 
-- `created_at` (String) Date of 'actions_secret' creation.
-- `id` (String) The ID of this resource.
+- `created_at` (String) The creation timestamp.
+- `id` (String) The resource ID.

@@ -17,14 +17,14 @@ Gets a repository attached to a team.
 
 ### Required
 
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 - `team_id` (Number) The team ID.
 
 ### Read-Only
 
-- `default_branch` (String)
-- `full_name` (String)
-- `html_url` (String)
-- `id` (String) The ID of this resource.
-- `private` (Boolean)
+- `default_branch` (String) The default branch of the repository.
+- `full_name` (String) The full name of the repository.
+- `html_url` (String) The HTML URL of the repository.
+- `id` (String) The resource ID.
+- `private` (Boolean) Whether the repository is private.

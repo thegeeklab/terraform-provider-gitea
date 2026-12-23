@@ -17,16 +17,16 @@ Fetches the parsed issue configuration for a repository.
 
 ### Required
 
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
 - `blank_issues_enabled` (Boolean) Whether blank issues are allowed.
-- `contact_links` (List of Object) Configured contact links. (see [below for nested schema](#nestedatt--contact_links))
-- `id` (String) The ID of this resource.
+- `contact_links` (List of Object) The configured contact links. (see [below for nested schema](#nestedatt--contact_links))
+- `id` (String) The repository issue config resource ID.
 - `valid` (Boolean) Whether the repository issue config validates.
-- `validation_message` (String) Validation details returned by Gitea.
+- `validation_message` (String) The validation details returned by Gitea.
 
 <a id="nestedatt--contact_links"></a>
 ### Nested Schema for `contact_links`

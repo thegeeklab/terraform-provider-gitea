@@ -22,14 +22,14 @@ Lists repository Actions artifacts.
 
 ### Optional
 
-- `name` (String) Filter artifacts by name.
-- `run_id` (Number) List artifacts for a specific run when set.
+- `name` (String) The name to filter artifacts by.
+- `run_id` (Number) The run ID to list artifacts for.
 
 ### Read-Only
 
 - `artifacts` (List of Object) The matching repository artifacts. (see [below for nested schema](#nestedatt--artifacts))
-- `id` (String) The ID of this resource.
-- `total_count` (Number)
+- `id` (String) The repository Actions artifacts resource ID.
+- `total_count` (Number) The total number of artifacts returned.
 
 <a id="nestedatt--artifacts"></a>
 ### Nested Schema for `artifacts`

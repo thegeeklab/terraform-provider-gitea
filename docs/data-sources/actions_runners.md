@@ -21,14 +21,14 @@ Lists Actions runners for the selected scope.
 
 ### Optional
 
-- `disabled` (Boolean) Filter runners by disabled state.
-- `org` (String) The organisation, when `scope = "org"`.
-- `repository` (String) The repository name, when `scope = "repo"`.
-- `repository_owner` (String) The repository owner, when `scope = "repo"`.
+- `disabled` (Boolean) Whether to filter runners by their disabled state.
+- `org` (String) The organization, when `scope = "org"`.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The Actions runners resource ID.
 - `runners` (List of Object) The matching Actions runners. (see [below for nested schema](#nestedatt--runners))
 - `total_count` (Number) The total number of runners returned.
 

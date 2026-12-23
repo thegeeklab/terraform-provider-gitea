@@ -74,18 +74,19 @@ func (r *GiteaOrgResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 func orgResourceSchema() schema.Schema {
 	return schema.Schema{
 		Version: 1,
-		Description: "`gitea_org` manages a gitea organisation.\n\n" +
-			"Organisations are a way to group repositories and abstract permission management in a gitea instance.",
+		Description: "`gitea_org` manages a Gitea organization.\n\n" +
+			"Organizations are a way to group repositories and abstract permission management in a Gitea instance.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The organization ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "The name of the organisation without spaces.",
+				Description: "The name of the organization without spaces.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -93,7 +94,7 @@ func orgResourceSchema() schema.Schema {
 			"full_name": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "The display name of the organisation. Defaults to the value of `name`.",
+				Description: "The display name of the organization. Defaults to the value of `name`.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -101,7 +102,7 @@ func orgResourceSchema() schema.Schema {
 			"description": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "A description of this organisation.",
+				Description: "A description of this organization.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -109,25 +110,28 @@ func orgResourceSchema() schema.Schema {
 			"website": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "A link to a website with more information about this organisation.",
+				Description: "A link to a website with more information about this organization.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"location": schema.StringAttribute{
-				Optional: true,
-				Computed: true,
+				Optional:    true,
+				Computed:    true,
+				Description: "The location of the organization.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"repo_admin_change_team_access": schema.BoolAttribute{
-				Optional: true,
-				Computed: true,
-				Default:  booldefault.StaticBool(true),
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Whether repository admins can change team access permissions.",
 			},
 			"avatar_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The avatar URL.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -136,7 +140,7 @@ func orgResourceSchema() schema.Schema {
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString("public"),
-				Description: "Visibility of the organisation. Can be `public`, `limited` or `private`.",
+				Description: "The visibility of the organization. Can be `public`, `limited` or `private`.",
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						string(gitea.VisibleTypePublic),
@@ -148,7 +152,7 @@ func orgResourceSchema() schema.Schema {
 			"repos": schema.ListAttribute{
 				ElementType: types.StringType,
 				Computed:    true,
-				Description: "List of all Repositories that are part of this organisation",
+				Description: "The list of all repositories that are part of this organization.",
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.UseStateForUnknown(),
 				},

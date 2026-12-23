@@ -19,6 +19,20 @@ const (
 	testCollabRepo  = "collab-acc-repo"
 )
 
+func TestParseCollaboratorID(t *testing.T) {
+	owner, repo, username, err := parseCollaboratorID("alice/demo/bob")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if owner != "alice" || repo != "demo" || username != "bob" {
+		t.Fatalf("unexpected parse result: %q/%q/%q", owner, repo, username)
+	}
+
+	if _, _, _, err := parseCollaboratorID("invalid"); err == nil {
+		t.Fatal("expected error for invalid id")
+	}
+}
+
 func testAccNewGiteaClient() (*gitea.Client, error) {
 	baseURL := os.Getenv("GITEA_BASE_URL")
 	token := os.Getenv("GITEA_TOKEN")

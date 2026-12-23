@@ -61,18 +61,19 @@ func (r *GiteaOrgActionsVariableResource) Metadata(_ context.Context, req resour
 
 func (r *GiteaOrgActionsVariableResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_org_actions_variable` manages an organisation-scoped Actions variable.\n\n" +
+		Description: "`gitea_org_actions_variable` manages an organization-scoped Actions variable.\n\n" +
 			"Import expects the resource ID in the form `org:variable_name`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"org": schema.StringAttribute{
 				Required:    true,
-				Description: "The organisation owning the Actions variable.",
+				Description: "The organization owning the Actions variable.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -253,19 +254,20 @@ func (r *GiteaOrgActionsSecretResource) Metadata(_ context.Context, req resource
 
 func (r *GiteaOrgActionsSecretResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_org_actions_secret` manages an organisation-scoped Actions secret.\n\n" +
+		Description: "`gitea_org_actions_secret` manages an organization-scoped Actions secret.\n\n" +
 			"Import expects the resource ID in the form `org:secret_name`.\n" +
 			"Because Gitea does not return secret values, `secret_value` must still be configured when importing.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"org": schema.StringAttribute{
 				Required:    true,
-				Description: "The organisation owning the Actions secret.",
+				Description: "The organization owning the Actions secret.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -469,7 +471,8 @@ func (r *GiteaUserActionsVariableResource) Schema(_ context.Context, _ resource.
 			"Import expects the resource ID in the form `variable_name`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -636,7 +639,8 @@ func (r *GiteaUserActionsSecretResource) Schema(_ context.Context, _ resource.Sc
 			"Import is intentionally unsupported.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

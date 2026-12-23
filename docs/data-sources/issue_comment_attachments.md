@@ -17,14 +17,14 @@ Lists attachments of a repository issue comment.
 
 ### Required
 
-- `comment_id` (Number)
-- `repository` (String)
-- `repository_owner` (String)
+- `comment_id` (Number) The issue comment ID.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
 - `attachments` (List of Object) The issue comment attachments. (see [below for nested schema](#nestedatt--attachments))
-- `id` (String) The ID of this resource.
+- `id` (String) The issue comment attachments resource ID.
 
 <a id="nestedatt--attachments"></a>
 ### Nested Schema for `attachments`

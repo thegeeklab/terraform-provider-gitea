@@ -54,79 +54,103 @@ func (d *GiteaRepoDataSource) Metadata(_ context.Context, req datasource.Metadat
 
 func (d *GiteaRepoDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Fetches a repository by owner and name.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository ID.",
 			},
 			"username": schema.StringAttribute{
-				Required: true,
+				Required:    true,
+				Description: "The repository owner.",
 			},
 			"name": schema.StringAttribute{
-				Required: true,
+				Required:    true,
+				Description: "The repository name.",
 			},
 			"full_name": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository full name.",
 			},
 			"description": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository description.",
 			},
 			"private": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the repository is private.",
 			},
 			"fork": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the repository is a fork.",
 			},
 			"mirror": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the repository is a mirror.",
 			},
 			"size": schema.Int64Attribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository size.",
 			},
 			"html_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository HTML URL.",
 			},
 			"ssh_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository SSH URL.",
 			},
 			"clone_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository clone URL.",
 			},
 			"website": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository website URL.",
 			},
 			"stars": schema.Int64Attribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The number of stars on the repository.",
 			},
 			"forks": schema.Int64Attribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The number of forks of the repository.",
 			},
 			"watchers": schema.Int64Attribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The number of watchers on the repository.",
 			},
 			"open_issue_count": schema.Int64Attribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The number of open issues in the repository.",
 			},
 			"default_branch": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The repository default branch.",
 			},
 			"created": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The creation timestamp.",
 			},
 			"updated": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The last update timestamp.",
 			},
 			"permission_admin": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user has admin permissions on the repository.",
 			},
 			"permission_push": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user has push permissions on the repository.",
 			},
 			"permission_pull": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user has pull permissions on the repository.",
 			},
 			"default_merge_style": schema.StringAttribute{
 				Computed:    true,
-				Description: "Default merge style for pull requests in the repository",
+				Description: "The default merge style for pull requests in the repository.",
 			},
 		},
 	}

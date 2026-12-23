@@ -48,21 +48,22 @@ func (r *GiteaRepositoryCollaboratorResource) Schema(_ context.Context, _ resour
 		Description: "`gitea_repository_collaborator` manages a single collaborator's access to a repository without requiring team creation.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The collaborator ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"owner": schema.StringAttribute{
 				Required:    true,
-				Description: "The owner of the repository (user or organization).",
+				Description: "The repository owner.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"repo": schema.StringAttribute{
 				Required:    true,
-				Description: "The name of the repository.",
+				Description: "The repository name.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},

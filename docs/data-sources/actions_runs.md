@@ -21,19 +21,19 @@ Lists Actions workflow runs for the selected scope.
 
 ### Optional
 
-- `actor` (String)
-- `branch` (String)
-- `event` (String)
-- `head_sha` (String)
-- `org` (String) The organisation, when `scope = "org"`.
-- `repository` (String) The repository name, when `scope = "repo"`.
-- `repository_owner` (String) The repository owner, when `scope = "repo"`.
-- `status` (String)
+- `actor` (String) The actor to filter workflow runs by.
+- `branch` (String) The branch to filter workflow runs by.
+- `event` (String) The event to filter workflow runs by.
+- `head_sha` (String) The head SHA to filter workflow runs by.
+- `org` (String) The organization, when `scope = "org"`.
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
+- `status` (String) The status to filter workflow runs by.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `total_count` (Number)
+- `id` (String) The Actions runs resource ID.
+- `total_count` (Number) The total number of workflow runs returned.
 - `workflow_runs` (List of Object) The matching workflow runs. (see [below for nested schema](#nestedatt--workflow_runs))
 
 <a id="nestedatt--workflow_runs"></a>

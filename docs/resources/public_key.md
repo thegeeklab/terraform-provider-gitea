@@ -3,12 +3,12 @@
 page_title: "gitea_public_key Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_public_key manages ssh key that are associated with users.
+  gitea_public_key manages SSH keys that are associated with users.
 ---
 
 # gitea_public_key (Resource)
 
-`gitea_public_key` manages ssh key that are associated with users.
+`gitea_public_key` manages SSH keys that are associated with users.
 
 ## Example Usage
 
@@ -33,17 +33,17 @@ resource "gitea_public_key" "test_user_key" {
 
 ### Required
 
-- `key` (String, Sensitive) An armored SSH key to add
-- `title` (String) Title of the key to add
-- `username` (String) User to associate with the added key
+- `key` (String, Sensitive) The armored SSH public key to add.
+- `title` (String) The title of the key to add.
+- `username` (String) The user to associate the added key with.
 
 ### Optional
 
-- `read_only` (Boolean) Describe if the key has only read access or read/write
+- `read_only` (Boolean) Whether the key has only read access.
 
 ### Read-Only
 
-- `created` (String)
-- `fingerprint` (String)
-- `id` (String) The ID of this resource.
-- `type` (String)
+- `created` (String) The creation timestamp.
+- `fingerprint` (String) The fingerprint of the key.
+- `id` (String) The public key ID.
+- `type` (String) The type of the key.

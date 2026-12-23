@@ -53,7 +53,8 @@ func (r *GiteaRepositoryActionsWorkflowStateResource) Schema(_ context.Context, 
 			"Import expects the resource ID in the form `owner:repo:workflow_id`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
@@ -102,13 +103,15 @@ func (r *GiteaRepositoryActionsWorkflowStateResource) Schema(_ context.Context, 
 				Description: "The workflow state returned by Gitea.",
 			},
 			"created_at": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The creation timestamp.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"updated_at": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The last update timestamp.",
 			},
 		},
 	}

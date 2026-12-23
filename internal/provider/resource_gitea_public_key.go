@@ -46,17 +46,18 @@ func (r *GiteaPublicKeyResource) Metadata(_ context.Context, req resource.Metada
 
 func (r *GiteaPublicKeyResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_public_key` manages ssh key that are associated with users.",
+		Description: "`gitea_public_key` manages SSH keys that are associated with users.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The public key ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"title": schema.StringAttribute{
 				Required:    true,
-				Description: "Title of the key to add",
+				Description: "The title of the key to add.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -64,36 +65,39 @@ func (r *GiteaPublicKeyResource) Schema(_ context.Context, _ resource.SchemaRequ
 			"key": schema.StringAttribute{
 				Required:      true,
 				Sensitive:     true,
-				Description:   "An armored SSH key to add",
+				Description:   "The armored SSH public key to add.",
 				PlanModifiers: sshKeyPlanModifiers(),
 			},
 			"read_only": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
-				Description: "Describe if the key has only read access or read/write",
+				Description: "Whether the key has only read access.",
 			},
 			"username": schema.StringAttribute{
 				Required:    true,
-				Description: "User to associate with the added key",
+				Description: "The user to associate the added key with.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"fingerprint": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The fingerprint of the key.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"created": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The creation timestamp.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"type": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The type of the key.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},

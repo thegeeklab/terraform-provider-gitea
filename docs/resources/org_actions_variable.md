@@ -3,13 +3,13 @@
 page_title: "gitea_org_actions_variable Resource - gitea"
 subcategory: ""
 description: |-
-  gitea_org_actions_variable manages an organisation-scoped Actions variable.
+  gitea_org_actions_variable manages an organization-scoped Actions variable.
   Import expects the resource ID in the form org:variable_name.
 ---
 
 # gitea_org_actions_variable (Resource)
 
-`gitea_org_actions_variable` manages an organisation-scoped Actions variable.
+`gitea_org_actions_variable` manages an organization-scoped Actions variable.
 
 Import expects the resource ID in the form `org:variable_name`.
 
@@ -20,7 +20,7 @@ Import expects the resource ID in the form `org:variable_name`.
 
 ### Required
 
-- `org` (String) The organisation owning the Actions variable.
+- `org` (String) The organization owning the Actions variable.
 - `value` (String) The Actions variable value.
 - `variable_name` (String) The Actions variable name.
 
@@ -30,4 +30,4 @@ Import expects the resource ID in the form `org:variable_name`.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The resource ID.

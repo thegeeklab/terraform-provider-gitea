@@ -3,12 +3,12 @@
 page_title: "gitea_team_members Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Lists the members of a team.
 ---
 
 # gitea_team_members (Data Source)
 
-
+Lists the members of a team.
 
 
 
@@ -21,8 +21,8 @@ description: |-
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
-- `members` (List of Object) (see [below for nested schema](#nestedatt--members))
+- `id` (String) The resource ID.
+- `members` (List of Object) The list of team members. (see [below for nested schema](#nestedatt--members))
 
 <a id="nestedatt--members"></a>
 ### Nested Schema for `members`

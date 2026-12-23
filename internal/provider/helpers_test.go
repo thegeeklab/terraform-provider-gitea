@@ -127,63 +127,19 @@ func TestNormalizeSSHKey(t *testing.T) {
 	}
 }
 
-func TestParseCollaboratorID(t *testing.T) {
-	owner, repo, username, err := parseCollaboratorID("alice/demo/bob")
+func TestParseFourPartIDForIssueAttachment(t *testing.T) {
+	owner, repo, issueIndex, attachmentID, err := parseFourPartID("alice:demo:12:99", "owner", "repo", "issue_index", "attachment_id")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if owner != "alice" || repo != "demo" || username != "bob" {
-		t.Fatalf("unexpected parse result: %q/%q/%q", owner, repo, username)
-	}
 
-	if _, _, _, err := parseCollaboratorID("invalid"); err == nil {
-		t.Fatal("expected error for invalid id")
+	if owner != "alice" || repo != "demo" || issueIndex != "12" || attachmentID != "99" {
+		t.Fatalf("unexpected parse result: %q/%q/%q/%q", owner, repo, issueIndex, attachmentID)
 	}
 }
 
-func TestParseTeamMembershipID(t *testing.T) {
-	teamID, username, err := parseTeamMembershipID("123/alice")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if teamID != 123 || username != "alice" {
-		t.Fatalf("unexpected parse result: %d/%q", teamID, username)
-	}
-
-	teamID, username, err = parseTeamMembershipID("123_alice")
-	if err != nil {
-		t.Fatalf("unexpected error for legacy format: %v", err)
-	}
-	if teamID != 123 || username != "alice" {
-		t.Fatalf("unexpected legacy parse result: %d/%q", teamID, username)
-	}
-}
-
-func TestTeamMembersDiff(t *testing.T) {
-	toAdd, toRemove := teamMembersDiff([]string{"alice", "bob"}, []string{"bob", "charlie"})
-
-	if len(toAdd) != 1 || toAdd[0] != "charlie" {
-		t.Fatalf("unexpected toAdd: %#v", toAdd)
-	}
-	if len(toRemove) != 1 || toRemove[0] != "alice" {
-		t.Fatalf("unexpected toRemove: %#v", toRemove)
-	}
-}
-
-func TestRepoKeyIDParts(t *testing.T) {
-	hasID, repoID, keyID, err := repoKeyIDParts("42/7")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if !hasID || repoID != 42 || keyID != 7 {
-		t.Fatalf("unexpected parse result: %t/%d/%d", hasID, repoID, keyID)
-	}
-
-	hasID, _, _, err = repoKeyIDParts("not-an-id")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if hasID {
-		t.Fatal("expected hasID false for invalid id")
+func TestParseFourPartIDRejectsInvalid(t *testing.T) {
+	if _, _, _, _, err := parseFourPartID("alice:demo:12", "owner", "repo", "issue_index", "attachment_id"); err == nil {
+		t.Fatal("expected error")
 	}
 }

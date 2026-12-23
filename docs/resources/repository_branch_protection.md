@@ -17,9 +17,9 @@ This resource allows you to create and manage branch protections for repositorie
 
 ### Required
 
-- `name` (String) Repository name
-- `rule_name` (String) Protected Branch Name Pattern
-- `username` (String) User name or organization name
+- `name` (String) The repository name.
+- `rule_name` (String) The protected branch name pattern.
+- `username` (String) The repository owner.
 
 ### Optional
 
@@ -29,41 +29,41 @@ This resource allows you to create and manage branch protections for repositorie
 - `approval_whitelist_users` (List of String) Only reviews from allowlisted users will count to the required
 								approvals. Without approval allowlist, reviews from anyone with
 								write access count to the required approvals.
-- `block_admin_merge_override` (Boolean) Prevent admins from bypassing branch protection rules when merging.
-- `block_merge_on_official_review_requests` (Boolean) Merging will not be possible when it has official
+- `block_admin_merge_override` (Boolean) Whether admins are prevented from bypassing branch protection rules when merging.
+- `block_merge_on_official_review_requests` (Boolean) Whether merging is prevented when it has official
 								review requests, even if there are enough approvals.
-- `block_merge_on_outdated_branch` (Boolean) Merging will not be possible when head branch is behind base branch.
-- `block_merge_on_rejected_reviews` (Boolean) Merging will not be possible when changes are
+- `block_merge_on_outdated_branch` (Boolean) Whether merging is prevented when the head branch is behind the base branch.
+- `block_merge_on_rejected_reviews` (Boolean) Whether merging is prevented when changes are
 								requested by official reviewers, even if there are enough
 								approvals.
-- `dismiss_stale_approvals` (Boolean) When new commits that change the content of the pull request
-								are pushed to the branch, old approvals will be dismissed.
-- `enable_push` (Boolean) Anyone with write access will be allowed to push to this branch
-								(but not force push), add a whitelist users or teams to limit
+- `dismiss_stale_approvals` (Boolean) Whether old approvals are dismissed when new commits that change the content of the pull request
+								are pushed to the branch.
+- `enable_push` (Boolean) Whether anyone with write access is allowed to push to this branch
+								(but not force push). Add allowlisted users or teams to limit
 								access.
 - `merge_whitelist_teams` (List of String) Allow only allowlisted teams to merge pull requests into this branch.
 - `merge_whitelist_users` (List of String) Allow only allowlisted users to merge pull requests into this branch.
-- `protected_file_patterns` (String) Protected file patterns (separated using semicolon ';')
-- `push_whitelist_deploy_keys` (Boolean) Allow deploy keys with write access to push. Requires enable_push to be set to true.
-- `push_whitelist_teams` (List of String) Allowlisted teams for pushing. Requires enable_push to be set to true.
-- `push_whitelist_users` (List of String) Allowlisted users for pushing. Requires enable_push to be set to true.
-- `require_signed_commits` (Boolean) Reject pushes to this branch if they are unsigned or unverifiable.
-- `required_approvals` (Number) Allow only to merge pull request with enough positive reviews.
-- `status_check_patterns` (List of String) Enter patterns to specify which status checks must pass before
+- `protected_file_patterns` (String) The protected file patterns (separated using semicolon `;`).
+- `push_whitelist_deploy_keys` (Boolean) Whether deploy keys with write access are allowed to push. Requires `enable_push` to be set to `true`.
+- `push_whitelist_teams` (List of String) Allowlisted teams for pushing. Requires `enable_push` to be set to `true`.
+- `push_whitelist_users` (List of String) Allowlisted users for pushing. Requires `enable_push` to be set to `true`.
+- `require_signed_commits` (Boolean) Whether to reject pushes to this branch if they are unsigned or unverifiable.
+- `required_approvals` (Number) The number of approvals required to merge a pull request.
+- `status_check_patterns` (List of String) The patterns that specify which status checks must pass before
 								branches can be merged into a branch that matches this rule.
 								Each line specifies a pattern. Patterns cannot be empty.
-- `unprotected_file_patterns` (String) Unprotected file patterns (separated using semicolon ';')
+- `unprotected_file_patterns` (String) The unprotected file patterns (separated using semicolon `;`).
 
 ### Read-Only
 
-- `created_at` (String) Branch protection creation timestamp
-- `enable_approval_whitelist` (Boolean) True if a approval whitelist is used.
-- `enable_merge_whitelist` (Boolean) True if a merge whitelist is used.
-- `enable_push_whitelist` (Boolean) True if a push whitelist is used.
-- `enable_status_check` (Boolean) Require status checks to pass before merging. When enabled,
+- `created_at` (String) The branch protection creation timestamp.
+- `enable_approval_whitelist` (Boolean) Whether an approval whitelist is used.
+- `enable_merge_whitelist` (Boolean) Whether a merge whitelist is used.
+- `enable_push_whitelist` (Boolean) Whether a push whitelist is used.
+- `enable_status_check` (Boolean) Whether status checks are required to pass before merging. When enabled,
 								commits must first be pushed to another branch, then merged
 								or pushed directly to a branch that matches this rule after
 								status checks have passed. If no contexts are matched, the
-								last commit must be successful regardless of context
-- `id` (String) The ID of this resource.
-- `updated_at` (String) Branch protection update timestamp
+								last commit must be successful regardless of context.
+- `id` (String) The branch protection ID.
+- `updated_at` (String) The branch protection update timestamp.

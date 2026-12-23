@@ -3,12 +3,12 @@
 page_title: "gitea_user Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Gets a single user.
 ---
 
 # gitea_user (Data Source)
 
-
+Gets a single user.
 
 
 
@@ -17,15 +17,15 @@ description: |-
 
 ### Optional
 
-- `username` (String) Username of the user to get. If not set, the current user is used.
+- `username` (String) The username of the user to get. If not set, the current user is used.
 
 ### Read-Only
 
-- `avatar_url` (String)
-- `created` (String)
-- `email` (String)
-- `full_name` (String)
-- `id` (String) The ID of this resource.
-- `is_admin` (Boolean)
-- `language` (String)
-- `last_login` (String)
+- `avatar_url` (String) The avatar URL of the user.
+- `created` (String) The creation timestamp.
+- `email` (String) The email address of the user.
+- `full_name` (String) The full name of the user.
+- `id` (String) The resource ID.
+- `is_admin` (Boolean) Whether the user is an administrator.
+- `language` (String) The preferred language of the user.
+- `last_login` (String) The last login timestamp.

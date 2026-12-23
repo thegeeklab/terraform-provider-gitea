@@ -17,10 +17,10 @@ Lists detected licenses for a repository.
 
 ### Required
 
-- `repository` (String)
-- `repository_owner` (String)
+- `repository` (String) The repository name.
+- `repository_owner` (String) The repository owner.
 
 ### Read-Only
 
-- `id` (String) The ID of this resource.
+- `id` (String) The resource ID.
 - `licenses` (List of String) Detected repository licenses.

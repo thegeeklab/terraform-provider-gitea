@@ -45,21 +45,22 @@ func (r *GiteaRepositoryBranchResource) Schema(_ context.Context, _ resource.Sch
 		Description: "`gitea_repository_branch` manages a branch for a single `gitea_repository`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The branch ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "The name of the created branch",
+				Description: "The name of the created branch.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"repository": schema.Int64Attribute{
 				Required:    true,
-				Description: "The ID of the target repository",
+				Description: "The ID of the target repository.",
 				PlanModifiers: []planmodifier.Int64{
 					int64planmodifier.RequiresReplace(),
 				},

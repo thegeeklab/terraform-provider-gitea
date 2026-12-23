@@ -38,16 +38,20 @@ func (d *GiteaIssueAttachmentsDataSource) Schema(_ context.Context, _ datasource
 		Description: "Lists attachments of a repository issue.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The issue attachments resource ID.",
 			},
 			repositoryOwnerField: schema.StringAttribute{
-				Required: true,
+				Required:    true,
+				Description: "The repository owner.",
 			},
 			repositoryNameField: schema.StringAttribute{
-				Required: true,
+				Required:    true,
+				Description: "The repository name.",
 			},
 			"issue_index": schema.Int64Attribute{
-				Required: true,
+				Required:    true,
+				Description: "The issue index.",
 			},
 			"attachments": schema.ListAttribute{
 				Computed:    true,
@@ -116,16 +120,20 @@ func (d *GiteaIssueCommentAttachmentsDataSource) Schema(_ context.Context, _ dat
 		Description: "Lists attachments of a repository issue comment.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The issue comment attachments resource ID.",
 			},
 			repositoryOwnerField: schema.StringAttribute{
-				Required: true,
+				Required:    true,
+				Description: "The repository owner.",
 			},
 			repositoryNameField: schema.StringAttribute{
-				Required: true,
+				Required:    true,
+				Description: "The repository name.",
 			},
 			"comment_id": schema.Int64Attribute{
-				Required: true,
+				Required:    true,
+				Description: "The issue comment ID.",
 			},
 			"attachments": schema.ListAttribute{
 				Computed:    true,

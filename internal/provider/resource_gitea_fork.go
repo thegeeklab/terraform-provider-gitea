@@ -42,33 +42,34 @@ func (r *GiteaForkResource) Metadata(_ context.Context, req resource.MetadataReq
 
 func (r *GiteaForkResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_fork` manages repository fork to the current user or an organisation\n" +
-			"Forking a repository to a dedicated user is currently unsupported\n" +
-			"Creating a fork using this resource without an organisation will create the fork in the executors name",
+		Description: "`gitea_fork` manages a repository fork to the current user or an organization.\n" +
+			"Forking a repository to a dedicated user is currently unsupported.\n" +
+			"Creating a fork using this resource without an organization will create the fork in the executor's name.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The fork ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"owner": schema.StringAttribute{
 				Required:    true,
-				Description: "The owner or owning organization of the repository to fork",
+				Description: "The owner or owning organization of the repository to fork.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"repo": schema.StringAttribute{
 				Required:    true,
-				Description: "The name of the repository to fork",
+				Description: "The name of the repository to fork.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"organization": schema.StringAttribute{
 				Optional:    true,
-				Description: "The organization that owns the forked repo",
+				Description: "The organization that owns the forked repo.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},

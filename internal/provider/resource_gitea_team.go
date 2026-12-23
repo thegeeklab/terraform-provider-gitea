@@ -58,24 +58,25 @@ func (r *GiteaTeamResource) Metadata(_ context.Context, req resource.MetadataReq
 
 func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "`gitea_team` manages Team that are part of an organisation.",
+		Description: "`gitea_team` manages a team that is part of an organization.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The team ID.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: "Name of the Team",
+				Description: "The name of the team.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
 			"organisation": schema.StringAttribute{
 				Required:    true,
-				Description: "The organisation which this Team is part of.",
+				Description: "The organization which this team is part of.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
 				},
@@ -84,14 +85,14 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				Optional:    true,
 				Computed:    true,
 				Default:     stringdefault.StaticString(""),
-				Description: "Description of the Team",
+				Description: "The description of the team.",
 			},
 			"permission": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
 				Default:  stringdefault.StaticString("read"),
-				Description: "Permissions associated with this Team\n" +
-					"Can be `read`, `write`, `admin` or `owner`",
+				Description: "The permissions associated with this team.\n" +
+					"Can be `read`, `write`, `admin` or `owner`.",
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						string(gitea.AccessModeRead),
@@ -105,26 +106,26 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if the Teams members should be able to create Repositories in the Organisation",
+				Description: "Whether the team members should be able to create repositories in the organization.",
 			},
 			"include_all_repositories": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
-				Description: "Flag if the Teams members should have access to all Repositories in the Organisation",
+				Description: "Whether the team members should have access to all repositories in the organization.",
 			},
 			"units": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
 				Default:  stringdefault.StaticString("[repo.code, repo.issues, repo.ext_issues, repo.wiki, repo.pulls, repo.releases, repo.projects, repo.ext_wiki, repo.actions, repo.packages]"),
-				Description: "List of types of Repositories that should be allowed to be created from Team members.\n" +
-					"Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`",
+				Description: "The repository unit types that team members are allowed to use.\n" +
+					"Can be `repo.code`, `repo.issues`, `repo.ext_issues`, `repo.wiki`, `repo.pulls`, `repo.releases`, `repo.projects`, `repo.ext_wiki`, `repo.actions` and/or `repo.packages`.",
 			},
 			"units_map": schema.MapAttribute{
 				ElementType: types.StringType,
 				Optional:    true,
 				Computed:    true,
-				Description: "Map of repository units to their permissions.\n" +
+				Description: "The map of repository units to their permissions.\n" +
 					"Use `none` to disable a unit, `read` or `write` to enable it with specific access. " +
 					"This is distinct from the team-level `permission` attribute, which sets the overall team permission.",
 				PlanModifiers: []planmodifier.Map{
@@ -154,7 +155,7 @@ func (r *GiteaTeamResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 				ElementType: types.StringType,
 				Optional:    true,
 				Computed:    true,
-				Description: "List of Repositories that should be part of this team",
+				Description: "The list of repositories that should be part of this team.",
 				PlanModifiers: []planmodifier.List{
 					listplanmodifier.UseStateForUnknown(),
 				},

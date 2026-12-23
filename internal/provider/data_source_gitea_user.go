@@ -38,35 +38,44 @@ func (d *GiteaUserDataSource) Metadata(_ context.Context, req datasource.Metadat
 
 func (d *GiteaUserDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Gets a single user.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The resource ID.",
 			},
 			"username": schema.StringAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: "Username of the user to get. If not set, the current user is used.",
+				Description: "The username of the user to get. If not set, the current user is used.",
 			},
 			"email": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The email address of the user.",
 			},
 			"full_name": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The full name of the user.",
 			},
 			"is_admin": schema.BoolAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "Whether the user is an administrator.",
 			},
 			"created": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The creation timestamp.",
 			},
 			"avatar_url": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The avatar URL of the user.",
 			},
 			"last_login": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The last login timestamp.",
 			},
 			"language": schema.StringAttribute{
-				Computed: true,
+				Computed:    true,
+				Description: "The preferred language of the user.",
 			},
 		},
 	}

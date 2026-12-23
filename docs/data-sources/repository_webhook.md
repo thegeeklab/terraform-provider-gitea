@@ -17,24 +17,24 @@ Fetches details of a specific repository webhook.
 
 ### Required
 
-- `id` (String) Webhook ID
-- `name` (String) Repository name
-- `username` (String) Owner of the repository
+- `id` (String) The webhook ID.
+- `name` (String) The repository name.
+- `username` (String) The repository owner.
 
 ### Read-Only
 
-- `active` (Boolean) Whether the webhook is active
-- `authorization_header` (String, Sensitive) Webhook authorization header
-- `branch_filter` (String) Branch filter on the webhook
-- `channel` (String) Channel name for Slack webhooks
-- `color` (String) Hex color code for Slack webhooks
-- `config` (Map of String) Key-value configuration map for the webhook
-- `content_type` (String) Payload content type (`json` or `form`)
-- `created_at` (String) Webhook creation timestamp
-- `events` (List of String) List of events that trigger the webhook
-- `http_method` (String) HTTP method used for the webhook
-- `icon_url` (String) Icon URL for Slack or Discord webhooks
-- `secret` (String, Sensitive) Webhook secret
-- `slack_username` (String) Bot username for Slack webhooks
-- `type` (String) Webhook type, e.g. `gitea`, `slack`, etc.
-- `url` (String) Target URL of the webhook
+- `active` (Boolean) Whether the webhook is active.
+- `authorization_header` (String, Sensitive) The webhook authorization header.
+- `branch_filter` (String) The branch filter on the webhook.
+- `channel` (String) The channel name for Slack webhooks.
+- `color` (String) The hex color code for Slack webhooks.
+- `config` (Map of String) The key-value configuration map for the webhook.
+- `content_type` (String) The payload content type (`json` or `form`).
+- `created_at` (String) The webhook creation timestamp.
+- `events` (List of String) The list of events that trigger the webhook.
+- `http_method` (String) The HTTP method used for the webhook.
+- `icon_url` (String) The icon URL for Slack or Discord webhooks.
+- `secret` (String, Sensitive) The webhook secret.
+- `slack_username` (String) The bot username for Slack webhooks.
+- `type` (String) The webhook type, e.g. `gitea`, `slack`, etc.
+- `url` (String) The target URL of the webhook.

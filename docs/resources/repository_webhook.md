@@ -17,27 +17,27 @@ This resource allows you to create and manage webhooks for repositories.
 
 ### Required
 
-- `events` (List of String) A list of events that will trigger the webhook, e.g. `["push"]`
-- `name` (String) Repository name
-- `type` (String) Webhook type, e.g. `gitea`, `gogs`, `slack`, `discord`, `dingtalk`, `msteams`, `telegram`, `feishu`, `matrix`, `wechatwork`, `packagist`
-- `username` (String) User name or organization name
+- `events` (List of String) A list of events that will trigger the webhook, e.g. `["push"]`.
+- `name` (String) The repository name.
+- `type` (String) The webhook type, e.g. `gitea`, `gogs`, `slack`, `discord`, `dingtalk`, `msteams`, `telegram`, `feishu`, `matrix`, `wechatwork`, `packagist`.
+- `username` (String) The repository owner.
 
 ### Optional
 
-- `active` (Boolean) Set webhook to active, e.g. `true`
-- `authorization_header` (String, Sensitive) Webhook authorization header
-- `branch_filter` (String) Set branch filter on the webhook, e.g. `"*"`
-- `channel` (String) Channel name for Slack webhooks (e.g. `#general` or `@username`)
-- `color` (String) Hex color code for Slack webhooks (e.g. `#ff0000`)
-- `config` (Map of String) Additional key-value configuration options for webhooks
-- `content_type` (String) The content type of the payload. It can be `json`, or `form`
-- `http_method` (String) HTTP method used for the webhook
-- `icon_url` (String) Icon URL for Slack or Discord webhooks
-- `secret` (String, Sensitive) Webhook secret
-- `slack_username` (String) Bot username for Slack webhooks
-- `url` (String) Target URL of the webhook
+- `active` (Boolean) Whether the webhook is active.
+- `authorization_header` (String, Sensitive) The webhook authorization header.
+- `branch_filter` (String) The branch filter for the webhook, e.g. `"*"`.
+- `channel` (String) The channel name for Slack webhooks (e.g. `#general` or `@username`).
+- `color` (String) The hex color code for Slack webhooks (e.g. `#ff0000`).
+- `config` (Map of String) Additional key-value configuration options for webhooks.
+- `content_type` (String) The content type of the payload. It can be `json` or `form`.
+- `http_method` (String) The HTTP method used for the webhook.
+- `icon_url` (String) The icon URL for Slack or Discord webhooks.
+- `secret` (String, Sensitive) The webhook secret.
+- `slack_username` (String) The bot username for Slack webhooks.
+- `url` (String) The target URL of the webhook.
 
 ### Read-Only
 
-- `created_at` (String) Webhook creation timestamp
-- `id` (String) The ID of this resource.
+- `created_at` (String) The webhook creation timestamp.
+- `id` (String) The webhook ID.

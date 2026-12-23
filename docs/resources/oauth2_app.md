@@ -3,12 +3,12 @@
 page_title: "gitea_oauth2_app Resource - gitea"
 subcategory: ""
 description: |-
-  Handling gitea oauth application https://docs.gitea.com/development/oauth2-provider/ resources
+  Manages Gitea OAuth2 application https://docs.gitea.com/development/oauth2-provider/ resources.
 ---
 
 # gitea_oauth2_app (Resource)
 
-Handling [gitea oauth application](https://docs.gitea.com/development/oauth2-provider/) resources
+Manages [Gitea OAuth2 application](https://docs.gitea.com/development/oauth2-provider/) resources.
 
 
 
@@ -17,15 +17,15 @@ Handling [gitea oauth application](https://docs.gitea.com/development/oauth2-pro
 
 ### Required
 
-- `name` (String) OAuth Application name
-- `redirect_uris` (Set of String) Accepted redirect URIs
+- `name` (String) The OAuth2 application name.
+- `redirect_uris` (Set of String) The accepted redirect URIs.
 
 ### Optional
 
-- `confidential_client` (Boolean) If set to false, it will be a public client (PKCE will be required)
+- `confidential_client` (Boolean) Whether the client is confidential. If set to `false`, it will be a public client (PKCE will be required).
 
 ### Read-Only
 
-- `client_id` (String) OAuth2 Application client id
-- `client_secret` (String, Sensitive) Oauth2 Application client secret
-- `id` (String) The ID of this resource.
+- `client_id` (String) The OAuth2 application client ID.
+- `client_secret` (String, Sensitive) The OAuth2 application client secret.
+- `id` (String) The OAuth2 application ID.

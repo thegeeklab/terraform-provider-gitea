@@ -3,12 +3,12 @@
 page_title: "gitea_org Data Source - gitea"
 subcategory: ""
 description: |-
-  
+  Gets a single organization.
 ---
 
 # gitea_org (Data Source)
 
-
+Gets a single organization.
 
 
 
@@ -17,14 +17,14 @@ description: |-
 
 ### Optional
 
-- `name` (String)
+- `name` (String) The name of the organization.
 
 ### Read-Only
 
-- `avatar_url` (String)
-- `description` (String)
-- `full_name` (String)
-- `id` (String) The ID of this resource.
-- `location` (String)
-- `visibility` (String)
-- `website` (String)
+- `avatar_url` (String) The avatar URL.
+- `description` (String) A description of this organization.
+- `full_name` (String) The full name of the organization.
+- `id` (String) The organization ID.
+- `location` (String) The location of the organization.
+- `visibility` (String) The visibility of the organization. Can be `public`, `limited` or `private`.
+- `website` (String) A link to a website with more information about this organization.
