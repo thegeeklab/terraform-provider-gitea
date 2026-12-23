@@ -104,7 +104,7 @@ func (d *GiteaOrgDataSource) Read(ctx context.Context, req datasource.ReadReques
 	}
 
 	if data.Name.ValueString() == "" {
-		resp.Diagnostics.AddError("Failed to read organisation", "name of org must be passed")
+		resp.Diagnostics.AddError("Failed to read organization", "name of org must be passed")
 		return
 	}
 
@@ -112,7 +112,7 @@ func (d *GiteaOrgDataSource) Read(ctx context.Context, req datasource.ReadReques
 
 	org, _, err := d.client.GetOrg(name)
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization", err.Error())
 		return
 	}
 

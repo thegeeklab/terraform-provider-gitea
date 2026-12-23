@@ -25,6 +25,7 @@ type GiteaTeamDataSource struct {
 type GiteaTeamDataSourceModel struct {
 	ID                     types.String `tfsdk:"id"`
 	Name                   types.String `tfsdk:"name"`
+	Organization           types.String `tfsdk:"organization"`
 	Organisation           types.String `tfsdk:"organisation"`
 	Description            types.String `tfsdk:"description"`
 	Permission             types.String `tfsdk:"permission"`
@@ -53,9 +54,14 @@ func (d *GiteaTeamDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 				Computed:    true,
 				Description: "The team name.",
 			},
-			"organisation": schema.StringAttribute{
+			"organization": schema.StringAttribute{
 				Computed:    true,
 				Description: "The organization name.",
+			},
+			"organisation": schema.StringAttribute{
+				Computed:           true,
+				DeprecationMessage: "Use `organization` instead.",
+				Description:        "The organization name.",
 			},
 			"description": schema.StringAttribute{
 				Computed:    true,
@@ -133,8 +139,10 @@ func (d *GiteaTeamDataSource) Read(ctx context.Context, req datasource.ReadReque
 	data.IncludeAllRepositories = types.BoolValue(team.IncludesAllRepositories)
 
 	if team.Organization != nil {
+		data.Organization = types.StringValue(team.Organization.Name)
 		data.Organisation = types.StringValue(team.Organization.Name)
 	} else {
+		data.Organization = types.StringValue("")
 		data.Organisation = types.StringValue("")
 	}
 

@@ -214,7 +214,7 @@ func setForkResourceData(ctx context.Context, repo *gitea.Repository, client *gi
 	if repo.Owner != nil {
 		_, respGet, orgErr := client.GetOrg(repo.Owner.UserName)
 		if orgErr != nil && (respGet == nil || respGet.StatusCode != http.StatusNotFound) {
-			diags.AddError("Failed to read fork organisation", orgErr.Error())
+			diags.AddError("Failed to read fork organization", orgErr.Error())
 			return diags
 		}
 		if orgErr == nil {

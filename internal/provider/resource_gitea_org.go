@@ -238,7 +238,7 @@ func (r *GiteaOrgResource) Create(ctx context.Context, req resource.CreateReques
 
 	org, _, err := r.client.CreateOrg(opts)
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to create organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to create organization", err.Error())
 		return
 	}
 
@@ -258,7 +258,7 @@ func (r *GiteaOrgResource) Read(ctx context.Context, req resource.ReadRequest, r
 
 	id, err := strconv.ParseInt(data.ID.ValueString(), 10, 64)
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to parse organisation ID", err.Error())
+		resp.Diagnostics.AddError("Failed to parse organization ID", err.Error())
 		return
 	}
 
@@ -268,13 +268,13 @@ func (r *GiteaOrgResource) Read(ctx context.Context, req resource.ReadRequest, r
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Failed to read organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization", err.Error())
 		return
 	}
 
 	repos, err := getAllOrgRepos(r.client, org.Name)
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation repositories", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization repositories", err.Error())
 		return
 	}
 
@@ -296,7 +296,7 @@ func (r *GiteaOrgResource) Update(ctx context.Context, req resource.UpdateReques
 			r.createFromModel(ctx, data, resp)
 			return
 		}
-		resp.Diagnostics.AddError("Failed to read organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization", err.Error())
 		return
 	}
 
@@ -315,7 +315,7 @@ func (r *GiteaOrgResource) Update(ctx context.Context, req resource.UpdateReques
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Failed to update organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to update organization", err.Error())
 		return
 	}
 
@@ -325,13 +325,13 @@ func (r *GiteaOrgResource) Update(ctx context.Context, req resource.UpdateReques
 			resp.State.RemoveResource(ctx)
 			return
 		}
-		resp.Diagnostics.AddError("Failed to read organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization", err.Error())
 		return
 	}
 
 	repos, err := getAllOrgRepos(r.client, org.Name)
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to read organisation repositories", err.Error())
+		resp.Diagnostics.AddError("Failed to read organization repositories", err.Error())
 		return
 	}
 
@@ -352,7 +352,7 @@ func (r *GiteaOrgResource) createFromModel(ctx context.Context, data GiteaOrgRes
 
 	org, _, err := r.client.CreateOrg(opts)
 	if err != nil {
-		resp.Diagnostics.AddError("Failed to create organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to create organization", err.Error())
 		return
 	}
 
@@ -372,7 +372,7 @@ func (r *GiteaOrgResource) Delete(ctx context.Context, req resource.DeleteReques
 
 	respDelete, err := r.client.DeleteOrg(data.Name.ValueString())
 	if err != nil && (respDelete == nil || respDelete.StatusCode != http.StatusNotFound) {
-		resp.Diagnostics.AddError("Failed to delete organisation", err.Error())
+		resp.Diagnostics.AddError("Failed to delete organization", err.Error())
 	}
 }
 

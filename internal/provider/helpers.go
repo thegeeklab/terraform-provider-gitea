@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"code.gitea.io/sdk/gitea"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 // errNotFound signals that the remote resource no longer exists and should be
@@ -104,6 +105,16 @@ func basenameOrValue(path, fallback string) string {
 	}
 
 	return filepath.Base(path)
+}
+
+// resolveOrganization returns the configured organization name, preferring the
+// current `organization` attribute over the deprecated `organisation`.
+func resolveOrganization(organization, organisation types.String) string {
+	if org := organization.ValueString(); org != "" {
+		return org
+	}
+
+	return organisation.ValueString()
 }
 
 func buildResourceID(parts ...string) string {

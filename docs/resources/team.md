@@ -19,7 +19,7 @@ resource "gitea_org" "test_org" {
 
 resource "gitea_team" "test_team" {
   name         = "Devs"
-  organisation = gitea_org.test_org.name
+  organization = gitea_org.test_org.name
   description  = "Devs of Test Org"
   permission   = "write"
 }
@@ -35,7 +35,7 @@ resource "gitea_repository" "test" {
 
 resource "gitea_team" "test_team_restricted" {
   name                     = "Devs-Restricted"
-  organisation             = gitea_org.test_org.name
+  organization             = gitea_org.test_org.name
   description              = "Restricted Devs of Test Org"
   permission               = "write"
   include_all_repositories = false
@@ -44,7 +44,7 @@ resource "gitea_team" "test_team_restricted" {
 
 resource "gitea_team" "test_team_units" {
   name         = "Devs-Granular-Permissions"
-  organisation = gitea_org.test_org.name
+  organization = gitea_org.test_org.name
   description  = "Devs with granular unit permissions"
   units_map = {
     "repo.code"   = "write"
@@ -60,13 +60,14 @@ resource "gitea_team" "test_team_units" {
 ### Required
 
 - `name` (String) The name of the team.
-- `organisation` (String) The organization which this team is part of.
 
 ### Optional
 
 - `can_create_repos` (Boolean) Whether the team members should be able to create repositories in the organization.
 - `description` (String) The description of the team.
 - `include_all_repositories` (Boolean) Whether the team members should have access to all repositories in the organization.
+- `organisation` (String, Deprecated) The organization which this team is part of.
+- `organization` (String) The organization which this team is part of.
 - `permission` (String) The permissions associated with this team.
 Can be `read`, `write`, `admin` or `owner`.
 - `repositories` (List of String) The list of repositories that should be part of this team.
