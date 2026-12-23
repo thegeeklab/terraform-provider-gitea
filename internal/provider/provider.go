@@ -241,7 +241,7 @@ func (v validateAPIURLVersion) ValidateString(
 		resp.Diagnostics.AddAttributeError(
 			req.Path,
 			"Invalid base URL",
-			fmt.Sprintf("base URL format is incorrect; please leave out the API path: %s", value),
+			fmt.Sprintf("base URL format is incorrect. Please leave out the API path: %s", value),
 		)
 	}
 
@@ -249,7 +249,7 @@ func (v validateAPIURLVersion) ValidateString(
 		resp.Diagnostics.AddAttributeError(
 			req.Path,
 			"Invalid base URL",
-			"base URL violates RFC 2606; please do not define a subdomain for localhost",
+			"base URL violates RFC 2606. Please do not define a subdomain for localhost",
 		)
 	}
 }
