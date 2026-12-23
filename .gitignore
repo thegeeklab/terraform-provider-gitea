@@ -1,6 +1,7 @@
 .vscode
 .idea/
 dist/
+bin/
 coverage.out
 coverage.html
 tests/terraform.tfvars
