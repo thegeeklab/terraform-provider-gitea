@@ -25,7 +25,6 @@ steps:
 
   - name: build
     image: docker.io/library/golang:1.27.5
-    depends_on: [restore-go-cache]
     environment:
       GOCACHE: /woodpecker/cache/go/build
       GOMODCACHE: /woodpecker/cache/go/mod
@@ -84,7 +83,6 @@ steps:
 
   - name: save-go-cache
     image: quay.io/thegeeklab/wp-s3-action
-    depends_on: [build]
     settings:
       action: [upload]
       archive: True
