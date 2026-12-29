@@ -4,6 +4,8 @@ GOFUMPT_PACKAGE_VERSION := v0.12.0
 GOLANGCI_LINT_PACKAGE_VERSION := v2.16.0
 # renovate: datasource=github-releases depName=goreleaser/goreleaser
 GORELEASER_PACKAGE_VERSION := v2.20.7
+# renovate: datasource=go depName=gotest.tools/gotestsum
+GOTESTSUM_PACKAGE_VERSION := v1.13.0
 
 EXECUTABLE := terraform-provider-gitea
 
@@ -15,9 +17,31 @@ CWD ?= $(shell pwd)
 PACKAGES ?= $(shell go list ./...)
 SOURCES ?= $(shell find . -name "*.go" -type f)
 
-GOFUMPT_PACKAGE ?= mvdan.cc/gofumpt@$(GOFUMPT_PACKAGE_VERSION)
-GOTESTSUM_PACKAGE ?= gotest.tools/gotestsum@latest
-GORELEASER_PACKAGE ?= github.com/goreleaser/goreleaser/v2@$(GORELEASER_PACKAGE_VERSION)
+LOCALBIN ?= $(CWD)/bin
+
+GOFUMPT_BIN ?= $(LOCALBIN)/gofumpt
+GOLANGCI_LINT_BIN ?= $(LOCALBIN)/golangci-lint
+GOTESTSUM_BIN ?= $(LOCALBIN)/gotestsum
+GORELEASER_BIN ?= $(LOCALBIN)/goreleaser
+
+GOFUMPT_PACKAGE ?= mvdan.cc/gofumpt
+GOLANGCI_LINT_PACKAGE ?= github.com/golangci/golangci-lint/v2/cmd/golangci-lint
+GOTESTSUM_PACKAGE ?= gotest.tools/gotestsum
+GORELEASER_PACKAGE ?= github.com/goreleaser/goreleaser/v2
+
+define go-install-tool
+@[ -f "$(1)-$(3)" ] || { \
+set -e; \
+package=$(2)@$(3); \
+echo "Downloading $${package}"; \
+tmpdir=$$(mktemp -d); \
+GOBIN=$${tmpdir} $(GO) install $${package}; \
+binary_name=$$(basename $(1)); \
+mv $${tmpdir}/$${binary_name} $(1)-$(3); \
+rm -rf $${tmpdir}; \
+}; \
+ln -sf $(1)-$(3) $(1)
+endef
 
 TARGETOS ?= linux
 TARGETARCH ?= amd64
@@ -51,12 +75,12 @@ clean:
 	rm -rf $(DIST_DIRS)
 
 .PHONY: fmt
-fmt:
-	$(shell go env GOPATH)/bin/gofumpt -extra -w $(SOURCES)
+fmt: gofumpt-bin
+	$(GOFUMPT_BIN) -extra -w $(SOURCES)
 
 .PHONY: golangci-lint
-golangci-lint:
-	$(shell go env GOPATH)/bin/golangci-lint run
+golangci-lint: golangci-lint-bin
+	$(GOLANGCI_LINT_BIN) run
 
 .PHONY: lint
 lint: golangci-lint
@@ -66,13 +90,13 @@ generate:
 	$(GO) generate $(GENERATE)
 
 .PHONY: test
-test:
-	$(shell go env GOPATH)/bin/gotestsum --no-color=false -- -skip '^TestAcc' -coverprofile=coverage.out $(PACKAGES)
+test: gotestsum-bin
+	$(GOTESTSUM_BIN) --no-color=false -- -skip '^TestAcc' -coverprofile=coverage.out $(PACKAGES)
 	@$(GO) tool cover -html coverage.out -o coverage.html
 
 .PHONY: testacc
-testacc:
-	TF_ACC=1 $(shell go env GOPATH)/bin/gotestsum --no-color=false -- -run '^TestAcc' $(PACKAGES)
+testacc: gotestsum-bin
+	TF_ACC=1 $(GOTESTSUM_BIN) --no-color=false -- -run '^TestAcc' $(PACKAGES)
 
 .PHONY: build
 build: $(DIST)/$(EXECUTABLE)
@@ -87,13 +111,28 @@ $(DIST_DIRS):
 release: goreleaser
 
 .PHONY: goreleaser
-goreleaser:
-	$(GO) run $(GORELEASER_PACKAGE) release --clean --skip=validate
+goreleaser: goreleaser-bin
+	$(GORELEASER_BIN) release --clean --skip=validate
 
 .PHONY: deps
-deps:
-	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(shell go env GOPATH)/bin $(GOLANGCI_LINT_PACKAGE_VERSION)
+deps: golangci-lint-bin gofumpt-bin gotestsum-bin goreleaser-bin
 	$(GO) mod download
-	$(GO) install $(GOFUMPT_PACKAGE)
-	$(GO) install $(GOTESTSUM_PACKAGE)
-	$(GO) install $(GORELEASER_PACKAGE)
+
+$(LOCALBIN):
+	mkdir -p $(LOCALBIN)
+
+.PHONY: gofumpt-bin
+gofumpt-bin: | $(LOCALBIN)
+	$(call go-install-tool,$(GOFUMPT_BIN),$(GOFUMPT_PACKAGE),$(GOFUMPT_PACKAGE_VERSION))
+
+.PHONY: golangci-lint-bin
+golangci-lint-bin: | $(LOCALBIN)
+	$(call go-install-tool,$(GOLANGCI_LINT_BIN),$(GOLANGCI_LINT_PACKAGE),$(GOLANGCI_LINT_PACKAGE_VERSION))
+
+.PHONY: gotestsum-bin
+gotestsum-bin: | $(LOCALBIN)
+	$(call go-install-tool,$(GOTESTSUM_BIN),$(GOTESTSUM_PACKAGE),$(GOTESTSUM_PACKAGE_VERSION))
+
+.PHONY: goreleaser-bin
+goreleaser-bin: | $(LOCALBIN)
+	$(call go-install-tool,$(GORELEASER_BIN),$(GORELEASER_PACKAGE),$(GORELEASER_PACKAGE_VERSION))
